@@ -1,7 +1,7 @@
 'use strict';
 /** Voz do Jarvis neste PC (Piper, voz "Faber" em português). O texto não sai do computador. */
 const { spawn } = require('node:child_process'), { mkdirSync, readFileSync, rmSync, existsSync, readdirSync } = require('node:fs'), { join, dirname } = require('node:path'), readline = require('node:readline');
-function criarVoz({ exe, modelo, pasta }) {
+function criarVoz({ exe, modelo, pasta, ocioso = 60 * 60000 }) {
   let c = null, fila = [], sono = 0; mkdirSync(pasta, { recursive: true }); for (const f of readdirSync(pasta)) if (f.endsWith('.wav')) rmSync(join(pasta, f), { force: true });
   const tem = () => existsSync(exe) && existsSync(modelo), fecha = () => { clearTimeout(sono); const x = c; c = null; x?.kill(); };
   function liga() {
@@ -13,7 +13,7 @@ function criarVoz({ exe, modelo, pasta }) {
   }
   /** Só ASCII no pedido: o Windows não estraga os acentos. */
   const ascii = (t) => JSON.stringify({ text: t }).replace(/[\u0080-\uffff]/g, (x) => '\\u' + x.charCodeAt(0).toString(16).padStart(4, '0'));
-  function gera(t) { return new Promise((sim, nao) => { if (!tem()) return nao(Error('A voz não está instalada.')); liga(); fila.push({ sim, nao }); c.stdin.write(ascii(t.replace(/\s+/g, ' ')) + '\n'); clearTimeout(sono); sono = setTimeout(() => { if (!fila.length) fecha(); }, 60 * 60000); sono.unref?.(); }); }
+  function gera(t) { return new Promise((sim, nao) => { if (!tem()) return nao(Error('A voz não está instalada.')); liga(); fila.push({ sim, nao }); c.stdin.write(ascii(t.replace(/\s+/g, ' ')) + '\n'); clearTimeout(sono); sono = setTimeout(() => { if (!fila.length) fecha(); }, ocioso); sono.unref?.(); }); }
   return { tem, gera, liga: () => tem() && liga(), fecha };
 }
 module.exports = { criarVoz };

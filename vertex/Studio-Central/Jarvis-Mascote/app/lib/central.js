@@ -8,9 +8,9 @@ const vivo = async () => { const r = await pede('/vivo', {}, 3000); return r.ok 
 async function conversa(texto) { const r = await pede('/acao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo: 'conversa', texto }) }, 30000), j = await r.json(); if (!j.ok) throw Error(j.texto || 'O Vertex não aceitou a mensagem.'); }
 /** Nomes que o transcritor não conhece. Vão como dica, não como fala. */
 const NOMES = 'Conversa de Daniel com o Jarvis, no Vertex. Claude, GPT, Hermes, Cora, Lia, reels, stories, carrossel.';
-async function ouve(wav) { const r = await pede('/voz', { method: 'POST', headers: { 'Content-Type': 'audio/wav', 'x-antes': encodeURIComponent(NOMES) }, body: wav }, 120000), j = await r.json(); if (!j.ok) throw Error(j.texto || 'Não consegui transcrever.'); return j.texto; }
+async function ouve(wav) { const r = await pede('/voz', { method: 'POST', headers: { 'Content-Type': 'audio/wav', 'x-antes': encodeURIComponent(NOMES), 'x-quem': 'jarvis' }, body: wav }, 120000), j = await r.json(); if (!j.ok) throw Error(j.texto || 'Não consegui transcrever.'); return j.saiu ? null : j.texto; }
 /** Acorda o ouvido e a IA deste PC. "so" acorda só a IA; "leve" é a conferência de fundo. */
-const aquece = async (como = 'tudo') => { try { return await (await pede('/voz-aquece?' + (como === 'leve' ? 'leve=1' : 'fala=' + como), { method: 'POST' }, 200000)).json(); } catch { return {}; } };
+const aquece = async (como = 'tudo') => { try { return await (await pede('/voz-aquece?' + (como === 'leve' ? 'leve=1' : 'fala=' + como + (como === 'tudo' ? '&quem=jarvis' : '')), { method: 'POST' }, 200000)).json(); } catch { return {}; } };
 /** Uma fala dele. Devolve null se este Vertex ainda não tem a conversa falada. */
 async function fala(texto, recebe, sinal) {
   const r = await fetch(URL_ + '/fala', { method: 'POST', signal: AbortSignal.any([sinal, AbortSignal.timeout(300000)]), headers: { 'Content-Type': 'application/json', Origin: URL_ }, body: JSON.stringify({ texto }) }); if (r.status === 404 || r.status === 405) return null; if (!r.ok || !r.body) throw Error('O Vertex não aceitou a mensagem.');

@@ -1,0 +1,12 @@
+/* Botão de ouvir a mensagem e modo voz das conversas. */
+.fa-o,.fa-m{display:grid!important;place-items:center;border:0;background:none;cursor:pointer}
+.fa-o{width:32px;height:28px;border-radius:8px;color:var(--d27-texto-3);opacity:.85;flex:none}.fa-o:hover{background:rgba(var(--d27-luz),.09);color:var(--d27-texto);opacity:1}.fa-o[data-f=toca]{color:#8fdcff;opacity:1}.fa-o[data-f=prepara]{color:#8fdcff;animation:fa-p 1s ease-in-out infinite}
+.fa-r{display:flex;margin:-8px 0 0 -7px}.cv-c>small .fa-o{margin:0 -4px 0 2px}
+.fa-m{border-radius:50%;color:var(--d27-texto-2)}.fa-m:hover{background:#26363f;color:var(--d27-texto)}.fa-m[aria-pressed=true]{background:#1d5570!important;color:#c9f0ff}
+.cv-p .fa-m{position:absolute;right:112px;bottom:10px;width:44px;height:44px}.cv:not([data-n="1"]) .cv-p .fa-m{right:97px;bottom:8px;width:40px;height:40px}
+#flutua .fl-c .fa-m{position:absolute;right:79px;bottom:4px;width:34px;height:34px;padding:0}#flutua .fl-c{padding-right:120px}#flutua .fa-o{padding:0;margin:2px 0 0 -7px;align-self:flex-start}
+.fa-p{display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:10px 10px 10px 16px;border-radius:18px;background:#0d2530;box-shadow:inset 0 0 0 1px #5cc8ff66;color:var(--d27-texto);cursor:default}.fa-p[data-st=diz]{cursor:pointer}
+.fa-on{display:flex;align-items:center;gap:3px;height:30px;flex:none}.fa-on i{width:3px;height:calc(5px + 24px*var(--n,0));border-radius:3px;background:#5cc8ff;transition:height .08s}.fa-on i:nth-child(odd){height:calc(5px + 14px*var(--n,0))}.fa-p:is([data-st=pensa],[data-st=liga],[data-st=acorda]) .fa-on i{height:6px;animation:fa-p 1s ease-in-out infinite}.fa-on i:nth-child(2){animation-delay:.12s!important}.fa-on i:nth-child(3){animation-delay:.24s!important}.fa-on i:nth-child(4){animation-delay:.36s!important}
+.fa-t{flex:1;min-width:0;line-height:1.4}.fa-t b{display:block;font:450 15px/1.4 var(--d27-f-texto)}.fa-t small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.500px;line-height:1.45;color:var(--d27-texto-2);overflow-wrap:anywhere}.fa-t small:empty{display:none}
+.fa-p button,#flutua .fa-p button{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:11px;background:#1d3d4c;color:#dff5ff;font:450 14px var(--d27-f-texto);cursor:pointer}.fa-p button:hover{background:#285266}
+:is(.fa-o,.fa-m,.fa-p button):focus-visible{outline:2px solid #5cc8ff;outline-offset:1px}@keyframes fa-p{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.fa-o,.fa-on i{animation:none!important}}

@@ -11,7 +11,7 @@ const F = () => join(app.getPath('userData'), 'jarvis.json'), guarda = (x) => { 
 const local = (() => { try { return JSON.parse(readFileSync(join(RAIZ, 'local.json'), 'utf8')); } catch { return {}; } })();
 const V = criarVoz({ exe: process.env.JARVIS_PIPER || join(RAIZ, 'voz', 'piper', W ? 'piper.exe' : 'piper'), modelo: process.env.JARVIS_MODELO || join(RAIZ, 'voz', 'pt_BR-faber-medium.onnx'), pasta: join(process.env.JARVIS_DADOS || app.getPath('userData'), 'fala') });
 const para = (w, k, x) => { if (w && !w.isDestroyed()) w.webContents.send(k, x); };
-const conta = () => { const x = { st, vivo, ligada, decisoes, ocupado, segue: !!corrente && !corrente.soou, mudo: !!cfg.mudo, natural: V.tem() }; para(orbe, 'estado', x); para(papo, 'estado', x); }, muda = (s) => { if (st !== s) { st = s; conta(); } };
+const conta = () => { const x = { st, vivo, ligada, decisoes, ocupado, segue: !!corrente && !corrente.soou, lendo, mudo: !!cfg.mudo, natural: V.tem() }; para(orbe, 'estado', x); para(papo, 'estado', x); }, muda = (s) => { if (st !== s) { st = s; conta(); } };
 const mostra = () => para(papo, 'dados', { chat: corrente?.eco ? [...chat, { de: 'daniel', texto: corrente.eco, quando: 'agora' }] : chat, parcial });
 
 function janela(o, arq) {
@@ -54,9 +54,15 @@ function diga(texto, ms = 7000, tom = '') { if (aberto() || sumido || !texto) re
 
 /* ---------- voz de saída ---------- */
 let cadeia = Promise.resolve(), pend = 0;
-function fala(frase) { const eu = falas, t = T.limpa(frase); if (!t || cfg.mudo) return; pend++; falando = true; const g = V.gera(t).catch(() => null); cadeia = cadeia.then(async () => { const b = await g; pend--; if (eu !== falas) return; muda('diz'); para(orbe, 'audio', { eu, som: b, texto: t }); }); }
+function fala(frase, sempre) { const eu = falas, t = T.limpa(frase); if (!t || (cfg.mudo && !sempre)) return; pend++; falando = true; const g = V.gera(t).catch(() => null); cadeia = cadeia.then(async () => { const b = await g; pend--; if (eu !== falas) return; muda('diz'); para(orbe, 'audio', { eu, som: b, texto: t }); }); }
+/** Lê uma mensagem inteira, no botão dela. Prepara só o próximo trecho, para parar na hora. */
+let lendo = '', soaram = 0;
+async function le({ id, texto }) {
+  if (lendo === id) { cala(); lendo = ''; if (!ocupado) escuta(); return conta(); } if (ocupado) return diga('Ainda estou respondendo.', 3000); cala(); const eu = falas; lendo = id; soaram = 0; let n = 0; conta(); V.liga();
+  for (const f of T.frases(String(texto || '').slice(0, 20000), 0, true).l) { while (eu === falas && n - soaram > 1) await dorme(80); if (eu !== falas) break; if (T.limpa(f)) { n++; fala(f, true); } } if (eu === falas) fechaFala(); else if (lendo === id) lendo = ''; conta();
+}
 const fechaFala = () => { const eu = falas; cadeia = cadeia.then(() => { if (eu === falas) para(orbe, 'audio', { eu, fim: true }); }); };
-function cala() { falas++; falando = false; para(orbe, 'corta', falas); }
+function cala() { falas++; falando = false; lendo = ''; para(orbe, 'corta', falas); }
 /** Ele falou por cima: para a voz e também a IA deste PC, se ainda escrevia. Se mal tinha começado a soar, era a mesma frase continuando. */
 function corta() { const c = corrente; if (c && !c.forte) { if (!c.soou || Date.now() - c.soou < 900) junta = c.texto; c.para.abort(); } cala(); }
 /** Era só um barulho: responde o que ele já tinha perguntado. */
@@ -99,6 +105,8 @@ function alterna(v = !vivo) {
 }
 /** Acorda a IA deste PC. Se ela estava fora da placa, avisa: a primeira resposta espera. */
 let preparando = false; async function prepara(como, avisa) { const r = await C.aquece(como); if (r.pronta !== false || preparando) return; preparando = true; if (avisa) diga('Estou acordando. A primeira resposta pode levar meio minuto.', 9000); for (let i = 0; i < 60 && !app.saindo; i++) { await dorme(3000); if ((await C.aquece('so')).pronta) break; } preparando = false; if (vivo && !ocupado) diga('Pronto. Pode falar.', 3500); }
+/** Ele abriu o modo voz em uma conversa do Vertex: um microfone por vez. */
+function passou() { if (!vivo) return; alterna(false); diga('A conversa por voz passou para o Vertex.', 4000); }
 const some = (v = !sumido) => { sumido = v; if (v) { alterna(false); orbe.hide(); papo.hide(); chats?.hide(); someBalao(); } else { orbe.showInactive(); if (chatsOk && cfg.chats !== false) chats.showInactive(); } };
 /** Abre a Central e liga o que estiver parado. */
 function central() { const f = local.central && join(local.central, 'Iniciar-Central.cmd'); if (!W || !f || !existsSync(f)) return diga('Não achei a pasta do Vertex.', 6000, 'erro'); spawn('cmd.exe', ['/d', '/c', f], { cwd: local.central, windowsHide: true, detached: true, stdio: 'ignore' }).unref(); }
@@ -138,11 +146,11 @@ function comeca() {
   const daRoda = (k, f) => ipcMain.on(k, (e, x) => { if (chats && e.sender === chats.webContents && e.senderFrame?.url.startsWith(CENTRAL_URL + '/')) f(x); }); daRoda('toca', (v) => chats.setIgnoreMouseEvents(!v, { forward: true })); daRoda('vertex', noVertex); daRoda('windows', avisaWindows);
   on('menu', () => menu().popup({ window: orbe })); on('vivo', (v) => alterna(typeof v === 'boolean' ? v : !vivo)); on('fecha', () => papo.hide()); on('central', central); on('erro', (t) => { alterna(false); diga(t, 11000, 'erro'); });
   on('fase', (f) => { if (f === 'nada') { if (junta) return retoma(); gravando = false; return ocupado ? muda('pensa') : escuta(); } if (vivo && ['ouve', 'fala', 'pensa'].includes(f) && !falando && !ocupado) muda(f); }); on('interrompe', () => { gravando = true; corta(); muda('fala'); }); on('mudo', () => som());
-  on('som', (n) => { if (n !== falas) return; if (corrente) { corrente.soou ||= Date.now(); conta(); } if (tempo && !tempo.som) { const t = tempo; t.som = Date.now(); const s = (a, b) => (a && b ? Math.round((b - a) / 10) / 100 : null); anotaTempo({ quando: new Date(t.fim).toISOString(), rota: t.rota || 'pc', ate_texto: s(t.fim, t.texto), ate_primeiro_trecho: s(t.fim, t.ia), ate_som: s(t.fim, t.som) }); } }); on('fala-fim', (eu) => { if (eu !== falas) return; falando = false; if (ocupado) muda('pensa'); else { corrente = null; escuta(); } });
+  on('le', (x) => { if (x && typeof x === 'object') le(x); }); on('som', (n) => { if (n !== falas) return; soaram++; if (corrente) { corrente.soou ||= Date.now(); conta(); } if (tempo && !tempo.som) { const t = tempo; t.som = Date.now(); const s = (a, b) => (a && b ? Math.round((b - a) / 10) / 100 : null); anotaTempo({ quando: new Date(t.fim).toISOString(), rota: t.rota || 'pc', ate_texto: s(t.fim, t.texto), ate_primeiro_trecho: s(t.fim, t.ia), ate_som: s(t.fim, t.som) }); } }); on('fala-fim', (eu) => { if (eu !== falas) return; falando = false; if (lendo) { lendo = ''; conta(); } if (ocupado) muda('pensa'); else { corrente = null; escuta(); } });
   on('manda', (t) => { const x = String(t || '').trim().slice(0, 4000); if (x) pergunta(x, vivo).catch((e) => diga(e.message, 6000, 'erro')); });
   /** Enquanto ele faz a pausa, o texto já vai sendo transcrito. Se ele continuar falando, a prévia é jogada fora. */
-  ipcMain.handle('previa', async (e, wav) => { if (quem(e) !== orbe || !vivo) return {}; try { const t = await C.ouve(Buffer.from(wav)); return { t, terminou: T.terminou(t) }; } catch (x) { return { erro: x.message }; } });
-  ipcMain.handle('ouve', async (e, { texto: feito, wav, fim }) => { if (quem(e) !== orbe || !vivo) return {}; muda('pensa'); tempo = { fim: fim || Date.now() }; try { let t = typeof feito === 'string' ? feito : await C.ouve(Buffer.from(wav)); if (!vivo) return {}; gravando = false; if (T.fantasma(t)) { if (junta) { retoma(); return {}; } if (!ocupado) escuta(); return {}; } if (T.tchau(t)) { junta = ''; diga('Até já.', 3000); alterna(false); return {}; } if (junta) { t = junta.replace(/[.…]+$/, '') + ' ' + t; junta = ''; } tempo.texto = Date.now(); for (let i = 0; i < 1200 && ocupado; i++) await dorme(50); if (ocupado) { diga('Ainda estou terminando a anterior.', 4000); return {}; } pergunta(t, true).catch(() => {}); return { t }; } catch (x) { diga(x.message, 9000, 'erro'); gravando = false; alterna(false); return {}; } });
+  ipcMain.handle('previa', async (e, wav) => { if (quem(e) !== orbe || !vivo) return {}; try { const t = await C.ouve(Buffer.from(wav)); if (t === null) { passou(); return {}; } return { t, terminou: T.terminou(t) }; } catch (x) { return { erro: x.message }; } });
+  ipcMain.handle('ouve', async (e, { texto: feito, wav, fim }) => { if (quem(e) !== orbe || !vivo) return {}; muda('pensa'); tempo = { fim: fim || Date.now() }; try { let t = typeof feito === 'string' ? feito : await C.ouve(Buffer.from(wav)); if (t === null) { passou(); return {}; } if (!vivo) return {}; gravando = false; if (T.fantasma(t)) { if (junta) { retoma(); return {}; } if (!ocupado) escuta(); return {}; } if (T.tchau(t)) { junta = ''; diga('Até já.', 3000); alterna(false); return {}; } if (junta) { t = junta.replace(/[.…]+$/, '') + ' ' + t; junta = ''; } tempo.texto = Date.now(); for (let i = 0; i < 1200 && ocupado; i++) await dorme(50); if (ocupado) { diga('Ainda estou terminando a anterior.', 4000); return {}; } pergunta(t, true).catch(() => {}); return { t }; } catch (x) { diga(x.message, 9000, 'erro'); gravando = false; alterna(false); return {}; } });
   const gira = async () => { if (!ocupado) await puxa().catch(() => {}); setTimeout(gira, ligada ? 3500 : 6000); }; gira();
   app.on('second-instance', () => { some(false); abrePapo(); }); app.on('before-quit', () => { app.saindo = true; V.fecha(); globalShortcut.unregisterAll(); }); app.on('window-all-closed', () => app.quit());
   if (process.env.JARVIS_TESTE) global.JT = { alterna, pergunta, abrePapo, estado: () => ({ st, vivo, ocupado, falando, ligada, decisoes, chat: chat.length }), orbe, papo, balao, som, cfg: () => cfg, corrente: () => corrente, chats: () => chats, chatsOk: () => chatsOk, lugar, chama, noVertex, cala };

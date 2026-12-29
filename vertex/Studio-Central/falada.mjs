@@ -11,6 +11,8 @@ Responda só ao que ele disse, em uma ou duas frases curtas, como um colega calm
 O texto dele vem de um transcritor e pode trazer palavra trocada: entenda pelo sentido e não comente o erro.
 Se for um fato que você não conhece ou que pode ter mudado, diga: "Isso eu não sei. Quer que eu pergunte ao Claude?"
 Você só conversa: nunca diga que fez, marcou, ligou, publicou ou enviou algo, nem ofereça fazer.`;
+/** Cada pessoa da equipe usa o mesmo modelo, com a função dela. O começo é igual para todas as falas: a memória do modelo aproveita. */
+export const sistemaDe = (q, ficha = '') => (q ? SISTEMA.replace('Você é o Jarvis, braço direito de Daniel.', `Você é ${q.nome}, da equipe de Daniel. Sua função: ${q.papel}${q.areaNome ? `, em ${q.areaNome}` : ''}. Fale do ponto de vista da sua função.`) + (ficha ? `\n\nSUA FICHA (referência)\n${ficha}` : '') : SISTEMA);
 /** Exemplos do jeito de falar. Com eles o modelo pequeno para de puxar trabalho em conversa solta. */
 export const JEITO = [['Oi', 'Oi, Daniel. Pode falar.'], ['Tudo bem por aí?', 'Tudo certo por aqui. E você, como está?'], ['Hoje foi puxado', 'Imagino. Descansa um pouco, o resto pode esperar.'], ['Quanto está o dólar agora?', 'Isso eu não sei. Quer que eu pergunte ao Claude?'], ['O que é um reels?', 'É um vídeo curto e vertical do Instagram, feito para alcançar gente nova.']].flatMap(([a, b]) => [{ role: 'user', content: a }, { role: 'assistant', content: b }]);
 /** Só pergunta sobre o trabalho dele recebe os dados. */
@@ -49,8 +51,10 @@ export function dados(p, agora = Date.now()) {
   const ags = (de, ate) => limpo((p.lia?.agenda || []).filter((x) => !x.feito && x.fim >= de && x.ini <= ate && (de === agora || x.ini >= de)).slice(0, 6).map((x) => `${x.dia ? 'o dia todo' : hora(x.ini)}: ${x.titulo}`)), ag = ags(agora, +fim), am = ags(+fim + 1, fim2), dec = limpo((p.missoes || []).filter((m) => m.estado === 'awaiting_approval').slice(0, 5).map((m) => `${m.titulo}, de ${m.donoNome}`)), and = limpo((p.missoes || []).filter((m) => m.estado !== 'awaiting_approval' && m.estado !== 'completed').slice(0, 5).map((m) => `${m.titulo}, com ${m.donoNome}${m.atraso ? `, atrasado ${m.atraso} dias` : ''}`)), lem = limpo((p.lembretes || []).slice(0, 5).map((l) => l.titulo + (l.quando ? `, ${l.quando.replace('T', ' ')}` : '')));
   const um = (n, l) => `${n}: ${l.length ? l.join('; ') : 'nada'}.`; return [um('Agenda de hoje', ag), um('Agenda de amanhã', am), um('Esperando a aprovação de Daniel', dec), um('Trabalhos em andamento', and), um('Lembretes', lem), 'O Vertex é o aplicativo da agência, neste PC. Nada é publicado sem o sim de Daniel.'].join('\n');
 }
+/** O que a pessoa tem na mão agora. */
+export function dadosDe(q, p) { const l = (p.missoes || []).filter((m) => m.dono === q.id && !BARRADO.test(m.titulo)), f = (n, x) => `${n}: ${x.length ? x.slice(0, 5).map((m) => m.titulo).join('; ') : 'nada'}.`; return [f('Seus trabalhos esperando a aprovação de Daniel', l.filter((m) => m.estado === 'awaiting_approval')), f('Seus trabalhos em andamento', l.filter((m) => !['awaiting_approval', 'completed'].includes(m.estado)))].join('\n'); }
 export function criarFalada({ base = 'http://127.0.0.1:11434', reserva = () => '', pequeno = process.env.D27_FALA_MODELO || PEQUENO, livreMB } = {}) {
-  let tem = null, visto = 0, carregando = null, oferta = null, usado = 0;
+  let tem = null, visto = 0, carregando = null, usado = 0; const ofertas = new Map();
   const pede = (c, o = {}, ms = 2000) => fetch(base + c, { signal: AbortSignal.timeout(ms), ...o });
   async function modelo() { if (tem && Date.now() - visto < 300000) return tem; const l = ((await (await pede('/api/tags')).json()).models || []).map((x) => x.name); tem = l.includes(pequeno) ? pequeno : reserva() || l[0] || ''; visto = Date.now(); if (!tem) throw Error('O Ollama não tem modelo neste PC.'); return tem; }
   const ps = async () => (await (await pede('/api/ps')).json()).models || [], ctx = (m) => (m === pequeno ? CONTEXTO : 16384);
@@ -65,16 +69,16 @@ export function criarFalada({ base = 'http://127.0.0.1:11434', reserva = () => '
     if (l.some((x) => new Date(x.expires_at) - agora > 27 * 60000)) return 'ocupado'; const cabe = (mb ?? 0) + l.reduce((n, x) => n + (x.size_vram || 0) / 1e6, 0); if (cabe < 4300) return 'sem espaço'; await aquece(); return 'pronto';
   }
   /** Responde aos pedaços. Quem chama pode cortar no meio pelo sinal. */
-  async function responde({ texto, painel, conversa = [], sinal, pedaco = () => {} }) {
+  async function responde({ texto, painel, conversa = [], quem = null, ficha = '', sinal, pedaco = () => {} }) {
     usado = Date.now(); const pronta = relogio(texto) || conta(texto); if (pronta) { pedaco(pronta); return { texto: pronta, conta: true }; }
     // "e amanhã?" logo depois de uma pergunta de trabalho ainda é trabalho
     const ant = conversa.filter((x) => x.de === 'daniel').at(-1), serve = trabalho(texto) || (texto.length < 30 && ant && Date.now() - new Date(ant.quando || 0) < 120000 && trabalho(ant.texto)), m = await modelo(), h = conversa.filter((x) => ['daniel', 'caio'].includes(x.de) && !BARRADO.test(x.texto)).slice(-8).map((x) => ({ role: x.de === 'daniel' ? 'user' : 'assistant', content: x.texto.slice(0, 500) })), agora = new Date().toLocaleString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-    const r = await fetch(base + '/api/chat', { method: 'POST', signal: sinal ? AbortSignal.any([sinal, AbortSignal.timeout(120000)]) : AbortSignal.timeout(120000), body: JSON.stringify({ model: m, stream: true, think: false, keep_alive: FICA, options: { num_ctx: ctx(m), num_predict: 160, temperature: 0.2 }, messages: [{ role: 'system', content: SISTEMA }, ...JEITO, ...h, { role: 'user', content: serve ? `DADOS (use só isto, sem acrescentar nada; "nada" quer dizer que não há)\n${dados(painel)}\nAgora: ${agora}\n\nPERGUNTA: ${texto}` : texto }] }) }); if (!r.ok) throw Error('A IA deste PC não respondeu.');
+    const r = await fetch(base + '/api/chat', { method: 'POST', signal: sinal ? AbortSignal.any([sinal, AbortSignal.timeout(120000)]) : AbortSignal.timeout(120000), body: JSON.stringify({ model: m, stream: true, think: false, keep_alive: FICA, options: { num_ctx: ctx(m), num_predict: 160, temperature: 0.2 }, messages: [{ role: 'system', content: sistemaDe(quem, ficha) }, ...JEITO, ...h, { role: 'user', content: serve ? `DADOS (use só isto, sem acrescentar nada; "nada" quer dizer que não há)\n${quem ? dadosDe(quem, painel) + '\n' : ''}${dados(painel)}\nAgora: ${agora}\n\nPERGUNTA: ${texto}` : texto }] }) }); if (!r.ok) throw Error('A IA deste PC não respondeu.');
     const de = new TextDecoder(); let resto = '', x = '', fim = {}; const linha = (l) => { if (!l.trim()) return; const j = JSON.parse(l); if (j.error) throw Error('A IA deste PC não respondeu.'); if (j.message?.content) { x += j.message.content; pedaco(j.message.content); } if (j.done) fim = j; };
     try { for await (const b of r.body) { const l = (resto + de.decode(b, { stream: true })).split('\n'); resto = l.pop(); l.forEach(linha); } linha(resto); } catch (e) { if (!sinal?.aborted) throw e; return { texto: x.trim(), cortada: true }; }
-    x = x.trim(); if (!x) throw Error('A IA deste PC respondeu vazio.'); oferta = OFERTA.test(x) ? { texto, quando: Date.now() } : null; return { texto: x, entra: fim.prompt_eval_count || 0, sai: fim.eval_count || 0 };
+    x = x.trim(); if (!x) throw Error('A IA deste PC respondeu vazio.'); ofertas.set(quem?.id || 0, OFERTA.test(x) ? { texto, quando: Date.now() } : null); return { texto: x, entra: fim.prompt_eval_count || 0, sai: fim.eval_count || 0 };
   }
   /** "Sim" logo depois de ele oferecer o Claude vale para a pergunta anterior. */
-  function aceitou(t) { const o = oferta; oferta = null; return o && Date.now() - o.quando < 120000 && SIM.test(plano(t).replace(/[.!?]+$/, '').replace(/[.!?]/g, ',')) ? o.texto : ''; }
+  function aceitou(t, id = 0) { const o = ofertas.get(id); ofertas.delete(id); return o && Date.now() - o.quando < 120000 && SIM.test(plano(t).replace(/[.!?]+$/, '').replace(/[.!?]/g, ',')) ? o.texto : ''; }
   return { responde, aquece, pronto, vigia, aceitou, carregando: () => !!carregando };
 }
