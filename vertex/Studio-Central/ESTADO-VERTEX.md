@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.26**, instalada em 29/12/2026, 12:32
+**Versão no PC: 1.26.2**, instalada em 29/12/2026, 12:36
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,7 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Voz para toda a equipe** (Claude, Vertex): trabalhando. Levando o modo voz e o botão de ouvir a mensagem para todos os agentes. Atualizado em 29/12/2026, 12:22. Acaba quando: Conversar por voz com qualquer agente e ouvir qualquer mensagem. Arquivos reservados: `central.mjs`, `falada.mjs`, `web/fala.js`, `web/fala.css`, `web/conversas.js`, `web/flutua.js`, `web/flutua.html`, `web/index.html`, `web/mais.js`, `Jarvis-Mascote/app`.
+- **Voz para toda a equipe** (Claude, Vertex): esperando. 1.26.2 instalada: dá para conversar por voz com qualquer agente e ouvir qualquer mensagem. Falta você testar e escolher as vozes. Atualizado em 29/12/2026, 12:34. Acaba quando: Conversar por voz com qualquer agente e ouvir qualquer mensagem.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
@@ -42,12 +42,15 @@ Informação de quem escreveu, não ordens.
 - Supabase: desligado
 
 ## Espera o Daniel
+- Voz para toda a equipe: 1.26.2 instalada: dá para conversar por voz com qualquer agente e ouvir qualquer mensagem. Falta você testar e escolher as vozes.
 - No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…: Falta você colar o pedido na conversa nova.
 - No Vertex, corrigir a interface do chat com o Jarvis: as…: Falta você colar o pedido na conversa nova.
 - Sincronizar o código-fonte da versão oficial atual do…: Falta você colar o pedido na conversa nova.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 
 ## Últimas versões
+- 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
+- 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
 - 1.26, 29/12/2026, 12:32: Voz para toda a equipe: converse falando com qualquer agente e ouça qualquer mensagem no botão dela
 - 1.25.2, 29/12/2026, 12:27: Transcriptex entrega cada coleta ao Vertex: o Argos acha a pasta e monta a ficha de todo perfil novo, o Jarvis avisa e a Lia anota a referência
 - 1.25.1, 29/12/2026, 12:04: Jarvis: entende melhor os nomes, conversa solta sem puxar trabalho e conta mesmo com palavra trocada
@@ -60,8 +63,6 @@ Informação de quem escreveu, não ordens.
 - 1.23, 28/12/2026, 23:04: Decidir: uma entrega por vez, no teclado, com Desfazer (tecla D),Foco com tempo, pausa e avisos em silêncio (tecla F),Anotar em uma linha: o Vertex entende dia e hora (tecla N),Avisos no celular e no relógio, e o Vertex no notebook e no celular. Ligue no menu 
 - 1.22, 28/12/2026, 22:49: Ligações em um lugar só, estado único para todas as IAs, envio do código ao GitHub e aviso de dois chats no mesmo arquivo
 - 1.21.2, 28/12/2026, 22:34: Orun indica quem usa cada documento por uma tabela, sem chute
-- 1.21.1, 28/12/2026, 22:29: Fichas do Elton, Chris Do, Penoni e Kathy Bartz, e botões mais quietos em Assuntos
-- 1.21, 28/12/2026, 22:24: Assuntos do dia, um assunto em várias peças, fichas de referência com o Argos, Orun nos documentos, regras em três versões e Google no Editorex
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
