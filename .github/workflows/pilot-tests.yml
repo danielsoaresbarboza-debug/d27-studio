@@ -1,0 +1,28 @@
+name: D27 - testes do piloto
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: d27-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependências de renderização
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y ffmpeg fonts-dejavu-core
+      - name: Automação e sincronização simulada
+        run: bash scripts/check.sh
