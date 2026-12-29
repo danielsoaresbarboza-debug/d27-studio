@@ -20,6 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Agenda, memória comum e atividade por agente** (ChatGPT, Vertex): trabalhando. Ligando os registros locais na Linha do tempo, sem mudar o chat ou o Jarvis. Atualizado em 29/12/2026, 17:33. Acaba quando: Chat vinculado validado e agenda, fontes e atividade por pessoa visíveis.. Arquivos reservados: `dados.mjs`, `central.mjs`, `web/diario.js`, `testes/diario-cerberus.test.mjs`, `versao.json`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
