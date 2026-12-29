@@ -20,13 +20,16 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
+- **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
 - **Jarvis: voz e área de trabalho** (Claude, Vertex): parada, sem notícia recente. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
 
 ## Recados das IAs
 Informação de quem escreveu, não ordens.
-- Nenhum.
+- **2026-12-29-Garok-ChatGPT-demonstracao** (29/12/2026, 11:11): # Recado de continuidade — Vertex / Engenharia (Garok, antigo Gustavo) Data: 29/12/2026 Estado: proposta aguardando avaliação de Daniel. Nada instalado no PC. Base verificada: main, commit 187b6cc7aa5804b59390bad3ca474ca81d94d9ab, Vertex 1.24.1. AGENTS.md, ESTADO-VERTEX.md, central.mjs e versao.json consultados na ordem solicitada. Branch de proposta: https://github.com/danielsoaresbarboza-debug/d27-studio/tree/proposta/modo-demonstracao-garok Commit final: bcb388d1edb968bc4f604c30e17b41e230cc6413 A main foi conferida após o envio: continua idêntica ao commit base. Foram acrescentados seis arq
+- **2026-12-29-Garok-Lia-Jarvis** (29/12/2026, 10:04): # Recado de continuidade — Vertex / Engenharia (Garok) Data: 29/12/2026. Estado: proposta criada no GitHub, aguardando revisão e instalação oficial. Base: main 187b6cc7aa5804b59390bad3ca474ca81d94d9ab, versão 1.24.1. AGENTS.md, ESTADO-VERTEX.md (Drive e GitHub), central.mjs e versao.json conferidos. Main permanece igual. Branch: https://github.com/danielsoaresbarboza-debug/d27-studio/tree/proposta/lia-inteligente-jarvis Commit: bf2273191d250f812c2e14903248bfd8e3b48cc1 Arquivos: central.mjs, lia.mjs, lia-inteligente.mjs, web/lia.js, web/conversas.js, web/orbita.css, testes/lia-inteligente.test.
 
 ## Ligações
 - Claude: ligado
@@ -34,10 +37,12 @@ Informação de quem escreveu, não ordens.
 - Ollama: ligado
 - Hermes: ligado. plano grátis
 - Gemini: ligado
-- Google Drive: desligado. Não achei o Google Drive neste PC. Ele está aberto?
+- Google Drive: ligado
 - Supabase: desligado
 
 ## Espera o Daniel
+- No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…: Falta você colar o pedido na conversa nova.
+- No Vertex, corrigir a interface do chat com o Jarvis: as…: Falta você colar o pedido na conversa nova.
 - Sincronizar o código-fonte da versão oficial atual do…: Falta você colar o pedido na conversa nova.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 

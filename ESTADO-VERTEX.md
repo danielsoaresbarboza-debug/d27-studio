@@ -20,6 +20,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
+- **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
 - **Jarvis: voz e área de trabalho** (Claude, Vertex): parada, sem notícia recente. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
@@ -30,7 +32,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Ollama: ligado
 - Hermes: ligado. plano grátis
 - Gemini: ligado
-- Google Drive: desligado. Não achei o Google Drive neste PC. Ele está aberto?
+- Google Drive: ligado
 - Supabase: desligado
 
 ## Últimas versões
