@@ -1,6 +1,6 @@
 /* Editorex dentro do Vertex: só a aparência. O aplicativo original, do celular, não muda. */
-@font-face{font-family:"D27 Saira";src:url(_vertex/saira-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"D27 Texto";src:url(_vertex/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"D27 Saira";src:url(saira-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"D27 Texto";src:url(instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#0b141a;--card:#132028;--card2:#1c2c35;--line:#d6ecf41c;--tx:#e8f0f2;--mut:#a9bbc1;--acc:#ffbf00;--acc2:#ffd661;--err:#ff8a82;--grad:linear-gradient(#ffc821,#ffbf00);--poco:#070e12;--t:"D27 Texto","Segoe UI",sans-serif;--h:"D27 Saira","Segoe UI",sans-serif}
 html,body{background:var(--bg)!important;font:400 15.5px/1.5 var(--t)!important}body{padding:60px 0 0!important}
 button,.btn,.sel,.inp,textarea.txt,.campo textarea,#busca .lin input{font-family:var(--t)!important;font-weight:450!important}button b,.fila-item .tt{font-weight:500!important}

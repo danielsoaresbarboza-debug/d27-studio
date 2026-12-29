@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.33**, instalada em 29/12/2026, 20:15
+**Versão no PC: 1.33.1**, instalada em 29/12/2026, 20:18
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -21,7 +21,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 
 ## Quem está mexendo agora
 - **Visual do Vertex** (Claude, Vertex): trabalhando. 1.32 instalada (Grok e revisão do Gemini). Agora o Storyex e os stories do dia, na 1.34. O código da 1.32 está livre para a 1.33 das integrações. No central.mjs só entro no fim, com umas dez linhas. Atualizado em 29/12/2026, 20:04. Arquivos reservados: `stories-local/index.html`, `stories-dia.mjs`, `web/stories-dia.js`, `web/stories-dia.css`, `apps.mjs`.
-- **Integrações do Vertex** (Claude, Vertex): trabalhando. Montando a 1.33: crachá dos agentes, ferramentas sem IA e fluxos ligados aos aplicativos. Espero a 1.32 do visual e junto com ela. Atualizado em 29/12/2026, 19:52. Acaba quando: Um carrossel vai do pedido ao Editorex sem retrabalho e cada fluxo mostra suas ferramentas.. Arquivos reservados: `ferramentas.mjs`, `cracha.mjs`, `trabalho.mjs`, `revisao.mjs`, `web/ferramentas.js`, `web/processos.js`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. 1.31.1: Gemini na fila das IAs gratuitas. Falta você dizer se quer o Grok e se o Gemini pode ler os seus documentos. Atualizado em 29/12/2026, 19:15.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
@@ -36,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.33.1, 29/12/2026, 20:18: Tela nova, Stories do dia: a sequência pronta para você revisar, com ou sem caixinha. Nasce desligada,Storyex com as artes do Editorex: letras, perfil, degradê, vidro e foto desfocada no fundo,Visual novo no Storyex: foto em moldura com o texto em vidro
 - 1.33, 29/12/2026, 20:15: Ferramentas sem IA dentro dos Fluxos: Conferex, Montex, Ordenex, Metrex, Fatiex, Limpex, Linkex e Repetex,Aprovou o carrossel ou a imagem? Ele abre montado no Editorex. Baixou as imagens, o fluxo anda sozinho,Cada pessoa abre só com o que usa: cerca de quatro 
 - 1.32, 29/12/2026, 20:03: O Grok entrou na equipe: lê o X e traz o que está em alta, com cada post conferido antes de aparecer,O Gemini confere os textos por uma lista fechada. Corrige uma vez, confere só a correção e o que sobrar aparece para você decidir,A revisão não segura mais ent
 - 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
@@ -49,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
 - 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
-- 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -114,6 +113,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `ronda.mjs`: A ronda do Jarvis: de minuto em minuto ele olha prazos, peças paradas, limites e erros. Isso é conta, não usa IA. A IA do PC só entra para escrever o resumo do dia.
 - `semana.mjs`: Revisão da semana e medição das melhorias. Tudo é conta sobre o que ficou registrado. Sem dado suficiente, diz que falta dado.
 - `sessoes.mjs`: Conversas do Claude Code e do Codex guardadas neste PC. Só leitura, só o começo de cada arquivo, nada sai daqui.
+- `stories-dia.mjs`: Stories do dia: a sequência pronta para Daniel revisar. Ordem fixa: pesquisa, texto, conferência do programa, regras do Hermes, revisão do Gemini, Daniel.
 - `studio-vivo.mjs`: O motor do Studio (central6.js) fica aberto por dias. Se o código dele mudou no disco depois que ele abriu, ele responde com regras antigas.
 - `testar-conversa.mjs`: Teste do plano "Voz e janela do Claude", só com a Cora. Não muda a Central, não registra nada nela e não apaga nada.
 - `trabalho.mjs`: O Claude Code e o Codex de verdade dentro da conversa: trabalham no PC, mostram cada passo e pedem permissão na tela.

@@ -4,7 +4,7 @@ import { NOME } from './motores.mjs';
 import { confere10x } from './processos.mjs';
 import { conferex, montex, lacunas, faltasReais, citadas } from './ferramentas.mjs';
 /** Lista fechada: a revisão confere isto e nada mais. O que não está aqui não segura a entrega. */
-const REV = `Você é a última conferência antes de Daniel ler. Confira SÓ estes cinco itens:
+export const REV = `Você é a última conferência antes de Daniel ler. Confira SÓ estes cinco itens:
 pedido: a entrega trata do tema, do formato e da quantidade pedidos.
 fato: não há número, dado, citação ou vivência de Daniel que o material contradiga ou que apareça como certo sem vir do pedido ou do material. [PREENCHER] está certo: é o jeito combinado de marcar o que falta.
 formato: a estrutura está inteira e dentro dos limites pedidos.
