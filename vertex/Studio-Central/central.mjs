@@ -127,9 +127,16 @@ const placar = () => { const p = {}; for (const d of json(F_DUE, [])) if (d.voto
 const F_CHAT = join(DADOS, 'minhas-conversas.json'), F_REU = join(DADOS, 'minhas-reunioes.json'), F_CHE = join(DADOS, 'minhas-chefias.json'), grava = (f, x) => { writeFileSync(f + '.tmp', JSON.stringify(x, null, 1)); renameSync(f + '.tmp', f); cache.chave = ''; };
 const chat = () => json(F_CHAT, []), reunioes = () => json(F_REU, []), mudaR = (id, x) => { const l = reunioes(), i = l.findIndex((y) => y.id === id); if (i < 0) return; l[i] = { ...l[i], ...(typeof x === 'function' ? x(l[i]) : x) }; grava(F_REU, l); };
 let pensando = false; const emReuniao = new Set(), pn = () => JSON.parse(estado().corpo).painel, liga = (ia, sis, t, o) => MT.chama(ia, sis, t, o), conectadas = () => {const r=MT.rota('Conselho','');return r.faz?[r.faz,r.revisa].filter(Boolean):MT.livres().slice(0,2)};
-/** Tenta a IA preferida e, se ela falhar, passa para a próxima livre. */
-async function fala(pref, sis, t, k, trata) { const fila = [...new Set([pref, ...MT.livres()])].filter(Boolean).slice(0, 3); let erro; for (const ia of fila) try { return { ia, t: await liga(ia, sis, t, k ? aoVivo(k, ia, trata) : {}) }; } catch (e) { erro = e; } finally { if (k) poeVivo(k); } throw erro || Error('Nenhuma IA respondeu.'); }
-const escolheIA = (k) => { const l = MT.livres(); return l.includes(k) || (['hermes', 'gemini'].includes(k) && motores[k]) ? k : l[0]; }, semIA = () => { const L = MT.uso().limites, v = ['claude', 'codex'].map((k) => [k, ['curto', 'semana'].map((j) => L[k]?.[j]).find((x) => x?.p >= 100)]).filter(([, x]) => x); return v.length ? v.map(([k, x]) => `O ${NOME[k]} está no limite${x.volta ? ` e volta às ${new Date(x.volta * 1000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''}.`).join(' ') : 'Nenhuma IA respondeu à conferência de login. Em IAs, toque em Conferir agora.'; };
+/** Hermes fica no PC. As demais IAs podem usar a próxima livre. */
+async function fala(pref, sis, t, k, trata) { const fila = pref === 'hermes' ? ['hermes'] : [...new Set([pref, ...MT.livres()])].filter(Boolean).slice(0, 3); let erro; for (const ia of fila) try { return { ia, t: await liga(ia, sis, t, k ? aoVivo(k, ia, trata) : {}) }; } catch (e) { erro = e; } finally { if (k) poeVivo(k); } throw erro || Error('Nenhuma IA respondeu.'); }
+const escolheIA = (k) => {
+  if (k === 'hermes') {
+    if (!motores.hermes) throw Error('Hermes local indisponível. Nenhuma outra IA foi chamada.')
+    return k
+  }
+  const l = MT.livres()
+  return l.includes(k) || (k === 'gemini' && motores[k]) ? k : l[0]
+}, semIA = () => { const L = MT.uso().limites, v = ['claude', 'codex'].map((k) => [k, ['curto', 'semana'].map((j) => L[k]?.[j]).find((x) => x?.p >= 100)]).filter(([, x]) => x); return v.length ? v.map(([k, x]) => `O ${NOME[k]} está no limite${x.volta ? ` e volta às ${new Date(x.volta * 1000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''}.`).join(' ') : 'Nenhuma IA respondeu à conferência de login. Em IAs, toque em Conferir agora.'; };
 const EQ = criarEquipe({ studio: STUDIO, saida: join(DADOS, 'equipe-claude'), pessoas: () => pn().equipe, conversas: () => json(F_PES, {}), claude: () => programa('claude')?.[0] || '', curta: (id, n) => RS?.de(id, n) || '', extra: (id) => (id === ARGOS ? DO?.instrucao() || '' : id === IRIS ? INSTRUCOES : id === DESIGNER ? INSTR_DESIGNER : ''), regras: (id) => ME.regras(id) }); let seloEq = '';
 const refazEquipe = () => { const s = EQ.selo() + '.' + (() => { try { return statSync(F_PES).mtimeMs; } catch { return 0; } })(); if (s === seloEq) return; try { EQ.gera(); seloEq = s; } catch (e) { console.warn('Equipe:', e.message); } };
 /** Até onde ele já leu, por pessoa. Vale para o Vertex e para o Jarvis da área de trabalho. */

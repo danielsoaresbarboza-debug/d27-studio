@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.24.2**, instalada em 29/12/2026, 10:31
+**Versão no PC: 1.24.3**, instalada em 29/12/2026, 11:10
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,10 +20,9 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Jarvis: voz e área de trabalho** (Claude, Vertex): trabalhando. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
-- **Validação local do Caio e das rotas gratuitas** (ChatGPT, Vertex): esperando. 1.24.2 instalada. Hermes no Qwen local. Falta combinar a fila geral de conversa em central.mjs com Daniel, por reserva do Claude. Atualizado em 29/12/2026, 10:31. Acaba quando: Verificar aprovação e alternativas sem cobrança.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
+- **Jarvis: voz e área de trabalho** (Claude, Vertex): parada, sem notícia recente. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
 
 ## Ligações
 - Claude: ligado
@@ -35,6 +34,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.24.3, 29/12/2026, 11:10: A conversa com Hermes permanece local mesmo quando ele falha.
 - 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
 - 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
 - 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
@@ -48,7 +48,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.20, 28/12/2026, 22:14: Busca rápida: Ctrl+K acha telas, pessoas, trabalhos e documentos, ou manda o pedido ao Jarvis,Botão direito em um trabalho ou pessoa abre as ações,Excluir e apagar mensagem agora têm Desfazer,Menu lateral inteiro na tela, e um só botão amarelo por vez,O que vo
 - 1.19, 28/12/2026, 21:25: Avisos com botões quando alguém termina ou fala com você,Conversas pequenas e flutuantes, em qualquer tela do Vertex,Os avisos e as conversas também aparecem no Jarvis da área de trabalho,A sua foto nos fluxos e no perfil
 - 1.18, 28/12/2026, 21:16: A equipe pesquisa na internet, com link e data. O Threads abre com o texto pronto. Pedido sem assunto recebe três temas.
-- 1.17, 28/12/2026, 21:13: Rostos e hologramas novos, um por pessoa da equipe,Nomes novos, no estilo da Cora. O nome antigo ainda funciona quando você fala,Conversas lado a lado ou em grade, até dez ao mesmo tempo,Passar trabalho para o designer de interface voltou a funcionar
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
