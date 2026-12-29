@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.32**, instalada em 29/12/2026, 20:03
+**Versão no PC: 1.33**, instalada em 29/12/2026, 20:15
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -36,6 +36,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.33, 29/12/2026, 20:15: Ferramentas sem IA dentro dos Fluxos: Conferex, Montex, Ordenex, Metrex, Fatiex, Limpex, Linkex e Repetex,Aprovou o carrossel ou a imagem? Ele abre montado no Editorex. Baixou as imagens, o fluxo anda sozinho,Cada pessoa abre só com o que usa: cerca de quatro 
 - 1.32, 29/12/2026, 20:03: O Grok entrou na equipe: lê o X e traz o que está em alta, com cada post conferido antes de aparecer,O Gemini confere os textos por uma lista fechada. Corrige uma vez, confere só a correção e o que sobrar aparece para você decidir,A revisão não segura mais ent
 - 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
 - 1.31, 29/12/2026, 19:12: A Lia acompanha as conversas sozinha e anota ideias, pendências, decisões e compromissos no Caderno. A mesma conversa do Claude Code pode continuar no aplicativo do Claude, no celular
@@ -49,7 +50,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
 - 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
 - 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
-- 1.26, 29/12/2026, 12:32: Voz para toda a equipe: converse falando com qualquer agente e ouça qualquer mensagem no botão dela
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -68,13 +68,16 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `contas.mjs`: 
 - `continuidade.mjs`: Um estado só para todas as IAs. O Vertex escreve o retrato dele no Drive, na própria pasta e no GitHub; ninguém precisa lembrar de atualizar.
 - `conversas.mjs`: 
+- `cracha.mjs`: O crachá de cada pessoa no Claude Code: com que ferramentas ela abre e com quanto esforço pensa. Quem não programa não carrega as ferramentas de quem programa.
 - `dados.mjs`: Transforma os registros do Studio em (1) mapa 3D e (2) painel do dono. Função pura: não lê disco nem rede.
 - `dossies.mjs`: Fichas de referência: uma página por pessoa estudada. O estudo inteiro é lido uma vez; depois a equipe recebe só a página.
 - `ensaio-caio.mjs`: 
 - `equipe.mjs`: A equipe como ela era nos chats do ChatGPT: instruções originais, memória e uma pasta por pessoa para o Claude Code.
 - `falada.mjs`: Conversa falada do Jarvis, com a IA deste PC. Decide o que fica aqui e o que precisa do Claude ou do GPT; quem usa avisa antes.
+- `ferramentas.mjs`: As ferramentas do Vertex: trabalho repetido que o programa faz sozinho, sem gastar IA. Funções puras: recebem texto ou números e devolvem texto ou números.
 - `fluxo.mjs`: O caminho padrão de todo conteúdo do Instagram: tema, texto, sua aprovação, arte ou gravação, postar.
 - `fora.mjs`: Vertex fora deste computador: aviso no celular e no relógio (ntfy) e acesso por outro aparelho (Tailscale). Os dois nascem desligados.
+- `gastos.mjs`: Quanto cada pessoa, cada etapa e cada peça gastou de verdade. A conta vem da resposta da própria IA; aqui só se sabe de quem era o trabalho.
 - `gestao.mjs`: Leitura de gestão e linha do tempo. Só contas sobre registros reais; nada é estimado sem dizer.
 - `hermes-pc.mjs`: 
 - `instalar-ias.mjs`: Instala e testa o Ollama, o Gemini (Antigravity CLI) e o Grok sem terminal. A Central chama; o Instalar-IAs.cmd também serve. Pode repetir: pula o que já está pronto.
@@ -94,7 +97,10 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `novidades.mjs`: Olha a pasta de atualizações e chama o atualizador quando a Central está livre.
 - `nuvem.mjs`: Ponte com o Supabase. Desligada até Daniel rodar Ligar-Nuvem.cmd. O SQLite do PC continua sendo a fonte: a nuvem recebe um espelho e devolve pedidos do celular.
 - `obras.mjs`: Engenharia: cada chat que mexe em um aplicativo é uma obra. A pessoa é fixa; a obra nasce, entrega e sai da mesa.
+- `oficina.mjs`: A oficina: um lugar só para as ferramentas sem IA, os crachás, a pasta arrumada, o Orun e o que se repete.
+- `ordenex.mjs`: Ordenex: organiza uma pasta por tipo de arquivo, sem IA. Mostra a lista antes, nunca apaga e desfaz a última arrumação.
 - `organiza.mjs`: Orun, documentos: lê cada um com a IA deste PC, etiqueta, aponta repetidos e avisa quem deve usar. Não renomeia nem move nada sem a lista aprovada.
+- `orun.mjs`: O Orun engenheiro de documentos: encurta a instrução de cada pessoa, aprende com o que voltou e só troca depois de provar com pedidos reais e com o sim de Daniel.
 - `peca.mjs`: Conselho para melhorar uma peça: cada IA opina sem ver a outra, uma escreve, as outras avaliam, e só quem apontou a falha pode dar por resolvida.
 - `pesquisa.mjs`: Pesquisa na internet para a equipe inteira. O Gemini ou o Claude procura; este programa abre cada link para conferir antes de alguém usar.
 - `pontes.mjs`: Pontes com os apps do Daniel. Funções puras: recebem texto, devolvem o formato que cada app já entende.

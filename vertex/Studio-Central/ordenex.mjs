@@ -1,0 +1,24 @@
+// Ordenex: organiza uma pasta por tipo de arquivo, sem IA. Mostra a lista antes, nunca apaga e desfaz a última arrumação.
+import { readdirSync, statSync, readFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
+import { join, extname, basename } from 'node:path';
+import { BARRADO } from './nuvem.mjs';
+const GRUPO = { Imagens: 'png jpg jpeg webp gif avif heic heif bmp tif tiff svg raw cr2 cr3 nef arw dng', Vídeos: 'mp4 mov m4v mkv avi webm mts insv lrv', Áudios: 'mp3 wav m4a ogg opus flac aac', Documentos: 'pdf doc docx odt rtf txt md epub', Planilhas: 'xls xlsx csv ods tsv', Apresentações: 'ppt pptx odp key', Instaladores: 'exe msi apk apks xapk dmg appinstaller msix', Compactados: 'zip rar 7z tar gz tgz', 'Edição e arte': 'psd ai fig prproj aep xd indd cube lut lrtemplate xmp', Fontes: 'ttf otf woff woff2', Páginas: 'html htm mhtml json' };
+const DE = Object.fromEntries(Object.entries(GRUPO).flatMap(([g, l]) => l.split(' ').map((x) => ['.' + x, g]))), PULA = /^(?:\.|~\$|desktop\.ini$|thumbs\.db$)|\.(?:lnk|url|ini|crdownload|part|partial|tmp|download|gdoc|gsheet|gslides)$/i;
+export const PASTAS = new Set([...Object.keys(GRUPO), '_Repetidos']);
+export function criarOrdenex({ ler, gravar, lugares }) {
+  let plano = null; const casa = (id) => { const l = lugares().find((x) => x.id === id); if (!l || !existsSync(l.pasta)) throw Error('Não achei essa pasta neste PC.'); return l; };
+  const livre = (d, nome, usados) => { let n = nome, i = 1; const e = extname(nome), b = basename(nome, e); while (usados.has(join(d, n).toLowerCase()) || existsSync(join(d, n))) n = `${b} (${++i})${e}`; usados.add(join(d, n).toLowerCase()); return n; };
+  /** Só olha os arquivos soltos da pasta. O que já está em subpasta fica onde está. */
+  function previa(id, agora = Date.now()) {
+    const L = casa(id), arqs = [], fora = { quartel: 0, outros: 0, novos: 0 }; for (const d of readdirSync(L.pasta, { withFileTypes: true })) { if (!d.isFile() || PULA.test(d.name)) continue; if (BARRADO.test(d.name)) { fora.quartel++; continue; } let s; try { s = statSync(join(L.pasta, d.name)); } catch { continue; } if (agora - s.mtimeMs < 120000) { fora.novos++; continue; } arqs.push({ nome: d.name, t: s.size, m: s.mtimeMs, g: DE[extname(d.name).toLowerCase()] || '' }); if (arqs.length > 5000) break; }
+    const porT = new Map(); for (const a of arqs) if (a.t > 0 && a.t < 3e8) porT.set(a.t, [...(porT.get(a.t) || []), a]); for (const g of porT.values()) { if (g.length < 2) continue; const vi = new Map(); for (const a of g.sort((x, y) => x.nome.length - y.nome.length || x.m - y.m)) { let h; try { h = createHash('sha1').update(readFileSync(join(L.pasta, a.nome))).digest('hex'); } catch { continue; } if (vi.has(h)) { a.rep = vi.get(h); a.g = '_Repetidos'; } else vi.set(h, a.nome); } }
+    const usados = new Set(), l = []; for (const a of arqs) { if (!a.g) { fora.outros++; continue; } l.push({ de: a.nome, para: a.g + '/' + livre(join(L.pasta, a.g), a.nome, usados), t: a.t, m: a.m, ...(a.rep ? { rep: a.rep } : {}) }); }
+    plano = { id: randomUUID().slice(0, 12), lugar: id, em: agora, l }; const g = {}; for (const x of l) { const k = x.para.split('/')[0]; (g[k] ||= { n: 0, t: 0, ex: [] }).n++; g[k].t += x.t; if (g[k].ex.length < 4) g[k].ex.push(x.de); }
+    return { id: plano.id, nome: L.nome, total: l.length, grupos: Object.entries(g).map(([k, v]) => ({ pasta: k, ...v })).sort((a, b) => b.n - a.n), fora }; }
+  function aplica(pid) { const p = plano; if (!p || p.id !== pid || Date.now() - p.em > 9e5) throw Error('Essa lista venceu. Peça de novo.'); const L = casa(p.lugar), feito = []; let pulou = 0;
+    for (const x of p.l) { const a = join(L.pasta, x.de), b = join(L.pasta, x.para); try { const s = statSync(a); if (s.size !== x.t || s.mtimeMs !== x.m || existsSync(b)) { pulou++; continue; } mkdirSync(join(b, '..'), { recursive: true }); renameSync(a, b); feito.push([x.de, x.para]); } catch { pulou++; } }
+    plano = null; if (feito.length) { const x = ler(); x.ultima = { lugar: p.lugar, nome: L.nome, quando: new Date().toISOString(), l: feito }; gravar(x); } return { feitos: feito.length, pulou, nome: L.nome }; }
+  function desfaz() { const x = ler(), u = x.ultima; if (!u) throw Error('Não há arrumação para desfazer.'); const L = casa(u.lugar); let n = 0; const fica = []; for (const [de, para] of u.l) { const a = join(L.pasta, para), b = join(L.pasta, de); try { if (!existsSync(a) || existsSync(b)) { fica.push([de, para]); continue; } renameSync(a, b); n++; } catch { fica.push([de, para]); } } if (fica.length && n) x.ultima.l = fica; else delete x.ultima; gravar(x); return { voltou: n, ficou: fica.length }; }
+  return { previa, aplica, desfaz, ultima: () => { const u = ler().ultima; return u ? { nome: u.nome, quando: u.quando, n: u.l.length } : null; } };
+}

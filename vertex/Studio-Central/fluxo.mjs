@@ -5,7 +5,7 @@ export const FORMATOS = {
   carrossel: { nome: 'Carrossel', dono: 29, inicio: 'Carrossel', kind: 'Carrossel', app: 'motor' },
   'carrossel-x': { nome: 'Carrossel estilo Twitter', dono: 3, inicio: 'Carrossel do X', kind: 'Carrossel X', app: 'motor' },
   pessoa: { nome: 'Carrossel sobre pessoa', dono: 19, inicio: 'Carrossel sobre pessoa', kind: 'Carrossel sobre pessoas', app: 'motor' },
-  imagem: { nome: 'Imagem única', dono: 17, inicio: 'Imagem única', kind: 'Imagem única', app: 'canva', pede: 'ENTREGA: em três partes com os títulos "## Texto da arte" (até 20 palavras), "## Foto" (descreva a imagem de fundo) e "## Legenda" (pronta para colar no Instagram). Não invente fatos.' },
+  imagem: { nome: 'Imagem única', dono: 17, inicio: 'Imagem única', kind: 'Imagem única', app: 'motor', pede: 'ENTREGA: em quatro partes com os títulos "## Texto da arte" (até 20 palavras), "## Foto" (descreva a imagem de fundo), "## Busca" (2 a 5 palavras em inglês para achar a foto) e "## Legenda" (pronta para colar no Instagram). Não invente fatos.' },
   stories: { nome: 'Stories', dono: 5, inicio: 'Stories, sequência', kind: 'Stories', app: 'ponto' },
   reels: { nome: 'Reels', dono: 4, inicio: 'Reels', kind: 'Reels', app: 'ponto', legenda: true },
 };

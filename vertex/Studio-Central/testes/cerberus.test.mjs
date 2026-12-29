@@ -45,15 +45,16 @@ test('A orientação só afeta o agente escolhido após aprovação, e pode ser 
  assert.equal(ficha(db,p).regras.length,0)
  db.close()
 })
-test('Parecer inválido não libera entrega. Corrigida passa novamente pelo GPT',async()=>{
+test('Parecer inválido chega ao Daniel com aviso, nunca como aprovado. Corrigida passa novamente pelo GPT',async()=>{
  const fila=['rascunho','{"ok":false,"problemas":["refazer"]}','corrigido','{"ok":true,"problemas":[]}','rascunho','{}']
  const l={},chamadas=[]
  const pr=criarProducao({acervo:{contexto:async()=>[]},ler:()=>l,gravar:()=>{},motores:{chama:async(k,s)=>{chamadas.push(k);assert.ok(s.includes(k==='claude'?'Autor D27':'Revisor D27'));return fila.shift()}}})
  const op={pedido:'legenda',faz:'claude',revisa:'codex',perfil:{texto:'Autor D27'},revisor:{texto:'Revisor D27'}}
  assert.equal(await pr.produz('teste',op),'corrigido')
  assert.deepEqual(chamadas,['claude','codex','claude','codex'])
- await assert.rejects(pr.produz('teste2',op),/inválido/)
- assert.ok(!l.teste2.pronta)
+ assert.equal(await pr.produz('teste2',op),'rascunho')
+ assert.match(l.teste2.ressalvas.join(' '),/não conseguiu conferir/)
+ assert.ok(!l.teste2.passos.some(p=>/aprovou/.test(p.oque)))
 })
 
 import {validarLimite} from '../producao.mjs'
