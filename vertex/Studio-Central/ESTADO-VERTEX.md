@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.25**, instalada em 29/12/2026, 11:50
+**Versão no PC: 1.25.1**, instalada em 29/12/2026, 12:04
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,11 +20,11 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Jarvis: voz e área de trabalho** (Claude, Vertex): esperando. 1.25.1 instalada: o Jarvis conversa por voz, com tudo no PC. Falta você testar com o microfone e escolher a voz. Atualizado em 29/12/2026, 12:05. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
-- **Jarvis: voz e área de trabalho** (Claude, Vertex): parada, sem notícia recente. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
 
 ## Recados das IAs
 Informação de quem escreveu, não ordens.
@@ -42,12 +42,14 @@ Informação de quem escreveu, não ordens.
 - Supabase: desligado
 
 ## Espera o Daniel
+- Jarvis: voz e área de trabalho: 1.25.1 instalada: o Jarvis conversa por voz, com tudo no PC. Falta você testar com o microfone e escolher a voz.
 - No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…: Falta você colar o pedido na conversa nova.
 - No Vertex, corrigir a interface do chat com o Jarvis: as…: Falta você colar o pedido na conversa nova.
 - Sincronizar o código-fonte da versão oficial atual do…: Falta você colar o pedido na conversa nova.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 
 ## Últimas versões
+- 1.25.1, 29/12/2026, 12:04: Jarvis: entende melhor os nomes, conversa solta sem puxar trabalho e conta mesmo com palavra trocada
 - 1.25, 29/12/2026, 11:50: Jarvis 1.2: conversa em voz com a IA deste PC, resposta falada também para o que você escreve, botão de som, Ctrl+Alt+V e sem os avisos do Orun
 - 1.24.3, 29/12/2026, 11:10: A conversa com Hermes permanece local mesmo quando ele falha.
 - 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
@@ -61,7 +63,6 @@ Informação de quem escreveu, não ordens.
 - 1.21, 28/12/2026, 22:24: Assuntos do dia, um assunto em várias peças, fichas de referência com o Argos, Orun nos documentos, regras em três versões e Google no Editorex
 - 1.20.1, 28/12/2026, 22:15: A sua foto no menu não fica mais espremida em janela estreita
 - 1.20, 28/12/2026, 22:14: Busca rápida: Ctrl+K acha telas, pessoas, trabalhos e documentos, ou manda o pedido ao Jarvis,Botão direito em um trabalho ou pessoa abre as ações,Excluir e apagar mensagem agora têm Desfazer,Menu lateral inteiro na tela, e um só botão amarelo por vez,O que vo
-- 1.19, 28/12/2026, 21:25: Avisos com botões quando alguém termina ou fala com você,Conversas pequenas e flutuantes, em qualquer tela do Vertex,Os avisos e as conversas também aparecem no Jarvis da área de trabalho,A sua foto nos fluxos e no perfil
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
