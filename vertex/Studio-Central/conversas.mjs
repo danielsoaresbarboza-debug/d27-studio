@@ -16,9 +16,11 @@ Se a resposta depender do que está acontecendo fora daqui (notícia, tendência
 As marcas são lidas pelo programa e não aparecem para ele.`;
 }
 /** Como cada mensagem entra no histórico que a IA lê. */
-export const paraIA = (m) => (m.entrega ? `[entregou "${m.titulo}", versão ${m.versao}]${m.corpo ? '\n' + m.corpo.slice(0, 3000) : ''}` : m.texto);
+export const paraIA = (m) => (m.entrega ? `[entregou "${m.titulo}", versão ${m.versao}]${m.corpo ? '\n' + m.corpo.slice(0, 3000) : ''}` : m.texto + (m.anexos?.length ? `\n[enviou: ${m.anexos.map((a) => a.nome).join(', ')}]` : ''));
 /** Entregas que esperam Daniel e ainda não foram mostradas na conversa de quem fez. */
 export function novasEntregas(missoes, ler) { return missoes.filter((m) => m.origem === 'expediente' && m.estado === 'awaiting_approval' && m.texto && Number.isInteger(m.dono) && !(ler(m.dono) || []).some((x) => x.entrega === m.id && x.versao === m.versao)).map((m) => ({ id: m.dono, m: { de: 'pessoa', entrega: m.id, versao: m.versao, titulo: m.titulo, tipo: m.tipo, corpo: m.texto.slice(0, 12000), texto: m.versao > 1 ? 'Mudei o que você pediu. Vê se agora está bom.' : 'Terminei. Lê e me diz se aprova ou o que mudar.' } })); }
 /** Só as últimas entregas guardam o texto inteiro, para o arquivo não crescer. */
-export function enxuga(l, max = 200, inteiras = 12) { let n = 0; return l.slice(-max).reverse().map((m) => (m.corpo && ++n > inteiras ? { ...m, corpo: '' } : m)).reverse(); }
+/** Só os últimos trabalhos guardam o detalhe de cada passo. */
+export function enxugaPassos(l, inteiros = 5) { let n = 0; return l.slice().reverse().map((m) => (m.passos && ++n > inteiros && m.passos.some((p) => p.d || p.novo) ? { ...m, passos: m.passos.slice(-30).map(({ k, t, sit }) => ({ k, t: String(t).slice(0, 160), sit })) } : m)).reverse(); }
+export function enxuga(l, max = 200, inteiras = 12) { let n = 0; return enxugaPassos(l).slice(-max).reverse().map((m) => (m.corpo && ++n > inteiras ? { ...m, corpo: '' } : m)).reverse(); }
 export const RESPOSTA = { aprovar: 'Fechado! Nada foi publicado ainda.', ajustar: 'Deixa comigo. Refaço com isso e mando a versão nova aqui.', cancelar: 'Certo, parei esse.' };

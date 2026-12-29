@@ -5,16 +5,7 @@
 #abertura button:disabled{opacity:.42}
 #abertura .vx-sair{position:absolute;top:max(16px,env(safe-area-inset-top));right:18px;z-index:3;opacity:.75}
 #abertura .vx-hero{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:var(--orb);aspect-ratio:1}
-#abertura .vx-orbe,#abertura .jv,#abertura canvas,#abertura svg,#abertura .vx-fallback{width:100%;height:100%;display:block;margin:0}
-#abertura .vx-fallback{background:radial-gradient(circle,#bcefff,#188aff 28%,transparent 45%)}
-#abertura .vx-nome{position:absolute;top:97%;width:100%;font-size:calc(var(--orb)*.083);letter-spacing:.39em;text-indent:.39em;font-weight:300}
 #abertura small{display:block;color:#9ebcd4;font-size:clamp(12px,1.5vw,21px);letter-spacing:.1em;text-indent:0;margin-top:12px}
-#abertura.vx-inicio:not(.quieto) .vx-orbe{animation:vx-zoom 5.5s both}
-#abertura.vx-inicio:not(.quieto) .vx-nome{animation:vx-title 5.5s both}
-#abertura.vx-inicio:not(.quieto) .vx-hero:after{content:"";position:absolute;inset:49.8% -60%;background:linear-gradient(90deg,transparent,#4bbfff88,#edfaff,#4bbfff88,transparent);box-shadow:0 0 22px #289eff;animation:vx-beam 5.5s both}
-@keyframes vx-zoom{0%{opacity:0;transform:scale(6)}17%{opacity:1;transform:scale(3.8)}33%{transform:scale(.76);filter:brightness(1.8)}41%,59%{transform:scale(1.09);filter:brightness(1.35)}50%,70%,88%{opacity:1;transform:scale(1);filter:brightness(1.16)}100%{opacity:0;transform:scale(1.4)}}
-@keyframes vx-title{0%,33%{opacity:0;transform:translateY(18px);letter-spacing:.65em}54%,88%{opacity:1;transform:none;letter-spacing:.39em}100%{opacity:0}}
-@keyframes vx-beam{0%,29%{opacity:0;transform:scaleX(0)}34%{opacity:.9}45%,100%{opacity:0;transform:scaleX(1.7)}}
 #abertura.vx-show{overflow:auto;display:block;padding:65px 18px 26px;box-sizing:border-box;background:radial-gradient(ellipse at top,#072748,transparent 64%),#02060e}
 #abertura.vx-show .vx-hero{position:relative;transform:none;top:auto;left:auto;margin:0 auto;width:min(24dvh,240px)}
 #abertura.vx-show .vx-nome{display:none}
@@ -35,3 +26,11 @@
 
 #abertura .vx-sair:focus:not(:hover){outline-color:#87ccef55}
 #mov .acts:has([data-abertura]){flex-wrap:wrap;scroll-margin-block:170px}
+
+#abertura:not(.vx-show) .vx-hero{position:absolute;inset:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
+#abertura canvas{display:block;width:100%;height:100%}
+#abertura,#abertura.vx-show{--az:var(--d27-acento-claro);background:radial-gradient(ellipse at top,var(--d27-placa-alta),var(--d27-chao) 75%);color:var(--d27-texto);font-family:var(--d27-f-texto)}
+#abertura h2,#abertura .vx-tag{font-family:var(--d27-f-titulo)}
+#abertura .vx-fala,#abertura button{background:var(--d27-placa);border-color:color-mix(in srgb,var(--az) 30%,transparent);color:var(--d27-texto)}
+#abertura small{color:var(--d27-texto-2)}
+#abertura progress{accent-color:var(--d27-acento)}

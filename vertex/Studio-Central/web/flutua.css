@@ -23,3 +23,5 @@
 .fl-p{display:inline-flex;gap:5px}.fl-p i{width:7px;height:7px;border-radius:50%;background:#7fa0ad;animation:fl-p 1s infinite alternate}.fl-p i:nth-child(2){animation-delay:.25s}.fl-p i:nth-child(3){animation-delay:.5s}@keyframes fl-p{from{opacity:.3}}
 #flutua :is(button):focus-visible{outline:2px solid var(--d27-acento);outline-offset:2px}
 @media(max-width:900px){body:not(.fl-solo) #flutua{right:10px;bottom:84px}body:not(.fl-solo) .fl-hs{display:none}}
+
+#flutua .fl-pe{display:flex;align-items:center;gap:4px;min-height:28px;margin-top:-4px;font-size:13px;color:var(--d27-texto-3)}#flutua .fl-pe.eu{align-self:flex-end;min-height:0}

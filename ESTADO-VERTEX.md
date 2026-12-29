@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.28**, instalada em 29/12/2026, 18:14
+**Versão no PC: 1.31.1**, instalada em 29/12/2026, 19:15
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,11 +20,9 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Integrações do Vertex** (Claude, Vertex): trabalhando. 1.28 instalada: Gemini pesquisa. Agora: Claude Code de verdade na conversa, com anexos e permissão na tela, e recados do chat do Claude. Atualizado em 29/12/2026, 18:14. Arquivos reservados: `motores.mjs`, `central.mjs`, `conversas.mjs`, `continuidade.mjs`, `web/conversas.js`, `web/index.html`.
-- **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
-- **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
+- **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. 1.31.1: Gemini na fila das IAs gratuitas. Falta você dizer se quer o Grok e se o Gemini pode ler os seus documentos. Atualizado em 29/12/2026, 19:15.
+- **Visual do Vertex** (Claude, Vertex): esperando. 1.29.2 instalada: rodapé das conversas e IAs gratuitas. Continua faltando você ligar os avisos do celular e o Tailscale. Atualizado em 29/12/2026, 18:46.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
-- **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
 
 ## Ligações
 - Claude: ligado
@@ -36,6 +34,12 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
+- 1.31, 29/12/2026, 19:12: A Lia acompanha as conversas sozinha e anota ideias, pendências, decisões e compromissos no Caderno. A mesma conversa do Claude Code pode continuar no aplicativo do Claude, no celular
+- 1.30, 29/12/2026, 19:00: Claude Code e GPT Codex de verdade dentro de cada conversa: trabalham no PC, mostram cada passo e pedem permissão na tela. Envio de imagem e arquivo. Mesmo pedido para as três IAs, lado a lado
+- 1.29.2, 29/12/2026, 18:45: O Ollama faz na hora tarefas simples, como organizar, listar e resumir
+- 1.29.1, 29/12/2026, 18:40: O Ollama recebe só o essencial da conversa e responde ao que você pediu,O registro do OpenCode mostra em que etapa ele parou, e a espera caiu para 45 segundos
+- 1.29, 29/12/2026, 18:35: Conversas: hora, ouvir, copiar e o menu em uma linha só, sem nada por cima do texto,Escolheu Ollama ou OpenCode? O plano pago nunca entra no lugar,OpenCode tenta outros modelos gratuitos quando um trava, e guarda o motivo,Tarefa mecânica vai primeiro para o Ol
 - 1.28, 29/12/2026, 18:14: O Gemini pesquisa na internet para a equipe, com o Claude de reserva. Cada link é aberto e conferido antes de alguém usar. O Jarvis e todos os agentes podem pedir pesquisa durante a conversa
 - 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
 - 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
@@ -44,21 +48,17 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
 - 1.26, 29/12/2026, 12:32: Voz para toda a equipe: converse falando com qualquer agente e ouça qualquer mensagem no botão dela
 - 1.25.2, 29/12/2026, 12:27: Transcriptex entrega cada coleta ao Vertex: o Argos acha a pasta e monta a ficha de todo perfil novo, o Jarvis avisa e a Lia anota a referência
-- 1.25.1, 29/12/2026, 12:04: Jarvis: entende melhor os nomes, conversa solta sem puxar trabalho e conta mesmo com palavra trocada
-- 1.25, 29/12/2026, 11:50: Jarvis 1.2: conversa em voz com a IA deste PC, resposta falada também para o que você escreve, botão de som, Ctrl+Alt+V e sem os avisos do Orun
-- 1.24.3, 29/12/2026, 11:10: A conversa com Hermes permanece local mesmo quando ele falha.
-- 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
-- 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
-- 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
+- `anexos.mjs`: Imagens e arquivos que Daniel manda na conversa. Ficam no PC, fora do GitHub. Texto de documento é lido aqui, sem programa de fora.
 - `apps.mjs`: Abre os apps do Daniel (GitHub Pages) dentro da Central. Endereço próprio, separado: os apps não enxergam os dados da Central.
 - `arquivos.mjs`: Explorador de documentos: pastas do Drive, quem cita quem, renomear, mover, juntar e dividir com os links junto, versões e modelos.
 - `arsenal.mjs`: Arsenal: o que o Claude, o GPT e o Hermes têm instalado neste PC. Só nomes e descrições; chave, endereço e configuração não saem daqui.
 - `atalhos.mjs`: Atalhos do Vertex no menu Iniciar. Roda uma vez por versão desta lista: se o Daniel apagar um atalho, ele não volta.
 - `atualizar.mjs`: Atualizador da Central. Troca só código, com cópia antes, e volta sozinho se a versão nova não ligar.
 - `backup-studio.mjs`: 
+- `caderno.mjs`: Lia passiva: acompanha as conversas e registra sozinha ideia, pendência, decisão e compromisso. Usa só o Ollama deste PC; nada vai para a internet.
 - `catalogo.mjs`: Catálogo do Transcriptex: junta todas as coletas (Downloads neste PC e pasta Transcritor do Drive), uma linha por post, com o perfil certo e um gancho legível.
 - `central.mjs`: 
 - `conexoes.mjs`: Tudo o que trabalha junto com o Vertex: o que está no ar, o que falta e onde precisa de conta. Só estado real; o que não dá para conferir diz isso.
@@ -108,7 +108,9 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `sessoes.mjs`: Conversas do Claude Code e do Codex guardadas neste PC. Só leitura, só o começo de cada arquivo, nada sai daqui.
 - `studio-vivo.mjs`: O motor do Studio (central6.js) fica aberto por dias. Se o código dele mudou no disco depois que ele abriu, ele responde com regras antigas.
 - `testar-conversa.mjs`: Teste do plano "Voz e janela do Claude", só com a Cora. Não muda a Central, não registra nada nela e não apaga nada.
+- `trabalho.mjs`: O Claude Code e o Codex de verdade dentro da conversa: trabalham no PC, mostram cada passo e pedem permissão na tela.
 - `voz.mjs`: Transcrição neste PC, com o motor que o OpenWhispr já instalou (whisper.cpp). O áudio não sai do computador e não fica guardado.
+- `vtx.mjs`: O que o Claude Code e o Codex podem fazer dentro do Vertex: consultar, anotar, avisar e pedir trabalho. Publicar, aprovar e apagar não existem aqui.
 - `windows.mjs`: Comandos do Windows: abrir | ligar (iniciar com o Windows) | desligar
 
 O registro completo das decisões está em `D27_CHECKPOINT.md`.

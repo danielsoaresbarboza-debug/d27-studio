@@ -6,6 +6,15 @@
   const le = () => { try { return localStorage.getItem(CH); } catch { return null; } };
   const poe = (v) => { if (v === 'orbita') R.dataset.interface = 'orbita'; else delete R.dataset.interface; };
   poe(Q || le()); // antes de pintar a tela; ?interface=orbita serve para testar sem guardar
+  const chaveCor='vortex.tema'
+  function aplicarCor(v){R.toggleAttribute('data-perfil',v!=='original')}
+  aplicarCor(new URLSearchParams(location.search).get('tema')||le(chaveCor))
+  function alternarCor(){
+    const v=R.hasAttribute('data-perfil')?'original':'perfil'
+    aplicarCor(v)
+    try{localStorage.setItem(chaveCor,v)}catch{}
+  }
+  addEventListener('storage',e=>{if(e.key===chaveCor)aplicarCor(e.newValue)})
   const on = () => R.dataset.interface === 'orbita';
   const troca = (v = on() ? 'atual' : 'orbita') => { poe(v); try { localStorage.setItem(CH, v); } catch { /* sem armazenamento */ } botao(); requestAnimationFrame(() => window.D27Central?.raios?.()); return v; };
   const ic = '<svg class="d-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-28 12 12)"/><circle cx="20.4" cy="7.4" r="1.2" fill="currentColor"/></svg>';
@@ -21,5 +30,5 @@
   addEventListener('storage', (ev) => { if (ev.key === CH) { poe(ev.newValue); botao(); } }); // outra janela aberta acompanha
   const liga = () => { const n = document.getElementById('nav'); if (n) new MutationObserver(botao).observe(n, { childList: true }); botao(); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', liga) : liga();
-  window.D27Interface = { troca, get atual() { return on() ? 'orbita' : 'atual'; } };
+  window.D27Interface = { alternarCor, get perfil(){return R.hasAttribute("data-perfil")}, troca, get atual() { return on() ? 'orbita' : 'atual'; } };
 })();

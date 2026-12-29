@@ -1,0 +1,62 @@
+/* Ouro D27 é independente da disposição de painéis. */
+html[data-perfil]:is(:root,#perfil):is(:root,#ouro){
+ --d27-chao:#060608;--d27-poco:#050506;--d27-placa:#121215;--d27-placa-alta:#1e1d20;--d27-flutua:#111114;
+ --d27-luz:255,224,163;--d27-texto:#ffffff;--d27-texto-2:#d2cdc5;--d27-texto-3:#b4afa6;
+ --d27-acento:#ffb51b;--d27-acento-claro:#ffda83;--d27-acento-escuro:#c78812;--d27-sobre-acento:#130d00;
+ --d27-executando:#fff4d8;--d27-aguarda:#ffb51b;--d27-fila:#d0c6b7;--o-ouro:#ffb51b;
+ --perfil-020813:#060608;
+ --perfil-010611d9:#050507d9;
+ --perfil-071627:#121215;
+ --perfil-0b2036:#1b1a1d;
+ --perfil-061221:#0f1014;
+ --perfil-e4f5ff:#ffffff;
+ --perfil-a6c6d9:#d2cdc4;
+ --perfil-86abc2:#b2aca2;
+ --perfil-4cd7ff:#ffb51b;
+ --perfil-a9eeff:#ffda83;
+ --perfil-1893bd:#c78812;
+ --perfil-00131d:#150e00;
+ --perfil-6fdfff:#ffd064;
+ --perfil-051325c4:#101013c4;
+ --perfil-24506b:#674b23;
+ --perfil-07284566:#35240566;
+ --perfil-0a1c4a66:#0b121e66;
+ --perfil-0b5f94:#784800;
+ --perfil-1a3a9c:#34230a;
+ --perfil-0a5878:#654212;
+ --perfil-084a6b:#131624;
+ --perfil-1b7fa8:#704708;
+ --perfil-f1faff:#ffffff;
+ --perfil-8fe3ff:#ffcd66;
+ --perfil-4cd7ff80:#ffb51b80;
+ --perfil-4cd7ff8c:#ffb51b8c;
+ --perfil-4cd7ff66:#ffb51b66;
+ --perfil-5fa9c9:#d8a557;
+ --perfil-4cd7ff5c:#ffb51b5c;
+ --perfil-7be2ff:#ffd064;
+ --perfil-010611b8:#050507b8;
+ --perfil-010611:#050507;
+ --perfil-4cd7ff70:#ffb51b70;
+ --perfil-4cd7ff4d:#ffb51b4d;
+ --perfil-4cd7ff38:#ffb51b38;
+ --perfil-4cd7ff99:#ffb51b99;
+ --perfil-4cd7ff59:#ffb51b59;
+ --perfil-4cd7ff1f:#ffb51b1f;
+ --perfil-0b4a70:#49310a;
+ --perfil-0f3148:#382a14;
+ --perfil-0d3f5e:#442f0c;
+ --perfil-0a2d49:#30240e;
+ --perfil-1c4a66:#604515;
+ --perfil-010611c4:#050507c4;
+ --perfil-010611a6:#050507a6;
+ --perfil-4cd7ff12:#ffb51b12;
+ --perfil-4cd7ff33:#ffb51b33;
+}
+html[data-perfil]:not([data-f-tema=sepia]):not([data-f-tema=clara]):is(:root,#perfil){
+ --fo:#151517;--fo2:#201f22;--ti:#fff;--ti2:#d2cdc5;--lin:#ffce65;
+}
+html[data-perfil] body.d27{background-color:#060608}
+html[data-perfil] #topo .d-campo{background-color:#09090bed}
+html[data-perfil] #vivo b:nth-child(odd){--c:#704406}
+html[data-perfil] #vivo b:nth-child(even){--c:#141829}
+html[data-perfil] ::selection{background:#845100;color:#fff}
