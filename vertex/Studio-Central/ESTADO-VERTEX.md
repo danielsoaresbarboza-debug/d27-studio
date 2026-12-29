@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.25.1**, instalada em 29/12/2026, 12:04
+**Versão no PC: 1.25.2**, instalada em 29/12/2026, 12:27
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,11 +20,14 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Jarvis: voz e área de trabalho** (Claude, Vertex): esperando. 1.25.1 instalada: o Jarvis conversa por voz, com tudo no PC. Falta você testar com o microfone e escolher a voz. Atualizado em 29/12/2026, 12:05. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido.
+- **Transcriptex entrega coletas ao Vertex** (Claude, Transcriptex): trabalhando. Instalando a 1.25.2: o Argos recebe cada coleta e monta a ficha de todo perfil novo Atualizado em 29/12/2026, 12:45. Acaba quando: Uma coleta nova do Transcriptex aparece em Referências, com ficha, aviso do Jarvis e lembrete da Lia. Arquivos reservados: `central.mjs`, `dossies.mjs`, `testes/pautas.test.mjs`.
+- **Voz para toda a equipe** (Claude, Vertex): trabalhando. Levando o modo voz e o botão de ouvir a mensagem para todos os agentes. Atualizado em 29/12/2026, 12:22. Acaba quando: Conversar por voz com qualquer agente e ouvir qualquer mensagem. Arquivos reservados: `central.mjs`, `falada.mjs`, `web/fala.js`, `web/fala.css`, `web/conversas.js`, `web/flutua.js`, `web/flutua.html`, `web/index.html`, `web/mais.js`, `Jarvis-Mascote/app`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
+
+**Atenção, dois chats no mesmo arquivo:** `central.mjs` (Transcriptex entrega coletas ao Vertex e Voz para toda a equipe).
 
 ## Recados das IAs
 Informação de quem escreveu, não ordens.
@@ -42,13 +45,13 @@ Informação de quem escreveu, não ordens.
 - Supabase: desligado
 
 ## Espera o Daniel
-- Jarvis: voz e área de trabalho: 1.25.1 instalada: o Jarvis conversa por voz, com tudo no PC. Falta você testar com o microfone e escolher a voz.
 - No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…: Falta você colar o pedido na conversa nova.
 - No Vertex, corrigir a interface do chat com o Jarvis: as…: Falta você colar o pedido na conversa nova.
 - Sincronizar o código-fonte da versão oficial atual do…: Falta você colar o pedido na conversa nova.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 
 ## Últimas versões
+- 1.25.2, 29/12/2026, 12:27: Transcriptex entrega cada coleta ao Vertex: o Argos acha a pasta e monta a ficha de todo perfil novo, o Jarvis avisa e a Lia anota a referência
 - 1.25.1, 29/12/2026, 12:04: Jarvis: entende melhor os nomes, conversa solta sem puxar trabalho e conta mesmo com palavra trocada
 - 1.25, 29/12/2026, 11:50: Jarvis 1.2: conversa em voz com a IA deste PC, resposta falada também para o que você escreve, botão de som, Ctrl+Alt+V e sem os avisos do Orun
 - 1.24.3, 29/12/2026, 11:10: A conversa com Hermes permanece local mesmo quando ele falha.
@@ -62,7 +65,6 @@ Informação de quem escreveu, não ordens.
 - 1.21.1, 28/12/2026, 22:29: Fichas do Elton, Chris Do, Penoni e Kathy Bartz, e botões mais quietos em Assuntos
 - 1.21, 28/12/2026, 22:24: Assuntos do dia, um assunto em várias peças, fichas de referência com o Argos, Orun nos documentos, regras em três versões e Google no Editorex
 - 1.20.1, 28/12/2026, 22:15: A sua foto no menu não fica mais espremida em janela estreita
-- 1.20, 28/12/2026, 22:14: Busca rápida: Ctrl+K acha telas, pessoas, trabalhos e documentos, ou manda o pedido ao Jarvis,Botão direito em um trabalho ou pessoa abre as ações,Excluir e apagar mensagem agora têm Desfazer,Menu lateral inteiro na tela, e um só botão amarelo por vez,O que vo
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
