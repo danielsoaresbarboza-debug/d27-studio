@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.33.1**, instalada em 29/12/2026, 20:18
+**Versão no PC: 1.33.2**, instalada em 29/12/2026, 20:23
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -35,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.33.2, 29/12/2026, 20:23: Stories do dia nunca deixam lacuna para preencher: o detalhe que falta fica de fora
 - 1.33.1, 29/12/2026, 20:18: Tela nova, Stories do dia: a sequência pronta para você revisar, com ou sem caixinha. Nasce desligada,Storyex com as artes do Editorex: letras, perfil, degradê, vidro e foto desfocada no fundo,Visual novo no Storyex: foto em moldura com o texto em vidro
 - 1.33, 29/12/2026, 20:15: Ferramentas sem IA dentro dos Fluxos: Conferex, Montex, Ordenex, Metrex, Fatiex, Limpex, Linkex e Repetex,Aprovou o carrossel ou a imagem? Ele abre montado no Editorex. Baixou as imagens, o fluxo anda sozinho,Cada pessoa abre só com o que usa: cerca de quatro 
 - 1.32, 29/12/2026, 20:03: O Grok entrou na equipe: lê o X e traz o que está em alta, com cada post conferido antes de aparecer,O Gemini confere os textos por uma lista fechada. Corrige uma vez, confere só a correção e o que sobrar aparece para você decidir,A revisão não segura mais ent
@@ -48,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
 - 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
-- 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
