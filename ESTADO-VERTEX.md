@@ -20,8 +20,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Visual do Vertex** (Claude, Vertex): trabalhando. Montando a 1.32: Grok na pesquisa do X, Gemini na revisão, Storyex com vidro e foto desfocada, e stories do dia prontos para revisar. Atualizado em 29/12/2026, 19:48. Arquivos reservados: `motores.mjs`, `central.mjs`, `pesquisa.mjs`, `producao.mjs`, `instalar-ias.mjs`, `conexoes.mjs`, `apps.mjs`, `processos.mjs`, `stories-local/index.html`, `web/motores.js`, `web/conversas.js`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. 1.31.1: Gemini na fila das IAs gratuitas. Falta você dizer se quer o Grok e se o Gemini pode ler os seus documentos. Atualizado em 29/12/2026, 19:15.
-- **Visual do Vertex** (Claude, Vertex): esperando. 1.29.2 instalada: rodapé das conversas e IAs gratuitas. Continua faltando você ligar os avisos do celular e o Tailscale. Atualizado em 29/12/2026, 18:46.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
 ## Ligações
