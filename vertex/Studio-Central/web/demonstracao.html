@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vertex — Demonstração</title>
+  <link rel="stylesheet" href="ds/tokens.css">
+  <link rel="stylesheet" href="ds/componentes.css">
+  <link rel="stylesheet" href="demonstracao.css">
+  <script defer src="demonstracao-fluxo.js"></script>
+  <script defer src="demonstracao.js"></script>
+</head>
+<body class="d27">
+  <main class="demo">
+    <header class="demo-topo">
+      <div class="demo-marca"><span class="d-marca" aria-hidden="true">V</span><span><b>Vertex</b><small>Modo demonstração</small></span></div>
+      <span class="demo-selo">Simulação · nenhum dado real</span>
+      <button class="d-bt" id="reiniciar" type="button">Reiniciar</button>
+    </header>
+    <section class="demo-intro">
+      <div>
+        <h1 class="d-h1">Uma ideia percorre a agência.</h1>
+        <p class="d-2">Acompanhe um carrossel: do pedido ao seu aval, sem iniciar trabalho real.</p>
+      </div>
+      <div class="demo-progresso">
+        <span id="progresso-texto"></span>
+        <progress id="progresso" aria-label="Progresso da simulação" value="0" max="7"></progress>
+      </div>
+    </section>
+    <div class="demo-grid">
+      <section class="d-placa demo-trilha" aria-labelledby="trilha-titulo">
+        <h2 class="d-h2" id="trilha-titulo">Caminho da peça</h2>
+        <p class="d-2 d-peq">Toque numa etapa para ver seus detalhes.</p>
+        <ol id="trilha"></ol>
+      </section>
+      <section class="demo-centro" aria-labelledby="missao-titulo">
+        <div class="d-placa demo-missao">
+          <span class="demo-rotulo">PEDIDO DE EXEMPLO</span>
+          <h2 class="d-h2" id="missao-titulo">Carrossel sobre criatividade no cotidiano</h2>
+          <p class="d-2">Transformar a ideia “a primeira versão serve para aprender” em um conteúdo educativo.</p>
+          <div class="demo-fluxo" id="fluxo" aria-label="Equipe da simulação"></div>
+        </div>
+        <section class="d-placa demo-detalhe" id="detalhe" aria-labelledby="detalhe-titulo">
+          <p class="demo-rotulo" id="detalhe-estado"></p>
+          <h2 class="d-h2" id="detalhe-titulo"></h2>
+          <p class="d-2" id="detalhe-descricao"></p>
+          <div class="d-poco demo-entrega"><h3 class="d-h3">Entrega de exemplo</h3><p id="detalhe-entrega"></p></div>
+          <div class="demo-acoes">
+            <button class="d-bt is-principal" id="avancar" type="button"></button>
+            <button class="d-bt" id="ajustar" type="button" hidden>Pedir ajuste na demo</button>
+          </div>
+        </section>
+      </section>
+      <aside class="d-placa demo-ata" aria-labelledby="ata-titulo">
+        <h2 class="d-h2" id="ata-titulo">Ata da demonstração</h2>
+        <p class="d-2 d-peq">Só nesta página. Reiniciar limpa o histórico.</p>
+        <ol id="ata" aria-live="polite"></ol>
+      </aside>
+    </div>
+    <footer class="d-2 demo-rodape"><p>Nenhuma IA é chamada. Nada é gravado nem publicado.</p><a class="d-link" href="/#hoje">Voltar ao Vertex real</a></footer>
+    <p id="status" class="demo-sr" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
