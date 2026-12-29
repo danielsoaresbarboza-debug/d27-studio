@@ -1,0 +1,36 @@
+/* D27 Design System — tokens. Tudo que muda entre temas e aplicativos está aqui. */
+@font-face{font-family:"D27 Saira";src:url(fontes/saira-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"D27 Texto";src:url(fontes/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;
+/* superfícies: a luz vem sempre de cima, à esquerda */
+--d27-chao:#070c0f;--d27-poco:#04080a;--d27-placa:#131d23;--d27-placa-alta:#1b282f;--d27-flutua:#0e171c;
+--d27-luz:214,236,244;
+/* texto */
+--d27-texto:#e8f0f2;--d27-texto-2:#a9bbc1;--d27-texto-3:#8499a0;
+/* acento: só para a marca, a ação principal e o que espera o dono */
+--d27-acento:#ffbf00;--d27-acento-claro:#ffd661;--d27-acento-escuro:#c98a00;--d27-sobre-acento:#120d00;
+/* estados: sempre com forma e texto junto */
+--d27-executando:#dff4fb;--d27-fila:#86a4e8;--d27-revisao:#ff935a;--d27-aguarda:#ffbf00;--d27-ok:#7ed3a4;--d27-falha:#ff7a72;--d27-off:#7b8b91;
+/* letras */
+--d27-f-titulo:"D27 Saira","Segoe UI",sans-serif;--d27-f-texto:"D27 Texto","Segoe UI",sans-serif;
+--d27-t-1:13px;--d27-t-2:15px;--d27-t-3:17px;--d27-t-4:21px;--d27-t-5:28px;--d27-t-6:40px;--d27-t-7:72px;
+/* espaço e forma */
+--d27-e1:4px;--d27-e2:8px;--d27-e3:12px;--d27-e4:16px;--d27-e5:24px;--d27-e6:32px;--d27-e7:48px;
+--d27-r1:6px;--d27-r2:10px;--d27-r3:16px;--d27-toque:44px;
+/* luz e profundidade */
+--d27-s-placa:inset 0 1px 0 rgba(var(--d27-luz),.13),inset 0 0 0 1px rgba(var(--d27-luz),.05),0 1px 2px #000a,0 22px 44px -22px #000d;
+--d27-s-flutua:inset 0 1px 0 rgba(var(--d27-luz),.2),inset 0 0 0 1px rgba(var(--d27-luz),.08),0 2px 4px #000a,0 36px 80px -20px #000;
+--d27-s-poco:inset 0 2px 5px #000c,inset 0 0 0 1px #0008,0 1px 0 rgba(var(--d27-luz),.07);
+--d27-s-foco:0 0 0 2px var(--d27-chao),0 0 0 4px var(--d27-acento);
+/* movimento */
+--d27-m-rapido:.14s;--d27-m-medio:.28s;--d27-m-curva:cubic-bezier(.2,.7,.2,1);
+/* camadas */
+--d27-z-nav:10;--d27-z-painel:20;--d27-z-modal:40;--d27-z-aviso:50;
+/* faixa livre para a barra do Windows e o WindowSill */
+--d27-margem-inferior:0px}
+[data-acento=ciano]{--d27-acento:#35d0ea;--d27-acento-claro:#8debfa;--d27-acento-escuro:#1593ab;--d27-sobre-acento:#00171c}
+[data-acento=jade]{--d27-acento:#3ed6a0;--d27-acento-claro:#93f0cd;--d27-acento-escuro:#1a9a6e;--d27-sobre-acento:#001a10}
+[data-acento=violeta]{--d27-acento:#a996ff;--d27-acento-claro:#d2c8ff;--d27-acento-escuro:#7560d6;--d27-sobre-acento:#0d0526}
+[data-acento=coral]{--d27-acento:#ff8c78;--d27-acento-claro:#ffc0b4;--d27-acento-escuro:#cf5a46;--d27-sobre-acento:#210500}
+[data-acento=prata]{--d27-acento:#cfdbe0;--d27-acento-claro:#f2f7f9;--d27-acento-escuro:#8fa0a7;--d27-sobre-acento:#0a1013}
+@media(prefers-reduced-motion:reduce){:root{--d27-m-rapido:0s;--d27-m-medio:0s}}

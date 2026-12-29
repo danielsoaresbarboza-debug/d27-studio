@@ -1,0 +1,41 @@
+// Ponte com o Supabase. Desligada até Daniel rodar Ligar-Nuvem.cmd. O SQLite do PC continua sendo a fonte: a nuvem recebe um espelho e devolve pedidos do celular.
+// Nunca usa chave secreta (sb_secret / service_role). A sessão fica cifrada pelo Windows para este usuário.
+import { readFileSync, writeFileSync, existsSync, renameSync, unlinkSync } from 'node:fs'; import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto';
+export const PROJETO = 'https://dokzewmsegqcafbiofne.supabase.co', CHAVE_PUBLICA = 'sb_publishable_bZEpW2szIm6lAcei5W9ZhA_RCOM1kwQ'; // pública por definição: sem login não abre nada (RLS)
+export const BARRADO = /quartel|militar|ex[eé]rcito|ostensivo|sigilos|\bPTRAB\b|\b(?:of(?:icial)?|sgt|sargento) de dia\b|\bcampanha militar\b|\bmuni[cç][aã]o\b|\barmamento\b|\bguarni[cç][aã]o\b/i;
+const chavePublica = (k) => { if (/^sb_publishable_[\w-]{10,}$/.test(k)) return true; try { return JSON.parse(Buffer.from(k.split('.')[1], 'base64url')).role === 'anon'; } catch { return false; } };
+const ps = (cmd, entrada) => { const r = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], { input: entrada, encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw Error('O Windows não conseguiu proteger a sessão.'); return r.stdout.trim(); };
+export const cofreWindows = { fecha: (t) => ps('$s=[Console]::In.ReadToEnd(); ConvertTo-SecureString $s -AsPlainText -Force | ConvertFrom-SecureString', t), abre: (t) => ps('$s=[Console]::In.ReadToEnd().Trim() | ConvertTo-SecureString; [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))', t) };
+const h = (x) => createHash('sha1').update(JSON.stringify(x)).digest('hex');
+
+export function criarNuvem({ config, sessao, cofre = cofreWindows, painel, acao, agora = () => Date.now() }) {
+  const ler = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return {}; } }, grava = (f, x) => { writeFileSync(f + '.tmp', x); renameSync(f + '.tmp', f); };
+  let c = ler(config), tok = null, nota = '', ultima = 0, rodando = false, mandados = new Map(), feitos = 0; const url = () => (c.url || PROJETO).replace(/\/$/, ''), ligado = () => !!(c.ligada && c.chave && existsSync(sessao));
+  const pede = async (cam, { metodo = 'GET', corpo, prefer, livre } = {}) => {
+    const r = await fetch(url() + cam, { method: metodo, headers: { apikey: c.chave, ...(livre ? {} : { Authorization: 'Bearer ' + await entra() }), ...(corpo ? { 'Content-Type': 'application/json' } : {}), ...(prefer ? { Prefer: prefer } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined, signal: AbortSignal.timeout(15000) });
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { /* sem corpo */ } if (!r.ok) throw Object.assign(Error(j?.message || j?.msg || j?.error_description || 'A nuvem recusou o pedido (' + r.status + ').'), { status: r.status }); return j;
+  };
+  const guarda = (j) => { if (!j?.access_token || !j.refresh_token) throw Error('A nuvem não devolveu a sessão.'); tok = { t: j.access_token, ate: agora() + (j.expires_in || 3600) * 1000 - 60000 }; grava(sessao, cofre.fecha(j.refresh_token)); };
+  async function entra() { if (tok && tok.ate > agora()) return tok.t; let r; try { r = cofre.abre(readFileSync(sessao, 'utf8')); } catch { throw Error('Entre de novo na nuvem com Ligar-Nuvem.cmd.'); } try { guarda(await pede('/auth/v1/token?grant_type=refresh_token', { metodo: 'POST', corpo: { refresh_token: r }, livre: true })); } catch (e) { if ([400, 401, 403].includes(e.status)) throw Error('A sessão da nuvem venceu. Rode Ligar-Nuvem.cmd.'); throw e; } return tok.t; }
+  async function liga({ chave, email, senha, endereco }) { if (!chavePublica(String(chave || '').trim())) throw Error('Essa não é a chave pública. Use a que começa com sb_publishable_. Nunca use a secreta.'); const antes = c; c = { url: endereco || PROJETO, chave: chave.trim(), ligada: true }; try { guarda(await pede('/auth/v1/token?grant_type=password', { metodo: 'POST', corpo: { email, password: senha }, livre: true })); await pede('/rest/v1/missoes?select=id&limit=1'); } catch (e) { c = antes; if (existsSync(sessao)) unlinkSync(sessao); tok = null; throw e; } grava(config, JSON.stringify(c, null, 1)); mandados.clear(); nota = ''; }
+  function desliga() { c = { ...c, ligada: false }; grava(config, JSON.stringify(c, null, 1)); if (existsSync(sessao)) unlinkSync(sessao); tok = null; }
+  const corta = (v, n) => String(v ?? '').slice(0, n), limpo = (...v) => !v.some((x) => BARRADO.test(String(x || '')));
+  const ESTADOS = new Set(['queued', 'running', 'awaiting_approval', 'reviewing', 'completed', 'failed']);
+  function espelho(p) {
+    const ms = [...p.missoes, ...p.concluidas.slice(0, 40)].filter((m) => limpo(m.titulo, m.pedido, m.texto)).map((m) => ({ id: corta(m.id, 80), titulo: corta(m.titulo, 400), tipo: corta(m.tipo, 80), responsavel: corta(m.donoNome, 80), etapa: corta(m.etapa, 200), estado: ESTADOS.has(m.estado) ? m.estado : 'unknown', versao: m.versao || 0, prazo: /^\d{4}-\d\d-\d\d$/.test(m.prazo || '') ? m.prazo : null, texto: corta(m.texto, 40000), arquivada: false }));
+    return { missoes: ms, lembretes: p.lembretes.filter((l) => limpo(l.titulo)).map((l) => ({ id: String(l.id), titulo: corta(l.titulo, 500), quando: corta(l.quando, 16), feito: !!l.done })) };
+  }
+  async function sobe(p) { const e = espelho(p); for (const tab of ['missoes', 'lembretes']) { const novo = e[tab].filter((x) => mandados.get(tab + x.id) !== h(x)); for (let i = 0; i < novo.length; i += 50) { const l = novo.slice(i, i + 50); await pede(`/rest/v1/${tab}?on_conflict=dono,id`, { metodo: 'POST', corpo: l, prefer: 'resolution=merge-duplicates,return=minimal' }); for (const x of l) mandados.set(tab + x.id, h(x)); }
+    const ids = e[tab].map((x) => `"${x.id.replace(/["\\]/g, '')}"`).join(','), marca = 'ids' + tab; if (mandados.get(marca) !== ids) { const campo = tab === 'missoes' ? 'arquivada' : 'feito'; await pede(`/rest/v1/${tab}?${campo}=eq.false${ids ? '&id=not.in.' + encodeURIComponent('(' + ids + ')') : ''}`, { metodo: 'PATCH', corpo: { [campo]: true }, prefer: 'return=minimal' }); mandados.set(marca, ids); } } } // sumiu do PC: guarda na nuvem como arquivado, não apaga
+  /** O pedido é reservado antes de rodar: se a Central cair no meio, ele não roda duas vezes. */
+  async function desce() {
+    for (const k of await pede('/rest/v1/comandos?estado=eq.pendente&order=criado_em.asc&limit=10')) {
+      const meu = await pede(`/rest/v1/comandos?id=eq.${encodeURIComponent(k.id)}&estado=eq.pendente`, { metodo: 'PATCH', corpo: { estado: 'executando' }, prefer: 'return=representation' }); if (!meu?.length) continue; let estado = 'feito', resposta = '';
+      try { if (!limpo(k.texto)) throw Error('Assunto de quartel não passa pela nuvem.'); const r = await acao(k.tipo === 'pedir' ? { tipo: 'pedir', motor: 'auto', texto: k.texto } : k.tipo === 'lembrete' ? { tipo: 'lembrete', texto: k.texto, quando: k.quando } : { tipo: 'decidir', id: k.missao_id, versao: k.versao, etapa: k.etapa, oque: k.tipo, texto: k.texto }); if (r?.ok === false) throw Error(r.texto || 'A Central recusou.'); resposta = r?.texto || 'Feito.'; } catch (e) { estado = 'recusado'; resposta = e.message; }
+      await pede(`/rest/v1/comandos?id=eq.${encodeURIComponent(k.id)}`, { metodo: 'PATCH', corpo: { estado, resposta: corta(resposta, 1000) }, prefer: 'return=minimal' }); feitos++;
+    }
+  }
+  async function gira() { if (rodando || !ligado()) return; rodando = true; try { await desce(); await sobe(painel()); ultima = agora(); nota = ''; } catch (e) { nota = e.message; } finally { rodando = false; } }
+  async function roteiro({ id = '', versao = 0, titulo, corpo }) { if (!ligado()) return false; if (!limpo(titulo, corpo)) throw Error('Assunto de quartel não passa pela nuvem.'); await pede('/rest/v1/roteiros?on_conflict=dono,missao_id,versao', { metodo: 'POST', corpo: { missao_id: id, versao, titulo: corta(titulo, 400), corpo: corta(corpo, 60000) }, prefer: 'resolution=merge-duplicates,return=minimal' }); return true; }
+  return { liga, desliga, gira, roteiro, espelho, estado: () => ({ ligada: ligado(), nota, ultima, feitos }) };
+}

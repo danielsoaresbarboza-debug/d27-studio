@@ -1,0 +1,14 @@
+// Atalhos do Vertex no menu Iniciar. Roda uma vez por versão desta lista: se o Daniel apagar um atalho, ele não volta.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { spawn } from 'node:child_process';
+export const LISTA = 1;
+export const ITENS = [['', 'Vertex', 'Iniciar-Central.cmd', 'Abre o Vertex'], ['Vertex', 'Abrir a pasta do Vertex', '', 'Pasta Studio-Central'], ['Vertex', 'Testar conversa com a Cora', 'Testar-Conversa.cmd', 'Teste da conversa no Claude e no ChatGPT'], ['Vertex', 'Ligar tudo', 'Ligar-Tudo.cmd', 'Liga o Vertex, o Studio e as IAs'], ['Vertex', 'Procurar atualizacao', 'Atualizar-Agora.cmd', 'Instala a versao nova, se houver']];
+/** O atalho antigo, D27 Central, vira Vertex no menu Iniciar e na area de trabalho. */
+export const SCRIPT = `$ErrorActionPreference='Stop'; $s=New-Object -ComObject WScript.Shell; $m=[Environment]::GetFolderPath('Programs'); $k=[Environment]::GetFolderPath('Desktop');
+foreach($d in $m,$k){ $v=Join-Path $d 'D27 Central.lnk'; $n=Join-Path $d 'Vertex.lnk'; if((Test-Path -LiteralPath $v) -and -not (Test-Path -LiteralPath $n)){ Move-Item -LiteralPath $v -Destination $n } }
+foreach($i in ($env:VX_ITENS | ConvertFrom-Json)){ $d=$m; if($i[0]){ $d=Join-Path $m $i[0]; [void][IO.Directory]::CreateDirectory($d) }; $a=$s.CreateShortcut((Join-Path $d ($i[1]+'.lnk'))); $p=$env:VX_PASTA; if($i[2]){ $a.TargetPath=(Join-Path $p $i[2]); $a.Arguments=''; $a.WorkingDirectory=$p; $a.IconLocation=(Join-Path $p 'web\\favicon.ico'); if($i[1] -eq 'Vertex'){ $a.WindowStyle=7 } } else { $a.TargetPath=$p }; $a.Description=$i[3]; $a.Save() }
+Write-Output ('ok '+(Get-ChildItem -LiteralPath (Join-Path $m 'Vertex') -Filter *.lnk).Count)`;
+export function atalhos({ aqui, dados }) {
+  const f = join(dados, 'minhas-atalhos.json'); if (process.platform !== 'win32') return Promise.resolve('fora do Windows'); try { if (JSON.parse(readFileSync(f, 'utf8')).lista >= LISTA) return Promise.resolve('ja feitos'); } catch { /* primeira vez */ }
+  const itens = ITENS.filter(([, , a]) => !a || existsSync(join(aqui, a)));
+  return new Promise((r) => { const c = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', SCRIPT], { windowsHide: true, env: { ...process.env, VX_ITENS: JSON.stringify(itens), VX_PASTA: aqui }, stdio: ['ignore', 'pipe', 'pipe'] }), z = setTimeout(() => c.kill(), 30000); let o = ''; for (const s of [c.stdout, c.stderr]) s.on('data', (d) => { o = (o + d).slice(-600); }); c.on('error', () => r('nao abriu')); c.on('close', (n) => { clearTimeout(z); const ok = n === 0 && /ok \d/.test(o); try { writeFileSync(f, JSON.stringify({ lista: ok ? LISTA : 0, quando: new Date().toISOString(), saida: o.trim().slice(-400) })); } catch { /* sem registro */ } r(o.trim()); }); });
+}

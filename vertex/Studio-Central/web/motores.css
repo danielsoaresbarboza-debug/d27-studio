@@ -1,0 +1,23 @@
+.circuito{max-width:1320px;margin:auto;line-height:1.45}
+.circuito .d-placa{padding:clamp(16px,2vw,30px);min-width:0}
+.circuito p,.ia-missao div,.ia-linha>span:last-child,#ia-sinal{color:var(--d27-texto-2)}
+.circuito p{margin:14px 0}
+.ia-top,.ia-par{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ia-top{margin-bottom:14px}
+.ia-linha,.ia-par,.ia-missao{padding:12px 0;border-bottom:1px solid #ffffff12}
+.ia-linha{display:grid;grid-template-columns:18% 24% 1fr;align-items:center;gap:12px;overflow-wrap:anywhere}
+.ia-linha .d-link,.ia-missao .d-link{text-align:left;justify-self:start}
+.ia-missao+.d-h3{margin-top:26px}
+.ia-ponto:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#667780;margin-right:8px}
+.ia-ponto[data-sinal=ok]:before{background:#a8c2d4}
+.ia-ponto[data-sinal=emuso]:before{background:#61edc8;box-shadow:0 0 9px #61edc877}
+.ia-ponto[data-sinal=emuso]{color:#61edc8}
+@media(max-width:850px){.ia-linha{grid-template-columns:1fr 1.35fr;gap:5px}.ia-linha>span:last-child{grid-column:1/-1;font-size:14px}}
+
+.perfis-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px}
+.perfis-v article{border:1px solid #8698a644;border-radius:12px;padding:16px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.perfis-v article.escolhido{border-color:#ffc10780;background:#ffc10706}
+.perfis-v b{font-size:16px}
+.perfis-v .escolhido small{color:#ffc107}
+.perfis-v .ia-top{justify-content:space-between;flex-wrap:wrap}
+.contas-v{margin-bottom:18px}

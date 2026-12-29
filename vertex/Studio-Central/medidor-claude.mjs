@@ -1,0 +1,5 @@
+// Medidor do Claude Code. O Claude chama este arquivo a cada resposta e manda junto o uso do plano (recurso oficial "statusLine").
+// Aqui só se guarda a porcentagem e a hora em que o limite volta. Nenhum texto de conversa é lido nem guardado.
+import { writeFileSync, renameSync } from 'node:fs'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';
+let t = ''; process.stdin.setEncoding('utf8'); for await (const x of process.stdin) t += x;
+try { const r = JSON.parse(t).rate_limits || {}, j = (x) => (x?.used_percentage == null ? null : { p: Math.round(x.used_percentage), volta: x.resets_at || null }), c = j(r.five_hour), s = j(r.seven_day); if (c || s) { const f = join(process.env.D27_DADOS || dirname(fileURLToPath(import.meta.url)), 'minha-cota-claude.json'); writeFileSync(f + '.tmp', JSON.stringify({ curto: c, semana: s, quando: Date.now() })); renameSync(f + '.tmp', f); } console.log([c && `5h ${c.p}%`, s && `semana ${s.p}%`].filter(Boolean).join('  ')); } catch { console.log(''); }

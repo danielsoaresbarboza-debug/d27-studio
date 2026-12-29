@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { NOVO, achaPessoa, novoNome } from '../nomes.mjs'; import { pessoas } from '../dados.mjs'; import { leCaio } from '../conselho.mjs'; import { aprovou } from '../conversas.mjs';
+test('cada pessoa tem um nome só dela', () => { const l = Object.values(NOVO); assert.equal(new Set(l).size, l.length); assert.equal(l.length, 32); });
+test('o nome antigo ainda acha a pessoa', () => { const eq = pessoas([]).map((p) => ({ id: p.id, nome: p.name, antigo: p.antigo, papel: p.role })); assert.equal(achaPessoa(eq, 'igor').nome, 'Ixon'); assert.equal(achaPessoa(eq, 'Ixon').id, 33); assert.equal(achaPessoa(eq, 'Zé'), undefined); assert.equal(leCaio('Ok ```json\n{"acoes":[{"tipo":"missao","pessoa":"Igor","pedido":"desenhar a tela"}]}\n```', eq).acoes[0].nome, 'Ixon'); });
+test('troca nome só em palavra inteira', () => { assert.equal(novoNome('Você é a Alice, com Tomás e Tom.'), 'Você é a Astra, com Tomás e Torun.'); });
+test('aprovação com nome vale, com ressalva não', () => { assert.ok(aprovou('Aprovado, Larix')||aprovou('Aprovado Larix')); assert.ok(!aprovou('Aprovado, mas troque o final')); assert.ok(!aprovou('aprovado não')); });

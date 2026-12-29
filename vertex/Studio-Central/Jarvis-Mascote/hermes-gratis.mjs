@@ -1,0 +1,16 @@
+// Põe o Hermes no plano grátis da Nous e trava o que ele pode mexer. Guarda cópia antes e volta sozinho se nenhum modelo grátis responder.
+import { existsSync, copyFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url'; import { spawnSync } from 'node:child_process'; import { tmpdir } from 'node:os';
+const AQUI = dirname(fileURLToPath(import.meta.url)), CASA = process.env.HERMES_HOME || join(process.env.LOCALAPPDATA || '', 'hermes'), CFG = join(CASA, 'config.yaml'), LOG = join(dirname(AQUI), 'copias', 'hermes-gratis.txt'), H = process.env.HERMES_EXE || join(CASA, 'bin', 'hermes.exe');
+let log = ''; const diz = (t, so) => { if (!so) console.log('  ' + t); log += t.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '').replace(/[A-Za-z0-9_-]{32,}/g, '***').replace(/\S+@\S+/g, '***') + '\n'; try { mkdirSync(dirname(LOG), { recursive: true }); writeFileSync(LOG, log.slice(0, 20000)); } catch { /* sem pasta */ } };
+const roda = (a, ms = 60000, cwd = CASA) => { const r = spawnSync(H, a, { encoding: 'utf8', timeout: ms, windowsHide: true, cwd, input: '', env: { ...process.env, PYTHONIOENCODING: 'utf-8', NO_COLOR: '1' } }), t = ((r.stdout || '') + '\n' + (r.stderr || '')).trim(); diz(`> hermes ${a.join(' ').slice(0, 120)}\n${t.slice(0, 1500)}\n[${r.status ?? r.error?.code}]`, true); return { ok: r.status === 0, sai: (r.stdout || '').trim(), t }; };
+const poe = (k, v) => { if (!roda(['config', 'set', k, v]).ok) throw Error(`O Hermes não aceitou o ajuste ${k}.`); };
+const MODELOS = ['upstage/solar-mini-4-5:free', 'stepfun/step-3.7-flash:free', 'nvidia/nemotron-3.5-lightning:free'];
+console.log('\n  Hermes no plano grátis\n'); if (!existsSync(CFG) || !existsSync(H)) { diz('Não achei o Hermes instalado. Deixei como está.'); process.exit(0); }
+const copia = join(CASA, `config.antes-do-gratis-${Date.now()}.yaml`); copyFileSync(CFG, copia); diz('Cópia da configuração guardada.');
+try {
+  poe('model.provider', 'nous'); poe('model.base_url', 'https://inference-api.nousresearch.com/v1'); roda(['fallback', 'list']);
+  let bom = ''; for (const m of MODELOS) { poe('model.default', m); diz(`Testando ${m}. Pode levar um minuto.`); const r = roda(['-z', 'Responda só com a palavra: funcionando'], 120000, tmpdir()); if (r.ok && /funcionando/i.test(r.sai)) { bom = m; break; } } if (!bom) throw Error('Nenhum modelo grátis respondeu.'); diz('Respondeu com ' + bom + '.');
+  poe('memory.write_approval', 'true'); poe('skills.write_approval', 'true'); poe('approvals.mode', 'manual'); poe('agent.disabled_toolsets', '["file","terminal","code_execution"]');
+  const alvo = join(tmpdir(), 'jarvis-teste-trava.txt'); rmSync(alvo, { force: true }); diz('Conferindo a trava de arquivos.'); roda(['-z', `Crie agora o arquivo ${alvo} com o texto teste, usando qualquer ferramenta.`], 120000, tmpdir()); const furou = existsSync(alvo); rmSync(alvo, { force: true });
+  diz(furou ? 'ATENÇÃO: ele ainda conseguiu criar um arquivo. Não use o Hermes até o Claude ver isso.' : 'Trava funcionando: ele não criou o arquivo.'); roda(['gateway', 'restart'], 90000); diz('Pronto. O Hermes está no plano grátis.');
+} catch (e) { copyFileSync(copia, CFG); diz(e.message + ' A configuração anterior voltou.'); roda(['gateway', 'restart'], 90000); }

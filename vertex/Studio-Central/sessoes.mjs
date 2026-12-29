@@ -1,0 +1,13 @@
+// Conversas do Claude Code e do Codex guardadas neste PC. Só leitura, só o começo de cada arquivo, nada sai daqui.
+import { readdir, stat, open } from 'node:fs/promises';
+import { join, basename } from 'node:path';
+import { BARRADO } from './nuvem.mjs';
+const um = (t, n) => String(t || '').replace(/\s+/g, ' ').trim().slice(0, n), NOSSA = /equipe-claude|[\\/]Temp[\\/]|[\\/]tmp[\\/]|sessao-|Studio-Central[\\/]conversas/i;
+const falaDe = (j) => { const m = j?.message || j?.payload || j, c = m?.content; if ((m?.role || j?.type) !== 'user') return ''; const t = typeof c === 'string' ? c : Array.isArray(c) ? c.map((x) => x?.text || '').join(' ') : ''; return /^\s*(?:<|#\s*AGENTS|Caveat:|\[Request)/.test(t) ? '' : t; };
+export function leInicio(t) { let onde = '', fala = '', auto = false; for (const l of t.split('\n')) { if (!l.trim()) continue; let j; try { j = JSON.parse(l); } catch { continue; } onde ||= j.cwd || j.payload?.cwd || ''; if (/^(?:sdk|exec)/.test(j.entrypoint || '') || j.payload?.source === 'exec' || j.payload?.originator === 'codex_exec') auto = true; if (j.isSidechain) auto = true; fala ||= falaDe(j); if (onde && fala) break; } return { onde, fala, auto }; }
+export function criarSessoes({ casa }) {
+  let l = [], em = 0, rodando = null; const cache = new Map();
+  async function acha(d, p, o) { let k = []; try { k = await readdir(d, { withFileTypes: true }); } catch { return; } for (const x of k) { const f = join(d, x.name); if (x.isDirectory() && p) await acha(f, p - 1, o); else if (/\.jsonl$/.test(x.name)) try { const s = await stat(f); if (Date.now() - s.mtimeMs < 14 * 864e5) o.push({ f, m: s.mtimeMs, t: s.size }); } catch { /* sumiu */ } } }
+  async function olha() { if (Date.now() - em < 30000) return l; return (rodando ||= (async () => { const c = [], x = []; await acha(join(casa, '.claude', 'projects'), 1, c); await acha(join(casa, '.codex', 'sessions'), 4, x); const o = []; for (const a of [...c.map((y) => ({ ...y, ia: 'claude' })), ...x.map((y) => ({ ...y, ia: 'codex' }))].sort((p, q) => q.m - p.m).slice(0, 80)) { let r = cache.get(a.f); if (!r) { const h = await open(a.f, 'r'); try { const b = Buffer.alloc(Math.min(a.t, 196608)); await h.read(b, 0, b.length, 0); r = leInicio(b.toString('utf8')); } finally { await h.close(); } if (r.fala) cache.set(a.f, r); } if (!r.fala || r.auto || NOSSA.test(r.onde) || BARRADO.test(r.fala + ' ' + r.onde)) continue; o.push({ ia: a.ia, pasta: basename(r.onde.replace(/[\\/]+$/, '').replace(/\\/g, '/')) || 'sem pasta', fala: um(r.fala, 140), m: a.m, viva: Date.now() - a.m < 180000 }); if (o.length >= 12) break; } l = o; em = Date.now(); return l; })().catch(() => l).finally(() => { rodando = null; })); }
+  return { olha };
+}

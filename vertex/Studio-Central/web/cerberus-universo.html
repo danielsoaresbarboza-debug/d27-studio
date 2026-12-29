@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D27 Universo</title>
+<style>
+html,body{margin:0;height:100%;background:#04090c;overflow:hidden}#d27{position:fixed;inset:0}
+.gi{position:fixed;z-index:30;left:50%;bottom:calc(var(--pe) + 14px);transform:translateX(-50%);display:flex;gap:6px;padding:7px;border-radius:16px;background:#0c161be8;box-shadow:inset 0 1px 0 #ffffff1c,0 14px 34px -10px #000;font:500 14px/1 "Instrument Sans Variable","Segoe UI",sans-serif}
+.gi button{height:44px;min-width:44px;padding:0 13px;border:0;border-radius:10px;background:#1a272e;color:#e4eef1;font:inherit;cursor:pointer;white-space:nowrap}
+.gi button:hover{background:#263740}.gi button:active{background:#33474f}.gi button[aria-pressed=true]{background:#ffbf00;color:#161002}
+.gi button:focus-visible{outline:2px solid #ffbf00;outline-offset:2px}
+@media(max-width:900px){.gi{gap:4px;padding:6px;font-size:13px}.gi button{padding:0 10px}}
+</style></head><body><div id="d27"></div>
+<div class="gi" role="toolbar" aria-label="Câmera"><button id="esq" aria-label="Girar para a esquerda">⟲ Girar</button><button id="auto" aria-pressed="true">Giro automático</button><button id="dir" aria-label="Girar para a direita">Girar ⟳</button></div>
+<aside id="motores" aria-live="polite">Conectando à Central…</aside>
+<style>#motores{position:fixed;z-index:29;right:16px;top:15px;padding:9px 13px;background:#08151ced;color:#d5e4e9;border:1px solid #ffffff20;border-radius:15px;font:13px "Segoe UI",sans-serif;display:flex;gap:12px;flex-wrap:wrap;max-width:89vw;pointer-events:none}
+#motores span:before{content:"";display:inline-block;border-radius:50%;height:8px;width:8px;margin-right:5px;background:#435057}
+#motores .pronto:before{background:#9ab6c0}#motores .ativo:before{background:#5ffac9;box-shadow:0 0 9px #58fabe}#motores .ativo{color:#72ffcd;font-weight:700}#motores b{color:#ffbf00}</style>
+<script src="d27-visual.js"></script><script src="cerberus-retratos.js"></script><script src="cerberus.js"></script></body></html>

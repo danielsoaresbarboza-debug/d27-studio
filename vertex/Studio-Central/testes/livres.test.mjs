@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { criarMotores } from '../motores.mjs';
+test('conversa usa IA livre e nunca o Hermes sozinho', () => { const m = criarMotores({}); Object.assign(m.vivos, { claude: false, codex: false, hermes: true, opencode: false, ollama: true }); assert.deepEqual(m.livres(), ['ollama']); m.vivos.claude = true; assert.equal(m.livres()[0], 'claude'); });

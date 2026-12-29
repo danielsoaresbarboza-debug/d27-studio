@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node server.js","test":"node test.js"},"devDependencies":{"playwright-core":"^1.66.1"},"dependencies":{"node-llama-cpp":"^3.22.5"}}
