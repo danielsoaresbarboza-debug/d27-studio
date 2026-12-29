@@ -1,3 +1,5 @@
+import {executar, local} from './hermes-pc.mjs'
+import {achaHermes, CONFIG} from './melhoria.mjs'
 import { perfis } from './contas.mjs'
 // Uma porta só para todas as IAs, com contagem de uso. Texto entra, texto sai: nenhuma delas recebe ferramenta por aqui.
 import { spawn } from 'node:child_process';
@@ -95,11 +97,18 @@ export function criarMotores({ contas, hermes, chave, config }) {
     async codex(s, t, o = {}) { if (o.sessao) return codexFixo(s, t, o); let x = '', u = null, er = ''; const f = await roda('codex', ['exec', '--ignore-user-config','--ignore-rules','--json', '--ephemeral', '--skip-git-repo-check', '--sandbox', 'read-only', '-c', 'features.shell_tool=false', '-c', 'web_search="disabled"', ...(process.env.D27_TESTE_CODEX ? [] : ['-c', 'forced_login_method="chatgpt"']), '-'], s + '\nNão use ferramentas nem execute comandos.\n\n' + t, (m) => { if (m?.type === 'item.completed' && m.item?.type === 'agent_message') x = m.item.text; if (m?.type === 'turn.completed') u = m.usage; if (m?.type === 'turn.failed' || m?.type === 'error') er = m.error?.message || m.message || ''; }, o); if (u) conta('codex', u.input_tokens, u.output_tokens); if (f.n!==0 || er || !x.trim()) throw falha('codex', er + f.err); return x.trim(); },
     async opencode(s, t, o = {}) { if (Date.now()<pausaOpenCode || !gratis || (ler(config, {}).opencode || gratis) !== gratis) throw Error('OpenCode sem modelo gratuito validado.'); let x = '', a = 0, b = 0; const f = await roda('opencode', ['run', '--pure','--title','D27', '--format', 'json', '-m', gratis], s + '\nNão use ferramentas.\n\n' + t, (m) => { if (m?.type === 'text') { x += (x ? '\n' : '') + (m.part?.text || ''); o.aoVivo?.(x); } if (m?.type === 'step_finish') { a += m.part?.tokens?.input || 0; b += m.part?.tokens?.output || 0; } }, { espera:35000, ...o, extra: { OPENCODE_CONFIG_CONTENT: JSON.stringify({ small_model:gratis, permission: { '*': 'deny' }, share: 'disabled', autoupdate: false }) } }); if (f.n!==0 || !x.trim()) { pausaOpenCode=Date.now()+15*60000; vivos.opencode=false; vivos.notas.opencode='Sem resposta ou limite gratuito. Nova tentativa em 15 min.'; throw falha('opencode', f.err); } conta('opencode', a, b); return x.trim(); },
     async ollama(s, t, o = {}) {
-      const r = await fetch((process.env.D27_OLLAMA || 'http://127.0.0.1:11434') + '/api/chat', { method: 'POST', body: JSON.stringify({ model: ler(config, {}).ollama || olm, stream: true, think: false, keep_alive: '30m', options: { num_ctx: 16384 }, messages: [{ role: 'system', content: s }, { role: 'user', content: t }] }), signal: AbortSignal.timeout(o.espera || 300000) }); if (!r.ok) throw falha('ollama', '');
+      local(OLM(),modeloO())
+      const r = await fetch((process.env.D27_OLLAMA || 'http://127.0.0.1:11434') + '/api/chat', { redirect:'error', method: 'POST', body: JSON.stringify({ model: ler(config, {}).ollama || olm, stream: true, think: false, keep_alive: '30m', options: { num_ctx: 16384 }, messages: [{ role: 'system', content: s }, { role: 'user', content: t }] }), signal: AbortSignal.timeout(o.espera || 300000) }); if (!r.ok) throw falha('ollama', '');
       const de = new TextDecoder(), sem = (x) => x.replace(/<think>[\s\S]*?(?:<\/think>|$)/g, '').trimStart(); let sobra = '', x = '', fim = {}; const linha = (l) => { if (!l.trim()) return; const j = JSON.parse(l); if (j.error) throw falha('ollama', ''); if (j.message?.content) { x += j.message.content; o.aoVivo?.(sem(x)); } if (j.done) fim = j; };
       for await (const b of r.body) { const l = (sobra + de.decode(b, { stream: true })).split('\n'); sobra = l.pop(); l.forEach(linha); } linha(sobra); x = sem(x).trim(); if (!x) throw falha('ollama', ''); conta('ollama', fim.prompt_eval_count, fim.eval_count); return x; },
     async gemini(s, t, o) { const pasta = join(tmpdir(), 'd27-ia'); mkdirSync(pasta, { recursive: true }); const trava = join(pasta, 'gemini-trava.json'); writeFileSync(trava, JSON.stringify(TRAVA_GEMINI)); let r = null; const f = await roda('gemini', ['--input-format', 'stream-json', '--output-format', 'stream-json', '--settings', trava, '--print-timeout', '4m'], JSON.stringify({ event: 'user', message: { content: s + '\nResponda só com o texto pedido. Não use ferramentas, não crie arquivos e não execute comandos.\n\n' + t } }) + '\n', (m) => { if (m?.result) r = m.result; }, o); if (r?.usage) conta('gemini', r.usage.input_tokens, r.usage.output_tokens); if (f.n !== 0 || r?.status !== 'SUCCESS' || !r.response?.trim()) { const m = String(r?.error?.message || r?.error || '') + f.err; if (/authenticat|sign.?in|log.?in/i.test(m)) { vivos.gemini = false; vivos.notas.gemini = 'Falta entrar na conta Google. Rode o Instalar-IAs.'; throw Error('O Gemini está sem login.'); } throw falha('gemini', m); } return r.response.trim(); },
-    async hermes(s, t, o = {}) { const r = await fetch(hermes + '/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + chave() }, body: JSON.stringify({ model: process.env.D27_HERMES_MODELO || 'hermes-agent', stream: false, messages: [{ role: 'system', content: s + '\nEntregue só texto. Não execute comandos, não altere arquivos, não envie nem publique nada.' }, { role: 'user', content: t }] }), signal: AbortSignal.timeout(o.espera || 600000) }); if (!r.ok) throw falha('hermes', String(r.status)); const j = await r.json(), x = j.choices?.[0]?.message?.content?.trim(); if (!x) throw falha('hermes', ''); conta('hermes', j.usage?.prompt_tokens ?? Math.round((s + t).length / 4), j.usage?.completion_tokens ?? Math.round(x.length / 4), !j.usage); return x; },
+    async hermes(s,t,o={}) {
+      const modelo=modeloO(), base=OLM()
+      local(base,modelo)
+      const resposta=await executar(achaHermes(),base,modelo,CONFIG(base,modelo),s+'\nNão use ferramentas.\n'+t,o.espera||300000)
+      conta('hermes',Math.ceil((s+t).length/4),Math.ceil(resposta.length/4),true)
+      return resposta
+    },
   };
   /** Conversa fixa do GPT pelo próprio Codex: o texto chega aos pedaços e a conversa continua de onde parou. Sem comandos, só leitura, sem as conexões que o Codex tiver. */
   function codexFixo(s, t, o) {
@@ -131,7 +140,6 @@ export function criarMotores({ contas, hermes, chave, config }) {
       vivos[k]=!!programa(k) && await assinatura(k).catch(()=>false)
       n[k]=vivos[k]?'Assinatura conectada':'Login por assinatura não confirmado'
     }))
-    try { const k = chave(), r = await fetch(hermes + '/v1/models', { headers: k ? { Authorization: 'Bearer ' + k } : {}, signal: AbortSignal.timeout(2500) }); vivos.hermes = r.ok && !!k; n.hermes = vivos.hermes ? '' : k ? 'A chave não confere.' : 'Está ligado, falta a chave.'; } catch { vivos.hermes = false; n.hermes = existsSync(join(process.env.LOCALAPPDATA || '/x', 'hermes')) ? 'Instalado. Falta ligar o servidor dele.' : 'Não encontrei o Hermes.'; }
     try { const r = await fetch((process.env.D27_OLLAMA || 'http://127.0.0.1:11434') + '/api/tags', { signal: AbortSignal.timeout(1500) }), l = (await r.json()).models || []; olm = l.find((x) => /qwen|llama|gemma/i.test(x.name))?.name || l[0]?.name || ''; vivos.ollama = !!olm; n.ollama = olm || 'Ligado, sem modelo baixado.'; } catch { vivos.ollama = false; n.ollama = 'Não está ligado.'; }
     { const p = programa('gemini'), liga = ler(config, {}).gemini === true; vivos.gemini = !!p && liga; n.gemini = !p ? 'Não instalado. Rode o Instalar-IAs.' : liga ? 'Conta Google conectada. Só trabalha quando você escolher.' : 'Instalado. Falta entrar na conta: rode o Instalar-IAs.'; }
     let novoModelo = '';
@@ -143,12 +151,14 @@ export function criarMotores({ contas, hermes, chave, config }) {
       if (f.n === 0) novoModelo = modeloGratis(linhas, ler(config, {}).opencode);
     }
     gratis = novoModelo;
+    try { local(OLM(),modeloO()); vivos.hermes = vivos.ollama && !!achaHermes() } catch { vivos.hermes=false }
+    n.hermes=vivos.hermes?'Hermes local · '+modeloO():'Hermes local indisponível.'
     vivos.opencode = !!gratis && Date.now()>=pausaOpenCode;
     n.opencode = Date.now()<pausaOpenCode?'Não respondeu na última vez. Tento de novo em até 15 min. Isso não gasta nada seu.':gratis || 'Sem modelo gratuito validado.';
     vivos.notas = n; if (vivos.codex && (tudo || Date.now() - visto > 300000)) { visto = Date.now(); await limiteCodex().catch(() => {}); }
   }
   const leves = () => ['ollama', 'opencode'].filter((k) => vivos[k]), fortes = () => ['claude', 'codex', 'hermes'].filter((k) => vivos[k]);
-  /** Conversa e reunião precisam de uma IA só. Quem está no limite fica de fora. O Hermes só entra se Daniel escolher: ele gasta da IA configurada nele, com custo não conferido. */
+  /** Conversa e reunião precisam de uma IA só. Quem está no limite fica de fora. O Hermes só entra se Daniel escolher: usa apenas o modelo do PC. */
   const livres = () => { const l = arruma(); return ['claude', 'codex', 'opencode', 'ollama'].filter((k) => vivos[k] && !['curto', 'semana'].some((j) => l[k]?.[j]?.p >= 100)); };
   const rota=(tipo='',pedido='')=>distribuir(tipo,pedido,{...vivos,claude:vivos.claude&&!!vivos.notas.claude,codex:vivos.codex&&!!vivos.notas.codex,opencode:vivos.opencode&&!!gratis},arruma())
   return { trocar, perfil:P.numero, chama: async (ia, s, t, o) => { if(trocando)throw Error("Troca de conta em andamento."); if (!I[ia]) throw Error('IA desconhecida.'); if (['claude','codex'].includes(ia) && !(await assinaturaBoa(ia))) throw Error('Assinatura não verificada. Execução bloqueada.');

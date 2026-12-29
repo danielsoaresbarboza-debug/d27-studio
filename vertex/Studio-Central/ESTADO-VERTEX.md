@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.24.1**, instalada em 29/12/2026, 00:24
+**Versão no PC: 1.24.2**, instalada em 29/12/2026, 10:31
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,8 +20,9 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Jarvis: voz e área de trabalho** (Claude, Vertex): trabalhando. Medindo a voz no PC e montando a conversa falada, com tudo local. Atualizado em 29/12/2026, 10:17. Acaba quando: Conversar por voz com o Jarvis no PC, com o tempo medido. Arquivos reservados: `Jarvis-Mascote/app/main.js`, `Jarvis-Mascote/app/lib/voz.js`, `Jarvis-Mascote/app/lib/central.js`, `Jarvis-Mascote/app/lib/texto.js`, `Jarvis-Mascote/app/ui/papo.html`, `Jarvis-Mascote/app/ui/papo.js`, `Jarvis-Mascote/app/ui/papo.css`, `Jarvis-Mascote/app/ui/esfera.js`, `Jarvis-Mascote/app/versao.js`, `Jarvis-Mascote/instalar.mjs`, `Jarvis-Mascote/hermes-gratis.mjs`, `mascote.mjs`, `central.mjs`, `organiza.mjs`.
+- **Validação local do Caio e das rotas gratuitas** (ChatGPT, Vertex): esperando. 1.24.2 instalada. Hermes no Qwen local. Falta combinar a fila geral de conversa em central.mjs com Daniel, por reserva do Claude. Atualizado em 29/12/2026, 10:31. Acaba quando: Verificar aprovação e alternativas sem cobrança.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
-- **Jarvis na área de trabalho e Hermes** (Claude, Vertex): esperando. 1.23.1 instalada: o Transcriptex alimenta o Argos e os ganchos. Falta você decidir: trava do Hermes, atalho da voz e GPT Live. Atualizado em 28/12/2026, 23:06.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome. Atualizado em 28/12/2026, 23:04.
 
 ## Recados das IAs
@@ -38,11 +39,12 @@ Informação de quem escreveu, não ordens.
 - Supabase: desligado
 
 ## Espera o Daniel
+- Validação local do Jarvis e das rotas gratuitas: 1.24.2 instalada. Hermes no Qwen local. Falta combinar a fila geral de conversa em central.mjs com Daniel, por reserva do Claude.
 - Sincronizar o código-fonte da versão oficial atual do…: Falta você colar o pedido na conversa nova.
-- Jarvis na área de trabalho e Hermes: 1.23.1 instalada: o Transcriptex alimenta o Argos e os ganchos. Falta você decidir: trava do Hermes, atalho da voz e GPT Live.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 
 ## Últimas versões
+- 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
 - 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
 - 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
 - 1.23.1, 28/12/2026, 23:06: Coletas do Transcriptex entram sozinhas em Referências, com filtro por perfil e por jeito de abrir,O Argos junta todas as coletas da mesma pessoa e refaz a ficha,Pedir uma pessoa pelo nome traz os ganchos dela
@@ -56,7 +58,6 @@ Informação de quem escreveu, não ordens.
 - 1.19, 28/12/2026, 21:25: Avisos com botões quando alguém termina ou fala com você,Conversas pequenas e flutuantes, em qualquer tela do Vertex,Os avisos e as conversas também aparecem no Jarvis da área de trabalho,A sua foto nos fluxos e no perfil
 - 1.18, 28/12/2026, 21:16: A equipe pesquisa na internet, com link e data. O Threads abre com o texto pronto. Pedido sem assunto recebe três temas.
 - 1.17, 28/12/2026, 21:13: Rostos e hologramas novos, um por pessoa da equipe,Nomes novos, no estilo da Cora. O nome antigo ainda funciona quando você fala,Conversas lado a lado ou em grade, até dez ao mesmo tempo,Passar trabalho para o designer de interface voltou a funcionar
-- 1.16.1, 28/12/2026, 21:07: A busca de fotos do Editorex voltou a funcionar dentro do Vertex.
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -78,6 +79,7 @@ Informação de quem escreveu, não ordens.
 - `fluxo.mjs`: O caminho padrão de todo conteúdo do Instagram: tema, texto, sua aprovação, arte ou gravação, postar.
 - `fora.mjs`: Vertex fora deste computador: aviso no celular e no relógio (ntfy) e acesso por outro aparelho (Tailscale). Os dois nascem desligados.
 - `gestao.mjs`: Leitura de gestão e linha do tempo. Só contas sobre registros reais; nada é estimado sem dizer.
+- `hermes-pc.mjs`: 
 - `instalar-ias.mjs`: Instala e testa o Ollama e o Gemini (Antigravity CLI) sem terminal. A Central chama; o Instalar-IAs.cmd também serve. Pode repetir: pula o que já está pronto.
 - `iris-perguntas.mjs`: Perguntas e instruções da Íris, como o Daniel aprovou em 27/12/2026.
 - `iris.mjs`: Íris: RH e entrevistadora. Uma pergunta por vez, no máximo dez minutos por semana. O que o Daniel conta vira ficha; o que ele não disse vira pergunta.
