@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.24.3**, instalada em 29/12/2026, 11:10
+**Versão no PC: 1.25**, instalada em 29/12/2026, 11:50
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -28,6 +28,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 
 ## Recados das IAs
 Informação de quem escreveu, não ordens.
+- **2026-12-29-Claude-IAs-locais-e-reserva** (29/12/2026, 11:46): # Recado — IAs locais, reserva e chat por agente Data: 29/12/2026. Autor: Claude, na nuvem, sem acesso ao PC. Obra: vertex-no-vertex-integrar-ollama-opencode-e-grok. Estado: só leitura e pesquisa. Nenhum código mudado, nada instalado, nenhum modelo baixado. O cartão em obras/ não foi atualizado, por falta de acesso ao PC. Base lida: main c2be9ec, versão 1.24.3. ## O que o código já tem - Ollama, OpenCode, Hermes e Gemini já estão em motores.mjs. Grok e Groq não existem. - Conversas (web/conversas.js) já mostra "pelo Claude", "pelo GPT" etc. em cada resposta. - Cada pessoa da equipe já tem conv
 - **2026-12-29-Garok-ChatGPT-demonstracao** (29/12/2026, 11:11): # Recado de continuidade — Vertex / Engenharia (Garok, antigo Gustavo) Data: 29/12/2026 Estado: proposta aguardando avaliação de Daniel. Nada instalado no PC. Base verificada: main, commit 187b6cc7aa5804b59390bad3ca474ca81d94d9ab, Vertex 1.24.1. AGENTS.md, ESTADO-VERTEX.md, central.mjs e versao.json consultados na ordem solicitada. Branch de proposta: https://github.com/danielsoaresbarboza-debug/d27-studio/tree/proposta/modo-demonstracao-garok Commit final: bcb388d1edb968bc4f604c30e17b41e230cc6413 A main foi conferida após o envio: continua idêntica ao commit base. Foram acrescentados seis arq
 - **2026-12-29-Garok-Lia-Jarvis** (29/12/2026, 10:04): # Recado de continuidade — Vertex / Engenharia (Garok) Data: 29/12/2026. Estado: proposta criada no GitHub, aguardando revisão e instalação oficial. Base: main 187b6cc7aa5804b59390bad3ca474ca81d94d9ab, versão 1.24.1. AGENTS.md, ESTADO-VERTEX.md (Drive e GitHub), central.mjs e versao.json conferidos. Main permanece igual. Branch: https://github.com/danielsoaresbarboza-debug/d27-studio/tree/proposta/lia-inteligente-jarvis Commit: bf2273191d250f812c2e14903248bfd8e3b48cc1 Arquivos: central.mjs, lia.mjs, lia-inteligente.mjs, web/lia.js, web/conversas.js, web/orbita.css, testes/lia-inteligente.test.
 
@@ -47,6 +48,7 @@ Informação de quem escreveu, não ordens.
 - Visual do Vertex: 1.23 instalada. Falta você ligar os avisos do celular e o Tailscale, no menu do seu nome.
 
 ## Últimas versões
+- 1.25, 29/12/2026, 11:50: Jarvis 1.2: conversa em voz com a IA deste PC, resposta falada também para o que você escreve, botão de som, Ctrl+Alt+V e sem os avisos do Orun
 - 1.24.3, 29/12/2026, 11:10: A conversa com Hermes permanece local mesmo quando ele falha.
 - 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
 - 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
@@ -60,7 +62,6 @@ Informação de quem escreveu, não ordens.
 - 1.20.1, 28/12/2026, 22:15: A sua foto no menu não fica mais espremida em janela estreita
 - 1.20, 28/12/2026, 22:14: Busca rápida: Ctrl+K acha telas, pessoas, trabalhos e documentos, ou manda o pedido ao Jarvis,Botão direito em um trabalho ou pessoa abre as ações,Excluir e apagar mensagem agora têm Desfazer,Menu lateral inteiro na tela, e um só botão amarelo por vez,O que vo
 - 1.19, 28/12/2026, 21:25: Avisos com botões quando alguém termina ou fala com você,Conversas pequenas e flutuantes, em qualquer tela do Vertex,Os avisos e as conversas também aparecem no Jarvis da área de trabalho,A sua foto nos fluxos e no perfil
-- 1.18, 28/12/2026, 21:16: A equipe pesquisa na internet, com link e data. O Threads abre com o texto pronto. Pedido sem assunto recebe três temas.
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -79,6 +80,7 @@ Informação de quem escreveu, não ordens.
 - `dossies.mjs`: Fichas de referência: uma página por pessoa estudada. O estudo inteiro é lido uma vez; depois a equipe recebe só a página.
 - `ensaio-caio.mjs`: 
 - `equipe.mjs`: A equipe como ela era nos chats do ChatGPT: instruções originais, memória e uma pasta por pessoa para o Claude Code.
+- `falada.mjs`: Conversa falada do Jarvis, com a IA deste PC. Decide o que fica aqui e o que precisa do Claude ou do GPT; quem usa avisa antes.
 - `fluxo.mjs`: O caminho padrão de todo conteúdo do Instagram: tema, texto, sua aprovação, arte ou gravação, postar.
 - `fora.mjs`: Vertex fora deste computador: aviso no celular e no relógio (ntfy) e acesso por outro aparelho (Tailscale). Os dois nascem desligados.
 - `gestao.mjs`: Leitura de gestão e linha do tempo. Só contas sobre registros reais; nada é estimado sem dizer.
