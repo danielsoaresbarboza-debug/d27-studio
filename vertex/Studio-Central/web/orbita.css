@@ -232,3 +232,22 @@ html[data-interface="orbita"]:is(:root,#orbita){
   &:is([data-vivo=leve],[data-vivo=parado]) .caio::after{animation:none}
   @media(prefers-reduced-motion:reduce){& *,& *::before,& *::after{animation:none!important;transition:none!important}}
 }
+
+/* Campo de conversa: nada pode comprimir o texto ao lado dos controles. Nas duas interfaces. */
+.d27 .cv-f.conv2 { min-width: 0; }
+.d27 .cv-f > footer { min-width: 0; box-sizing: border-box; }
+.d27 .cv-p { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; width: 100%; box-sizing: border-box; }
+.d27 .cv-p > textarea.cv-tx { grid-column: 1 / -1; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; writing-mode: horizontal-tb; }
+.d27 .cv-p > .cv-b { grid-column: 1 / -1; min-width: 0; }
+.d27 .cv-p > .mic { position: absolute !important; }
+/* Lia: o histórico fica no expediente, longe da conversa do Jarvis. */
+.li-chat { display: grid; gap: 12px; min-width: 0; }
+.li-fio { display: grid; gap: 12px; max-height: 48vh; overflow-y: auto; padding: 6px; }
+.li-msg { min-width: 0; max-width: 90%; padding: 12px 14px; background: var(--d27-poco, #101a21); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+.li-msg.eu { justify-self: end; background: #233743; }
+.li-msg p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 0; }
+.li-alvo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.li-escreve .d-campo { position: relative; min-width: 0; }
+.li-escreve textarea { width: 100%; min-width: 0; padding-right: 44px; }
+.li-escreve .acts { justify-content: flex-end; flex-wrap: wrap; }
+.cob .bt { flex-wrap: wrap; }

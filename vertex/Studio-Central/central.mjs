@@ -43,6 +43,7 @@ import { criarVoz } from './voz.mjs';
 import { criarReferencias } from './referencias.mjs';
 import { criarMuse } from './muse.mjs';
 import { criarLia } from './lia.mjs';
+import { ollamaLocal } from './lia-inteligente.mjs';
 import { criarNovidades } from './novidades.mjs';
 import { criarNuvem, CHAVE_PUBLICA } from './nuvem.mjs';
 import { criarStudioVivo } from './studio-vivo.mjs';
@@ -108,13 +109,13 @@ async function trabalha(num, x) {
     await pedido('return', { id: num, rev: w.rev, body: t, central:true, dono:perfil.id, motor:x.faz, conferiu:x.revisa }); } catch (e) { console.error('Missão', num, e.message); ultimoErro = e.message + ' O pedido continua guardado.'; PR.muda('EXP-' + num, (y) => { y.erro = e.message; delete y.agora; }); } finally { noHermes.delete(num); passos.delete(num); poeVivo('EXP-' + num); cache.chave = ''; setTimeout(viraFluxo, 300); setTimeout(mostraEntregas, 1500); }
 }
 // ---------- Lia: expediente, calendário e atas ----------
-const LIA = criarLia({ dados: DADOS, porta: PORTA, mudou: () => { cache.chave = ''; }, ia: () => melhor(), chama: (ia, s, t) => MT.chama(ia, s, t), lembrete: (texto, quando) => acao({ tipo: 'lembrete', texto, quando }), extra: async (passo) => [
+const LIA = criarLia({ dados: DADOS, porta: PORTA, mudou: () => { cache.chave = ''; }, ia: () => melhor(), chama: (ia, s, t) => MT.chama(ia, s, t), painel: () => pn().lia, local: (s, t) => { precisa(ollamaLocal(process.env.D27_OLLAMA) && MT.vivos.ollama, 'Ollama local indisponível.'); return MT.chama('ollama', s, t, { espera: 120000 }); }, lembrete: (texto, quando) => acao({ tipo: 'lembrete', texto, quando }), extra: async (passo) => [
   await passo('Studio', async () => { await vigia(); if (!servicos.expediente) await acao({ tipo: 'ligar' }); return 'Ligado'; }),
   await passo('Documentos do Drive', async () => { await AC.varre(); const a = AC.estado(); if (a.erro) throw Error(a.erro); return 'Conferidos agora'; }),
   await passo('IAs', async () => { await verMotores(true); const l = ['claude', 'codex', 'hermes', 'opencode'].filter((k) => motores[k]).map((k) => NOME[k]); if (!l.length) throw Error('Nenhuma conectada'); return l.join(', '); }),
   await passo('Rotinas de hoje', async () => { const f = await rodaRotinas(); return f.length ? `${f.length} ${f.length === 1 ? 'começou' : 'começaram'} agora` : rotinas().some((r) => r.ligada) ? 'Nenhuma para agora' : 'Nenhuma ligada'; }) ] });
 const INST = criarInstalador({ dados: DADOS, motores: MT, mudou: () => { cache.chave = ''; } });
-const NOV = criarNovidades({ aqui: AQUI, dados: DADOS, ocupada: () => !!(DO?.rodando() || RA?.indo() || OR?.estado().gravando || RS?.rodando() || INST.rodando() || RD.rodando() || noHermes.size || pensando || emReuniao.size || duelando || falando.size || ME.rodando() || IR.estado().pensando), mudou: () => { cache.chave = ''; } });
+const NOV = criarNovidades({ aqui: AQUI, dados: DADOS, ocupada: () => !!(DO?.rodando() || RA?.indo() || OR?.estado().gravando || RS?.rodando() || INST.rodando() || RD.rodando() || noHermes.size || pensando || emReuniao.size || duelando || falando.size || ME.rodando() || IR.estado().pensando || LIA.conversando()), mudou: () => { cache.chave = ''; } });
 // ---------- medidor do Claude ----------
 const F_CC = process.env.D27_CLAUDE_CONFIG || join(process.env.USERPROFILE || process.env.HOME || '/x', '.claude', 'settings.json');
 const medidorLigado = () => { const s = json(F_CC, {}).statusLine; return s ? (String(s.command || '').includes('medidor-claude.mjs') ? 'ligado' : 'outro') : 'desligado'; };
@@ -336,6 +337,13 @@ async function acao(p) {
   return acao0(p);
 }
 async function acao0(p) {
+  if (p.tipo === 'lia-cobranca') {
+    const c = precisa(pn().lia.cobrancas.find(x => x.id === p.id), 'Essa cobrança não está mais pendente.');
+    precisa(['fiz', 'amanha'].includes(p.oque), 'Ação desconhecida.');
+    if (c.mt) return acao({ tipo: p.oque === 'fiz' ? 'tarefa-feita' : 'tarefa-adia', id: c.mt, tarefa: c.tf });
+    if (p.oque === 'fiz' && c.id.startsWith('l:')) return acao({ tipo: 'feito', id: c.id.slice(2) });
+    throw Error('Abra a missão ou o compromisso para resolver.');
+  }
   if (/^lia-/.test(p.tipo)) return LIA.acao(p); if (/^fora-/.test(p.tipo)) return FO.acao(p); if (p.tipo === 'atualizar') return NOV.acao(p);
   switch (p.tipo) {
     case 'ficha': return {ok:true,perfil:await pedido('ficha',{id:p.id})}
@@ -379,7 +387,7 @@ async function acao0(p) {
       const esp = typeof p.esp === 'string' ? p.esp : ''; PR.muda('EXP-' + r.id, (x) => { x.tipo = r.auto.kind; x.pedido = r.auto.prompts[0].prompt; x.esp0 = esp; x.ref0 = texto(p.ref, 120) || undefined; }); trabalha(r.id, { tipo: r.auto.kind, pedido: r.auto.prompts[0].prompt, faz, revisa: rev, esp, ref: texto(p.ref, 120) || undefined }); const fk = !p.fluxo && deKind(plano.kind); if (fk && !FX.tem('EXP-' + r.id)) { FX.cria({ formato: fk, tema: texto(p.texto, 1800).split('\n')[0].replace(/^(?:jarvis|caio)[, ]+/i, ''), missao: 'EXP-' + r.id, origem: p.auto ? 'rotina' : 'pedido' }); setTimeout(viraFluxo, 200); } return { ok: true, id: 'EXP-' + r.id, chat: null, texto: `${NOME[faz]} começou${rev ? `, ${NOME[rev]} confere` : ''}. Para na sua aprovação.` }; } if (p.motor === 'local') return { ok: true, id: 'EXP-' + r.id, chat: null, texto: 'Começou. O resultado para na sua aprovação.' }; return { ok: true, id: 'EXP-' + r.id, chat: r.auto?.ticket ? { url: r.auto.ticket.url, pedido: r.auto.ticket.prompt } : p.motor === 'manual' ? { url: '', pedido: r.auto?.prompts?.[0]?.prompt || '' } : null, texto: 'Missão registrada.' }; }
     case 'excluir': { const q = JSON.parse(estado().corpo).painel, m = precisa([...q.missoes, ...q.concluidas].find((x) => x.id === p.id), 'Este trabalho já não está na lista.'); precisa(!noHermes.has(m.num) && !(m.auto && m.estado === 'running'), 'A equipe está escrevendo este agora. Espere terminar para excluir.'); grava(F_APG, { ...json(F_APG, {}), [m.id]: { titulo: m.titulo, tipo: m.tipo, quando: new Date().toISOString() } }); return { ok: true, texto: 'Excluído. Se mudar de ideia, está em Missões, Excluídos.' }; }
     case 'restaurar': { const l = json(F_APG, {}); precisa(l[p.id], 'Este trabalho não está nos excluídos.'); delete l[p.id]; grava(F_APG, l); return { ok: true, texto: 'Voltou para a lista.' }; }
-    case 'fala-pessoa': { const t = precisa(texto(p.texto, 4000), 'Escreva a mensagem.'), q = precisa(pn().equipe.find((x) => x.id === p.id && x.id), 'Pessoa não encontrada.'), pend = pendente(q.id); mexeu = Date.now(); const rg = regraDita(t, q); if (rg) { guardaP(q.id, { de: 'daniel', texto: t }); guardaP(q.id, { de: 'aviso', texto: rg }); return { ok: true }; }
+    case 'fala-pessoa': { if (p.id === 8) return LIA.acao({ tipo: 'lia-conversar', texto: p.texto }); const t = precisa(texto(p.texto, 4000), 'Escreva a mensagem.'), q = precisa(pn().equipe.find((x) => x.id === p.id && x.id), 'Pessoa não encontrada.'), pend = pendente(q.id); mexeu = Date.now(); const rg = regraDita(t, q); if (rg) { guardaP(q.id, { de: 'daniel', texto: t }); guardaP(q.id, { de: 'aviso', texto: rg }); return { ok: true }; }
       if (pend && (aprovou(t) || p.sobre === pend.id)) { guardaP(q.id, { de: 'daniel', texto: t, gesto: aprovou(t) ? 'aprovar' : 'ajustar', sobre: pend.id }); return { ...(await acao({ tipo: 'decidir', oque: aprovou(t) ? 'aprovar' : 'ajustar', id: pend.id, versao: pend.versao, etapa: pend.etapa, texto: aprovou(t) ? '' : t, onde: q.id, dito: true })), texto: '' }; }
       const ia = precisa(escolheIA(p.ia && p.ia !== 'auto' ? p.ia : q.area === 'tecnologia' ? 'codex' : 'claude'), semIA()); precisa(!falando.has(q.id), `${q.nome} ainda está respondendo.`); falando.add(q.id); guardaP(q.id, { de: 'daniel', texto: t }); respondeP(q, ia); return { ok: true }; }
     case 'apaga-fala': { if (p.id === 0) { const l = chat(), n = l.filter((m) => m.quando !== p.quando); precisa(n.length < l.length, 'Mensagem não encontrada.'); grava(F_CHAT, n); } else { const x = pessoas(), n = (x[p.id] || []).filter((m) => m.quando !== p.quando); precisa(x[p.id] && n.length < x[p.id].length, 'Mensagem não encontrada.'); x[p.id] = n; grava(F_PES, x); guardaS(p.id, null); } return { ok: true }; }
