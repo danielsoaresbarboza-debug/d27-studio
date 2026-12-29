@@ -4,12 +4,14 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { homedir, tmpdir } from 'node:os';
 import { join, relative, sep, dirname, basename, resolve } from 'node:path';
-const ALVO = 'A-D27-ProjetoCriatividade', FORA = /^(?:\..*|node_modules|quartel|militar|eb|ex[eé]rcito|b-eb.*)$/i, SQD = '00-Agentes/xquads-squads/';
+const ALVO = 'A-D27-ProjetoCriatividade'; export const FORA = /^(?:\..*|node_modules|quartel|militar|eb|ex[eé]rcito|b-eb.*)$/i; const SQD = '00-Agentes/xquads-squads/';
 export const semAcento = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const PARA = new Set('para por uma este essa isso quando sobre quero crie criar faca fazer pedido preciso como agora novo nova com que esta pode voce dos das mais meu minha pela pelo seu sua nos sem tem the and for'.split(' '));
 export const termos = (s) => [...new Set(semAcento(s).match(/[a-z0-9]{3,}/g) || [])].filter((w) => !PARA.has(w));
 
-export function criarAcervo({ config, studio, banco, biblioteca, versoes, etiqueta = () => null }) {
+/** Tira a terminação para "carrosséis" achar "carrossel". */
+const raizDe = (w) => { const r = w.length < 5 ? w.replace(/s$/, '') : w.replace(/(?:oes|aes|ao)$/, '').replace(/(?:eis|el)$/, 'e').replace(/(?:ais|al)$/, 'a').replace(/ns$/, '').replace(/(?:es|s)$/, '').replace(/[aeo]$/, ''); return r.length > 2 ? r : w; };
+export function criarAcervo({ config, studio, banco, biblioteca, versoes, etiqueta = () => null, mudouFora = () => {} }) {
   let raiz = '', arq = new Map(), nota = 'Procurando a pasta do Drive.', rodando = null, ultima = 0, vistas = [], ultSync = { quando: '', n: 0, erro: '' }, geracao = 0;
   const cfg = () => { try { return JSON.parse(readFileSync(config, 'utf8')); } catch { return {}; } };
   async function acha() {
@@ -26,13 +28,13 @@ export function criarAcervo({ config, studio, banco, biblioteca, versoes, etique
     return (rodando = (async () => {
       if (!raiz || !existsSync(raiz)) { raiz = await acha(); if (!raiz) { nota = vistas.length ? `O Drive está aberto em ${vistas.join(', ')}, mas a pasta ${ALVO} não está nele. Pode ser outra conta.` : 'Não achei o Google Drive neste PC. Ele está aberto?'; return; } if (!process.env.D27_ACERVO && cfg().acervo !== raiz) writeFileSync(config, JSON.stringify({ ...cfg(), acervo: raiz }, null, 1)); }
       const novo = new Map(), inteiro = await anda(raiz, novo); if (!inteiro && novo.size < arq.size) { nota = 'O Drive não respondeu por inteiro. Mantive a última leitura.'; return; } // Drive fora do ar não pode parecer "tudo apagado"
-      let mudou = novo.size !== arq.size; for (const [k, v] of novo) { const a = arq.get(k); if (a && a.m === v.m) { v.corpo = a.corpo; v.esp = a.esp; } else mudou = true; } arq = novo; nota = ''; ultima = Date.now(); if (mudou) { geracao++; await sincroniza(); }
+      let mudou = novo.size !== arq.size; for (const [k, v] of novo) { const a = arq.get(k); if (a && a.m === v.m) { v.corpo = a.corpo; v.esp = a.esp; } else { mudou = true; if (a?.corpo != null && a.m) mudouFora(k, a.corpo); } } arq = novo; nota = ''; ultima = Date.now(); if (mudou) { geracao++; await sincroniza(); }
     })().finally(() => { rodando = null; }));
   }
   const caminho = (rel) => { const f = resolve(raiz, rel); return raiz && f.startsWith(resolve(raiz) + sep) && arq.has(rel) ? f : null; };
   /** Se o Drive não abriu, a cópia da biblioteca do Studio responde no lugar. Pasta de quartel fica fora também aqui. */
   let copia = null, copiaEm = 0; const reserva = () => { if (arq.size) return null; if (!copia || Date.now() - copiaEm > 60000) { copiaEm = Date.now(); copia = new Map(); try { for (const x of biblioteca()) if (['Acervo', 'Drive'].includes(x.source) && !x.name.split('/').some((p) => FORA.test(p)) && !x.name.startsWith(SQD)) copia.set(x.name, x.body); } catch { /* banco ocupado */ } } return copia; };
-  async function corpo(rel) { const cp = reserva(); if (cp) return cp.get(rel) ?? null; const a = arq.get(rel), f = caminho(rel); if (!f) return null; const s = await stat(f); if (a.corpo == null || s.mtimeMs !== a.m) { a.corpo = (await readFile(f, 'utf8')).replace(/^\uFEFF/, '').replace(/\r/g, ''); a.m = s.mtimeMs; } return a.corpo; }
+  async function corpo(rel) { const cp = reserva(); if (cp) return cp.get(rel) ?? null; const a = arq.get(rel), f = caminho(rel); if (!f) return null; const s = await stat(f); if (a.corpo == null || s.mtimeMs !== a.m) { if (a.corpo != null && a.m) mudouFora(rel, a.corpo); a.corpo = (await readFile(f, 'utf8')).replace(/^\uFEFF/, '').replace(/\r/g, ''); a.m = s.mtimeMs; } return a.corpo; }
   /** Nome na biblioteca do Studio: o Acervo usa o caminho; o Drive usa só o nome do arquivo. */
   function casa(rel, bib) { if (bib.has('Acervo\n' + rel)) return { source: 'Acervo', name: rel }; const b = basename(rel); if (bib.has('Drive\n' + b) && [...arq.keys()].filter((k) => basename(k) === b && !k.startsWith(SQD)).length === 1) return { source: 'Drive', name: b }; return null; }
   const entra = (rel) => !rel.startsWith(SQD) && /^(?:00-Agentes|00-Skills|\d\d — [^/]+)\//.test(rel);
@@ -49,7 +51,7 @@ export function criarAcervo({ config, studio, banco, biblioteca, versoes, etique
   async function grava(id, texto, m) { // nunca escolhe em silêncio: se os dois lados mudaram, guarda as duas versões
     const rel = relDe(id), f = rel && caminho(rel); if (!f) throw Error('Este documento não está no Drive deste PC.'); if (!texto.trim()) throw Error('O documento ficaria vazio.');
     const s = await stat(f), atual = await readFile(f, 'utf8'), marca = new Date().toISOString().replace(/[:.]/g, '-'); await mkdir(versoes, { recursive: true }); const nome = rel.replace(/[/\\]/g, '__');
-    if (s.mtimeMs !== m) { await writeFile(join(versoes, `${marca}__sua-edicao__${nome}`), texto); throw Error('O documento mudou no Drive enquanto você editava. Sua versão foi guardada em "versoes". Abra de novo para juntar.'); }
+    if (s.mtimeMs !== m) { const lim = (x) => x.replace(/^\uFEFF/, '').replace(/\r/g, ''); if (lim(atual) !== lim(texto)) { await writeFile(join(versoes, `${marca}__sua-edicao__${nome}`), texto); throw Object.assign(Error('O documento mudou no Drive enquanto você editava. Escolha qual vale.'), { conflito: { atual: lim(atual), m: s.mtimeMs } }); } }
     await writeFile(join(versoes, `${marca}__antes__${nome}`), atual); await writeFile(f, atual.includes('\r\n') ? texto.replace(/\r?\n/g, '\r\n') : texto); arq.get(rel).corpo = null; arq.get(rel).m = 0; await varre(); return { m: (await stat(f)).mtimeMs };
   }
   // ---------- especialistas ----------
@@ -77,6 +79,6 @@ export function criarAcervo({ config, studio, banco, biblioteca, versoes, etique
     const nomes = [...String(pedido).matchAll(/(\p{Lu}[\p{Ll}]{2,})\s+(?:(?:de|da|do|dos|das)\s+)?(\p{Lu}[\p{Ll}]{2,})/gu)].map((m) => semAcento(m[1] + m[2])), dela = nomes.length ? l.filter((k) => nomes.some((n) => semAcento(k.split('/').pop()).replace(/[^a-z0-9]/g, '').includes(n))).sort((a, b) => /padr|metodo|transfer/i.test(b) - /padr|metodo|transfer/i.test(a)).slice(0, 2) : []; for (const rel of dela) await poe(rel, 6000);
     const pts = []; for (const rel of l) { if (/INDEX\.md$/i.test(rel) || rel.startsWith('00-')) continue; const t = semAcento((await corpo(rel)) || ''), nm = semAcento(rel); let p = 0; const eq = etiqueta(rel), et = eq ? semAcento(eq.assunto + ' ' + eq.tags.join(' ')) : ''; for (const w of q) { if (nm.includes(w)) p += 3; if (et.includes(w)) p += 2; const n = t.split(w).length - 1; if (n) p += 1 + Math.log(n); } if (p > 2) pts.push([p / Math.log(20 + t.length / 400), rel]); } for (const [, rel] of pts.sort((a, b) => b[0] - a[0]).slice(0, 2)) await poe(rel, 2500); return sai;
   }
-  async function busca(q) { const t = termos(q), out = []; if (!t.length) return []; for (const rel of arq.keys()) { if (rel.startsWith(SQD)) continue; const c = (await corpo(rel)) || '', s = semAcento(c), n = semAcento(rel); if (!t.every((w) => s.includes(w) || n.includes(w))) continue; const i = s.indexOf(t[0]); out.push({ rel, p: t.filter((w) => n.includes(w)).length * 5 + 1, trecho: i < 0 ? '' : c.slice(Math.max(0, i - 50), i + 110).replace(/\s+/g, ' ') }); } return out.sort((a, b) => b.p - a.p).slice(0, 60); }
-  return { raiz: () => raiz, todos: () => (reserva() ? [...reserva().keys()] : [...arq.keys()].filter(entra)).filter((k) => !/INDEX\.md$/i.test(k)).map((rel) => ({ rel })), varre, corpo, relDe, grava, especialistas, metodo, recomenda, contexto, busca, mtime: (rel) => arq.get(rel)?.m || 0, estado: () => ({ vistas: vistas.length, ok: !!raiz && !!arq.size, nota, n: [...arq.keys()].filter((k) => !k.startsWith(SQD)).length, ultima, sync: ultSync, geracao }), lista: () => [...arq].filter(([k]) => !k.startsWith(SQD) && !/INDEX\.md$/i.test(k)).map(([k, v]) => ({ id: 'drv:' + k, rel: k, m: v.m })) };
+  async function busca(q) { const t = termos(q).map(raizDe), out = []; if (!t.length) return []; for (const rel of arq.keys()) { if (rel.startsWith(SQD)) continue; const c = (await corpo(rel)) || '', s = semAcento(c), n = semAcento(rel); if (!t.every((w) => s.includes(w) || n.includes(w))) continue; const i = s.indexOf(t[0]); out.push({ rel, p: t.filter((w) => n.includes(w)).length * 5 + 1, trecho: i < 0 ? '' : c.slice(Math.max(0, i - 50), i + 110).replace(/\s+/g, ' ') }); } return out.sort((a, b) => b.p - a.p).slice(0, 60); }
+  return { raiz: () => raiz, todos: () => (reserva() ? [...reserva().keys()] : [...arq.keys()].filter(entra)).filter((k) => !/INDEX\.md$/i.test(k)).map((rel) => ({ rel })), varre, corpo, relDe, grava, tem: (rel) => arq.has(rel), esquece: (rel) => { const x = arq.get(rel); if (x) { x.corpo = null; x.m = 0; } }, especialistas, metodo, recomenda, contexto, busca, mtime: (rel) => arq.get(rel)?.m || 0, estado: () => ({ vistas: vistas.length, ok: !!raiz && !!arq.size, nota, n: [...arq.keys()].filter((k) => !k.startsWith(SQD)).length, ultima, sync: ultSync, geracao }), lista: () => [...arq].filter(([k]) => !k.startsWith(SQD) && !/INDEX\.md$/i.test(k)).map(([k, v]) => ({ id: 'drv:' + k, rel: k, m: v.m })) };
 }

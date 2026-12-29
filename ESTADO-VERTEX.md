@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.26.3**, instalada em 29/12/2026, 12:49
+**Versão no PC: 1.27**, instalada em 29/12/2026, 15:37
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -35,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
 - 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
 - 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
@@ -48,11 +49,12 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
 - 1.23.1, 28/12/2026, 23:06: Coletas do Transcriptex entram sozinhas em Referências, com filtro por perfil e por jeito de abrir,O Argos junta todas as coletas da mesma pessoa e refaz a ficha,Pedir uma pessoa pelo nome traz os ganchos dela
 - 1.23, 28/12/2026, 23:04: Decidir: uma entrega por vez, no teclado, com Desfazer (tecla D),Foco com tempo, pausa e avisos em silêncio (tecla F),Anotar em uma linha: o Vertex entende dia e hora (tecla N),Avisos no celular e no relógio, e o Vertex no notebook e no celular. Ligue no menu 
-- 1.22, 28/12/2026, 22:49: Ligações em um lugar só, estado único para todas as IAs, envio do código ao GitHub e aviso de dois chats no mesmo arquivo
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
 - `apps.mjs`: Abre os apps do Daniel (GitHub Pages) dentro da Central. Endereço próprio, separado: os apps não enxergam os dados da Central.
+- `arquivos.mjs`: Explorador de documentos: pastas do Drive, quem cita quem, renomear, mover, juntar e dividir com os links junto, versões e modelos.
+- `arsenal.mjs`: Arsenal: o que o Claude, o GPT e o Hermes têm instalado neste PC. Só nomes e descrições; chave, endereço e configuração não saem daqui.
 - `atalhos.mjs`: Atalhos do Vertex no menu Iniciar. Roda uma vez por versão desta lista: se o Daniel apagar um atalho, ele não volta.
 - `atualizar.mjs`: Atualizador da Central. Troca só código, com cópia antes, e volta sozinho se a versão nova não ligar.
 - `backup-studio.mjs`: 
@@ -90,6 +92,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `nuvem.mjs`: Ponte com o Supabase. Desligada até Daniel rodar Ligar-Nuvem.cmd. O SQLite do PC continua sendo a fonte: a nuvem recebe um espelho e devolve pedidos do celular.
 - `obras.mjs`: Engenharia: cada chat que mexe em um aplicativo é uma obra. A pessoa é fixa; a obra nasce, entrega e sai da mesa.
 - `organiza.mjs`: Orun, documentos: lê cada um com a IA deste PC, etiqueta, aponta repetidos e avisa quem deve usar. Não renomeia nem move nada sem a lista aprovada.
+- `peca.mjs`: Conselho para melhorar uma peça: cada IA opina sem ver a outra, uma escreve, as outras avaliam, e só quem apontou a falha pode dar por resolvida.
 - `pontes.mjs`: Pontes com os apps do Daniel. Funções puras: recebem texto, devolvem o formato que cada app já entende.
 - `processos.mjs`: Os fluxos da agência: quem trabalha, em que ordem e o que cada um entrega. A tela desenha a partir daqui e a produção segue a mesma lista.
 - `procura.mjs`: O Jarvis procura antes de responder. A IA só pede a busca; quem procura é este programa, e só em lugares permitidos.

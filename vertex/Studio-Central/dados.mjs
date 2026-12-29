@@ -91,6 +91,7 @@ export function montar({ studio, expediente = [], lembretes = [], notas = [], ra
   const s = ig?.serie.at(-1); if (s) frases.push(`${s.views >= 0 ? '+' : ''}${s.views.toLocaleString('pt-BR')} visualizações na última coleta`);
   const fr = frases.join(', '); // só a primeira letra em maiúscula
   return {
+    prontas: mis.filter((m) => m.estado === 'completed' && m.texto).sort((a, b) => b.ultimo - a.ultimo).slice(0, 300),
     mapa: { schemaVersion: 'd27.visual/0.1', mode: 'live', connection: 'connected', generatedAt: iso(agora), nodes, edges },
     painel: { hoje, agora, resumo: fr ? fr[0].toUpperCase() + fr.slice(1) + '.' : 'Nada pendente nos registros do Studio.', decisoes, alertas, missoes: abertas.sort((a, b) => (b.estado === 'awaiting_approval') - (a.estado === 'awaiting_approval') || b.atraso - a.atraso || b.parada - a.parada), concluidas: mis.filter((m) => m.estado === 'completed').sort((a, b) => b.ultimo - a.ultimo).slice(0, 12), instagram: ig, metas,
       tendencias: radar ? { dia: radar.day, idade: diasEntre(radar.day, agora), itens: radar.itens.slice(0, 10).map((x) => ({ titulo: limpa(x.title, 120), volume: x.volume, url: x.url })) } : null,
