@@ -102,7 +102,7 @@ const luz = (() => {
 window.D27Jarvis = (cls = '', vai = false) => luz && !luz.ruim ? `<span class="jv jv-luz ${cls} ${vai ? 'vai' : ''}" aria-hidden="true"><canvas></canvas></span>` : desenho(cls, vai);
 const K = window.D27Central; if (!K) return; const e = K.e, $ = (s, r = document) => r.querySelector(s);
 const hora = (t) => { if (!t) return ''; const d = new Date(t), h = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? h : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + h; };
-const IA = { claude: 'Claude', codex: 'GPT', hermes: 'Hermes', opencode: 'OpenCode', ollama: 'Ollama', gemini: 'Gemini' };
+const IA = { claude: 'Claude', codex: 'GPT', hermes: 'Hermes', opencode: 'OpenCode', ollama: 'Ollama', gemini: 'Gemini', grok: 'Grok' };
 let sel = null, abre = null, vivos = {};
 const lista = () => K.P()?.fluxos || [], ativo = () => lista().find((f) => f.id === sel) || lista().find((f) => !f.fim) || null;
 const cara = (x) => x.quem === 0 ? window.D27Jarvis('jv-p') : x.quem === -1 ? '<img class="eu-f" src="retratos/daniel.webp" alt="">' : `<img src="retratos/p${String(x.quem).padStart(2, '0')}.webp" alt="">`;

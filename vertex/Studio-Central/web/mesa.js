@@ -1,7 +1,7 @@
 /* A mesa de trabalho da conversa: Claude Code e Codex no PC, passos, permissão, arquivos e o mesmo pedido para três IAs. */
 (() => {
 'use strict';
-const K = window.D27Central, { e } = K, P = () => K.P(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], NM = { claude: 'Claude', codex: 'GPT', gemini: 'Gemini', ollama: 'Ollama', opencode: 'OpenCode', hermes: 'Hermes' };
+const K = window.D27Central, { e } = K, P = () => K.P(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], NM = { claude: 'Claude', codex: 'GPT', gemini: 'Gemini', grok: 'Grok', ollama: 'Ollama', opencode: 'OpenCode', hermes: 'Hermes' };
 const sv = (d, t = 18) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`, avisa = (t, f) => (window.D27UX?.avisa || K.avisa)(t, f), manda = (x) => K.manda(x).catch(() => ({ ok: false, texto: 'O Vertex não respondeu.' }));
 const IC = { comando: 'M5 7l5 5-5 5M12 18h7', le: 'M7 4h7l4 4v12H7zM14 4v4h4M10 13h5M10 16h5', escreve: 'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3', busca: 'M10.500 5a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11M14.500 14.500 20 20', net: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16', ajuda: 'M12 5v14M5 12h14', pergunta: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.500v.100', outro: 'M12 8v8M8 12h8' }, CLIP = 'M19 11.500l-7.500 7.500a4.500 4.500 0 0 1-6.400-6.400L13 4.800a3 3 0 0 1 4.300 4.300L9.600 16.800a1.500 1.500 0 0 1-2.100-2.100L14 8.200';
 const ANX = {}, ABR = new Set(); let V = {}, respostas = {};

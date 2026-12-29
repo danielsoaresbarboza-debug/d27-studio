@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.31.1**, instalada em 29/12/2026, 19:15
+**Versão no PC: 1.32**, instalada em 29/12/2026, 20:03
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,7 +20,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Visual do Vertex** (Claude, Vertex): trabalhando. Montando a 1.32: Grok na pesquisa do X, Gemini na revisão, Storyex com vidro e foto desfocada, e stories do dia prontos para revisar. Atualizado em 29/12/2026, 19:48. Arquivos reservados: `motores.mjs`, `central.mjs`, `pesquisa.mjs`, `producao.mjs`, `instalar-ias.mjs`, `conexoes.mjs`, `apps.mjs`, `processos.mjs`, `stories-local/index.html`, `web/motores.js`, `web/conversas.js`.
+- **Visual do Vertex** (Claude, Vertex): trabalhando. 1.32 instalada (Grok e revisão do Gemini). Agora o Storyex e os stories do dia, na 1.34. O código da 1.32 está livre para a 1.33 das integrações. No central.mjs só entro no fim, com umas dez linhas. Atualizado em 29/12/2026, 20:04. Arquivos reservados: `stories-local/index.html`, `stories-dia.mjs`, `web/stories-dia.js`, `web/stories-dia.css`, `apps.mjs`.
+- **Integrações do Vertex** (Claude, Vertex): trabalhando. Montando a 1.33: crachá dos agentes, ferramentas sem IA e fluxos ligados aos aplicativos. Espero a 1.32 do visual e junto com ela. Atualizado em 29/12/2026, 19:52. Acaba quando: Um carrossel vai do pedido ao Editorex sem retrabalho e cada fluxo mostra suas ferramentas.. Arquivos reservados: `ferramentas.mjs`, `cracha.mjs`, `trabalho.mjs`, `revisao.mjs`, `web/ferramentas.js`, `web/processos.js`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. 1.31.1: Gemini na fila das IAs gratuitas. Falta você dizer se quer o Grok e se o Gemini pode ler os seus documentos. Atualizado em 29/12/2026, 19:15.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
@@ -30,10 +31,12 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Ollama: ligado
 - Hermes: ligado. plano grátis
 - Gemini: ligado
+- Grok: desligado
 - Google Drive: ligado
 - Supabase: desligado
 
 ## Últimas versões
+- 1.32, 29/12/2026, 20:03: O Grok entrou na equipe: lê o X e traz o que está em alta, com cada post conferido antes de aparecer,O Gemini confere os textos por uma lista fechada. Corrige uma vez, confere só a correção e o que sobrar aparece para você decidir,A revisão não segura mais ent
 - 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
 - 1.31, 29/12/2026, 19:12: A Lia acompanha as conversas sozinha e anota ideias, pendências, decisões e compromissos no Caderno. A mesma conversa do Claude Code pode continuar no aplicativo do Claude, no celular
 - 1.30, 29/12/2026, 19:00: Claude Code e GPT Codex de verdade dentro de cada conversa: trabalham no PC, mostram cada passo e pedem permissão na tela. Envio de imagem e arquivo. Mesmo pedido para as três IAs, lado a lado
@@ -47,7 +50,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
 - 1.26.1, 29/12/2026, 12:34: Pergunta de como fazer fica na IA deste PC, sem gastar o Claude
 - 1.26, 29/12/2026, 12:32: Voz para toda a equipe: converse falando com qualquer agente e ouça qualquer mensagem no botão dela
-- 1.25.2, 29/12/2026, 12:27: Transcriptex entrega cada coleta ao Vertex: o Argos acha a pasta e monta a ficha de todo perfil novo, o Jarvis avisa e a Lia anota a referência
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -75,7 +77,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `fora.mjs`: Vertex fora deste computador: aviso no celular e no relógio (ntfy) e acesso por outro aparelho (Tailscale). Os dois nascem desligados.
 - `gestao.mjs`: Leitura de gestão e linha do tempo. Só contas sobre registros reais; nada é estimado sem dizer.
 - `hermes-pc.mjs`: 
-- `instalar-ias.mjs`: Instala e testa o Ollama e o Gemini (Antigravity CLI) sem terminal. A Central chama; o Instalar-IAs.cmd também serve. Pode repetir: pula o que já está pronto.
+- `instalar-ias.mjs`: Instala e testa o Ollama, o Gemini (Antigravity CLI) e o Grok sem terminal. A Central chama; o Instalar-IAs.cmd também serve. Pode repetir: pula o que já está pronto.
 - `iris-perguntas.mjs`: Perguntas e instruções da Íris, como o Daniel aprovou em 27/12/2026.
 - `iris.mjs`: Íris: RH e entrevistadora. Uma pergunta por vez, no máximo dez minutos por semana. O que o Daniel conta vira ficha; o que ele não disse vira pergunta.
 - `lia.mjs`: Lia: expediente, calendário e atas. Só junta o que está registrado; nada é inventado.

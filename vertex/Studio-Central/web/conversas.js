@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const K = window.D27Central, { e, icone } = K, P = () => K.P(), $ = (s, r = document) => r.querySelector(s), MAX = 10;
-const IA = { claude: 'Claude', codex: 'GPT', hermes: 'Hermes', opencode: 'OpenCode', ollama: 'Ollama', gemini: 'Gemini' }, SOBRE = {}, RASC = {};
+const IA = { claude: 'Claude', codex: 'GPT', hermes: 'Hermes', opencode: 'OpenCode', ollama: 'Ollama', gemini: 'Gemini', grok: 'Grok' }, SOBRE = {}, RASC = {};
 let id = 0, AB = null, modo = 'fila', busca = '', lista = ''; const indo = new Set(), le = (k) => { try { return localStorage.getItem('vertex.' + k); } catch { return null; } }, poe = (k, v) => { try { localStorage.setItem('vertex.' + k, v); } catch { /* segue sem lembrar */ } };
 id = +(le('conversa') || 0); modo = le('conversas.modo') === 'grade' ? 'grade' : 'fila'; const larga = () => innerWidth > 900, guardaAB = () => { poe('conversas', JSON.stringify(AB)); poe('conversa', id); };
 /** Quem está aberto na tela. Na primeira vez, em tela larga, já abre três: você, o Jarvis e as conversas mais recentes. */
@@ -122,7 +122,7 @@ document.addEventListener('click', async (v) => {
 document.addEventListener('focusin', (v) => { const c = v.target.closest?.('.cv-f'); if (c && +c.dataset.c !== id) { id = +c.dataset.c; guardaAB(); marcaFoco(); } });
 document.addEventListener('keydown', (v) => { if (!v.target.classList?.contains('cv-tx')) return; if (v.key === 'Enter' && !v.shiftKey && !v.isComposing) { v.preventDefault(); v.stopImmediatePropagation(); envia(null, +v.target.closest('.cv-f').dataset.c); } else if (v.altKey && /^Arrow(Left|Right)$/.test(v.key)) { v.preventDefault(); const n = AB[AB.indexOf(id) + (v.key === 'ArrowLeft' ? -1 : 1)]; if (n != null) foca(n); } }, true);
 document.addEventListener('input', (v) => { if (v.target.classList?.contains('cv-tx')) cresce(v.target); if (v.target.id === 'cv-q') { busca = v.target.value; const l = $('.cv-li'); l.innerHTML = l._h = lado(); marcaFoco(); } });
-document.addEventListener('change', (v) => { if (v.target.classList?.contains('cv-qi')) { const i = +v.target.dataset.i; K.guarda('ia.' + i, v.target.value); if (/^(?:auto|claude|codex|hermes|opencode|ollama|gemini)$/.test(v.target.value)) K.guarda('ia', v.target.value); rodape(i); $('.cv-h', col(i)).innerHTML = cab(i); } });
+document.addEventListener('change', (v) => { if (v.target.classList?.contains('cv-qi')) { const i = +v.target.dataset.i; K.guarda('ia.' + i, v.target.value); if (/^(?:auto|claude|codex|hermes|opencode|ollama|gemini|grok)$/.test(v.target.value)) K.guarda('ia', v.target.value); rodape(i); $('.cv-h', col(i)).innerHTML = cab(i); } });
 /* arrastar na barra muda a ordem; a roda do mouse na barra e nos cabeçalhos corre para os lados */
 let leva = null; document.addEventListener('dragstart', (v) => { const b = v.target.closest?.('.cv-chi'); if (!b) return; leva = +b.dataset.id; v.dataTransfer.effectAllowed = 'move'; v.dataTransfer.setData('text/plain', nome(leva)); });
 document.addEventListener('dragover', (v) => { if (leva != null && v.target.closest?.('.cv-ch,.cv-f')) v.preventDefault(); }); document.addEventListener('dragend', () => { leva = null; });
