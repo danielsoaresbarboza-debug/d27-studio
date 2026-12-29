@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.33.4**, instalada em 29/12/2026, 20:31
+**Versão no PC: 1.33.5**, instalada em 29/12/2026, 20:34
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,7 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Visual do Vertex** (Claude, Vertex): esperando. 1.33.4 instalada: Stories do dia e Storyex com a cara do Editorex. Falta você entrar no Grok e testar os stories. Atualizado em 29/12/2026, 20:33.
+- **Visual do Vertex** (Claude, Vertex): esperando. 1.33.5 instalada: Stories do dia e Storyex com a cara do Editorex. Falta você entrar no Grok e testar os stories. Atualizado em 29/12/2026, 20:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
 ## Ligações
@@ -34,6 +34,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.33.5, 29/12/2026, 20:34: Os stories do dia entram na conta de gasto e acerto
 - 1.33.4, 29/12/2026, 20:31: As fotos do Storyex combinam mais com o texto
 - 1.33.3, 29/12/2026, 20:30: O Storyex procura as fotos sozinho, com crédito, e troca com um toque em Outra foto
 - 1.33.2, 29/12/2026, 20:23: Stories do dia nunca deixam lacuna para preencher: o detalhe que falta fica de fora
@@ -47,7 +48,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.29.1, 29/12/2026, 18:40: O Ollama recebe só o essencial da conversa e responde ao que você pediu,O registro do OpenCode mostra em que etapa ele parou, e a espera caiu para 45 segundos
 - 1.29, 29/12/2026, 18:35: Conversas: hora, ouvir, copiar e o menu em uma linha só, sem nada por cima do texto,Escolheu Ollama ou OpenCode? O plano pago nunca entra no lugar,OpenCode tenta outros modelos gratuitos quando um trava, e guarda o motivo,Tarefa mecânica vai primeiro para o Ol
 - 1.28, 29/12/2026, 18:14: O Gemini pesquisa na internet para a equipe, com o Claude de reserva. Cada link é aberto e conferido antes de alguém usar. O Jarvis e todos os agentes podem pedir pesquisa durante a conversa
-- 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
