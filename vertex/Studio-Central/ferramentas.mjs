@@ -37,7 +37,8 @@ export function conferex(t, { tipo = '', pedido = '', proibidas = [] } = {}) {
   if (SOBRA.test(t)) conserta.push(`Tire a frase de abertura "${um(t.split('\n')[0], 60)}". A entrega começa direto no texto.`);
   const raso = t.toLowerCase(); for (const p of proibidas) if (p.length > 2 && raso.includes(p.toLowerCase())) conserta.push(`"${p}" está na lista do que não usar.`);
   if (/^Imagem/.test(tipo) && !/^\s*#{1,4}\s*texto da arte/im.test(t)) conserta.push('Faltou a parte "## Texto da arte".');
-  const falta = lacunas(t); return { ok: !conserta.length, conserta: [...new Set(conserta)].slice(0, 8), avisa: [...new Set(avisa)].slice(0, 8), falta, n };
+  const falta = lacunas(t), marcas = (t.match(/\[\s*PREENCHER/gi) || []).length; if (marcas > 2) conserta.push(`A peça tem ${marcas} lacunas para Daniel preencher. O limite é duas. Onde a cena dele não veio, reescreva sem história dele: situação que qualquer pessoa reconhece, conversa com o leitor e passo prático. Não invente nada sobre ele.`);
+  return { ok: !conserta.length, conserta: [...new Set(conserta)].slice(0, 8), avisa: [...new Set(avisa)].slice(0, 8), falta, n };
 }
 /** As expressões que as regras aprovadas proíbem entre aspas: "Nunca use 'tal coisa'". */
 export const proibidasDe = (regras) => String(regras || '').split('\n').filter((l) => /\b(?:nunca|proibid\w+|n[ãa]o us\w+|evite)\b/i.test(l)).flatMap((l) => { const i = l.search(/\b(?:nunca|proibid\w+|n[ãa]o us\w+|evite)\b/i); return [...l.slice(i).matchAll(/["“'‘]([^"”'’]{3,40})["”'’]/g)].map((m) => m[1].trim()); }).slice(0, 40);

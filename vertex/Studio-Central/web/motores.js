@@ -35,7 +35,7 @@
   document.addEventListener('visibilitychange',window.atualizaMotores)
   let troca=''
   document.addEventListener('click',async ev=>{
-    const b=ev.target.closest('[data-perfil]')
+    const b=ev.target.closest('button[data-perfil]')
     if(!b||troca)return
     const [motor,n]=b.dataset.perfil.split('-')
     if(!confirm('Usar '+(motor==='claude'?'Claude':'GPT')+' '+n+' nas próximas tarefas? O contexto local da missão poderá ser enviado a essa conta. Entre apenas com uma conta sua no navegador se solicitado.'))return
