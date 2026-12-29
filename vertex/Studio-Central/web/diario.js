@@ -35,7 +35,36 @@ function diario(p){
  return h+'<details><summary><time>'+x.hora+'</time><b>'+esc(x.n)+'</b><span class="priv d-2">'+esc(String(x.s||'').slice(0,90))+'</span></summary><p class="priv">'+esc(x.s)+'</p>'+(x.id!=null?'<button class="d-bt" data-dialogo="'+x.id+'">Abrir conversa</button>':x.url?'<a class="d-link" target="_blank" rel="noopener" href="'+esc(x.url)+'">Ver publicação</a>':'')+'</details>'
  }).join('')||'<p class="d-2">Nenhum registro aqui ainda.</p>')+(limite<l.length?'<button class="d-bt" data-diario="mais">Ver mais</button>':'')+'</div></section>'
 }
-window.diarioD27=diario
+function acompanhamento(p){
+ if(!p.proximosLia)return ''
+ const agenda=new Map(p.lia.agenda.map(x=>[x.id,x]))
+ const data=x=>new Date(x.ini).toLocaleString('pt-BR',x.dia?{day:'2-digit',month:'2-digit'}:{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+ const item=x=>'<p class="priv d-2">'+esc(data(x))+' · '+esc(x.titulo)+'</p>'
+ const agendaHtml=p.proximosLia.map(id=>agenda.get(id)).filter(Boolean).map(item).join('')
+ const missoes=[...p.missoes,...p.concluidas]
+ const refs=new Map(p.memoriaComum.map(f=>[f.id,f]))
+ for(const m of missoes)for(const f of m.fontesComuns||[])if(!refs.has(f.id))refs.set(f.id,f)
+ const memoria=[...refs.values()].map(f=>{
+  const usadas=missoes.filter(m=>m.fontesComuns?.some(r=>r.id===f.id))
+  const dia=/^\d{4}-\d\d-\d\d$/.test(f.dia)?' · '+f.dia.split('-').reverse().join('/'):''
+  return '<p class="priv d-2"><b>Ref. '+esc(f.id)+dia+'</b> · '+(usadas.map(m=>esc(m.id)+' — '+esc(m.titulo)).join(' · ')||'Sem uso registrado nestas missões')+'</p>'
+ }).join('')
+ const documentos=missoes.map(m=>{
+  const docs=(m.producao?.docs||[]).filter(d=>d.rel).map(d=>esc(String(d.rel).split(/[\\/]/).pop())+(d.velho?' (alterado ou indisponível)':''))
+  return docs.length?'<p class="priv d-2"><b>'+esc(m.id)+' · '+esc(m.titulo)+'</b><br>'+docs.join(' · ')+'</p>':''
+ }).join('')
+ const equipe=[...p.equipe].sort((a,b)=>Number(!a.diario.missao)-Number(!b.diario.missao)).map(a=>{
+  const d=a.diario, m=missoes.find(x=>x.id===d.missao), prazo=agenda.get(d.proximo)
+  const partes=[a.nome,d.estado,m?.titulo,a.mensagens?a.mensagens+' mensagens guardadas'+(a.memoriaParcial?' (parcial)':''):'',prazo?'Prazo '+data(prazo):'',d.fontes.length?'Ref. '+d.fontes.join(', '):''].filter(Boolean)
+  return '<p class="priv d-2"><b>'+esc(partes.shift())+'</b> · '+partes.map(esc).join(' · ')+'</p>'
+ }).join('')
+ return '<section class="d-placa" id="diario-equipe" style="margin-bottom:16px"><details'+(document.querySelector?.("#diario-equipe details")?.open?" open":"")+'><summary class="d-h3" style="cursor:pointer">Agenda da Lia, memória comum e equipe</summary>'+
+ '<h3>Próximos compromissos</h3>'+(agendaHtml||'<p>Sem compromissos previstos.</p>')+
+ '<h3>Memória comum</h3>'+(memoria||'<p class="d-2">Sem notas de referência na memória comum.</p>')+(documentos?'<h3>Documentos por missão</h3>'+documentos:'')+
+ '<h3>Atividade por agente</h3>'+equipe+'</details></section>'
+}
+
+window.diarioD27=p=>acompanhamento(p)+diario(p)
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-diario],[data-dialogo]');if(!b)return
  const K=window.D27Central

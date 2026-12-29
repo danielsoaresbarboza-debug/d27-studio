@@ -41,7 +41,7 @@ function missoesDe({ studio, expediente, nome }, agora) {
     const a = w.auto, cancel = a?.step === 'Cancelada por Daniel', ult = dataBR(w.at) || 0; if (cancel) continue;
     const e = { Convocado: 'queued', 'Em andamento': 'running', 'Aguardando Daniel': 'awaiting_approval', 'Em revisão': 'awaiting_approval', Concluído: 'completed' }[w.status] || 'unknown';
     const dono = a ? (a.current ?? a.lead) : w.ids?.find((i) => i && i !== 8) ?? 0, parada = ult ? Math.floor((agora - ult) / D) : 0;
-    out.push({ id: 'EXP-' + w.id, num: w.id, rev: w.rev, origem: 'expediente', auto: !!a, titulo: titulo(w.title), pedido: limpa(semFormato(w.title), 4000), tipo: a?.kind || 'Tarefa', estado: e, prazo: w.date || '', atraso: w.date && e !== 'completed' ? Math.max(0, diasEntre(w.date, agora)) : 0, dono, donoNome: nome(dono), etapa: a?.step || w.status, situacao: w.status, feitas: a?.parts?.length || (e === 'completed' ? 1 : 0), total: Math.max(1, a?.prompts?.length || 1), parada, ultimo: ult, versao: (a?.versions?.length || 0) + (a?.result ? 1 : 0), texto: limpa(a?.result || a?.draft || '', 30000), revisao: limpa(a?.review || '', 6000), semResultado: !!a && !a.result, chat: a?.ticket && !a.ticket.response ? { url: a.ticket.url, pedido: a.ticket.prompt } : a?.engine === 'manual' && !a.result ? { url: '', pedido: a.prompts?.[0]?.prompt || '' } : null, etapas: (a?.prompts || []).map((p) => ({ nome: 'Apoio', quem: nome(p.id), dono: p.id, estado: a.parts?.some((q) => q.id === p.id) ? 'Concluída' : 'Pendente', texto: limpa(a.parts?.find((q) => q.id === p.id)?.text || '', 12000) })), historico: (w.history || []).slice(0, 12).map((x) => limpa(x, 300)), logs: w.history || [], motor: a?.engine || '' });
+    out.push({ id: 'EXP-' + w.id, num: w.id, rev: w.rev, origem: 'expediente', auto: !!a, titulo: titulo(w.title), pedido: limpa(semFormato(w.title), 4000), tipo: a?.kind || 'Tarefa', estado: e, prazo: w.date || '', atraso: w.date && e !== 'completed' ? Math.max(0, diasEntre(w.date, agora)) : 0, dono, donoNome: nome(dono), etapa: a?.step || w.status, situacao: w.status, feitas: a?.parts?.length || (e === 'completed' ? 1 : 0), total: Math.max(1, a?.prompts?.length || 1), parada, ultimo: ult, versao: (a?.versions?.length || 0) + (a?.result ? 1 : 0), texto: limpa(a?.result || a?.draft || '', 30000), revisao: limpa(a?.review || '', 6000), semResultado: !!a && !a.result, chat: a?.ticket && !a.ticket.response ? { url: a.ticket.url, pedido: a.ticket.prompt } : a?.engine === 'manual' && !a.result ? { url: '', pedido: a.prompts?.[0]?.prompt || '' } : null, etapas: (a?.prompts || []).map((p) => ({ nome: 'Apoio', quem: nome(p.id), dono: p.id, estado: a.parts?.some((q) => q.id === p.id) ? 'Concluída' : 'Pendente', texto: limpa(a.parts?.find((q) => q.id === p.id)?.text || '', 12000) })), historico: (w.history || []).slice(0, 12).map((x) => limpa(x, 300)), logs: w.history || [], motor: a?.engine || '', fontesComuns: (a?.fontesComuns || []).filter(f=>Number.isSafeInteger(f.id)).map(f=>({id:f.id,dia:limpa(f.dia,10)})), participantes: [...new Set((a?.parts || []).map(x=>x.id).filter(Number.isInteger))] });
   }
   return out;
 }
@@ -93,7 +93,7 @@ export function montar({ studio, expediente = [], lembretes = [], notas = [], ra
   return {
     prontas: mis.filter((m) => m.estado === 'completed' && m.texto).sort((a, b) => b.ultimo - a.ultimo).slice(0, 300),
     mapa: { schemaVersion: 'd27.visual/0.1', mode: 'live', connection: 'connected', generatedAt: iso(agora), nodes, edges },
-    painel: { hoje, agora, resumo: fr ? fr[0].toUpperCase() + fr.slice(1) + '.' : 'Nada pendente nos registros do Studio.', decisoes, alertas, missoes: abertas.sort((a, b) => (b.estado === 'awaiting_approval') - (a.estado === 'awaiting_approval') || b.atraso - a.atraso || b.parada - a.parada), concluidas: mis.filter((m) => m.estado === 'completed').sort((a, b) => b.ultimo - a.ultimo).slice(0, 12), instagram: ig, metas,
+    painel: { hoje, agora, memoriaComum: notas.filter(n=>n.kind==="Referência").slice(0,4).map(n=>({id:n.id,dia:limpa(n.day,10)})), resumo: fr ? fr[0].toUpperCase() + fr.slice(1) + '.' : 'Nada pendente nos registros do Studio.', decisoes, alertas, missoes: abertas.sort((a, b) => (b.estado === 'awaiting_approval') - (a.estado === 'awaiting_approval') || b.atraso - a.atraso || b.parada - a.parada), concluidas: mis.filter((m) => m.estado === 'completed').sort((a, b) => b.ultimo - a.ultimo).slice(0, 12), instagram: ig, metas,
       tendencias: radar ? { dia: radar.day, idade: diasEntre(radar.day, agora), itens: radar.itens.slice(0, 10).map((x) => ({ titulo: limpa(x.title, 120), volume: x.volume, url: x.url })) } : null,
       lembretes: lembretes.filter((x) => !x.done).map((x) => ({ id: x.id, titulo: limpa(x.title, 300), quando: x.due || '' })), ideias: notas.filter((n) => n.kind === 'Ideia').slice(0, 12).map((n) => ({ id: n.id, texto: limpa(n.body, 600), dia: n.day })), atas: (studio.minutes || []).slice(0, 8).map((m) => ({ quando: m.at, quem: limpa(m.people, 120), texto: limpa(m.content, 6000) })),
       equipe: time.map((p) => ({ id: p.id, num: p.num, nome: p.name, ...(p.antigo ? { antigo: p.antigo } : {}), papel: p.role, area: p.id === 0 ? 'gerencia' : areaDe(p.id), areaNome: p.id === 0 ? 'Gerência' : AREAS[areaDe(p.id)][0], estado: estAg(p.id), url: p.url || '', missoes: (carga.get(p.id) || []).map((m) => m.id), memoriaParcial: !!memorias.find(m=>m.id===p.id)?.partial, mensagens: memorias.find((m) => m.id === p.id)?.messages || 0 })) },
@@ -111,3 +111,32 @@ export function documentos(linhas) {
   return docs;
 }
 function nomeDoc(x) { const h = /^#\s+(.+)$/m.exec(x.body); let n = h ? h[1].trim() : x.base.replace(/\.(md|txt)$/i, '').replace(/[-_]+/g, ' '); if (/^skill$/i.test(n)) n = x.name.split('/').slice(-2)[0].replace(/[-_]+/g, ' '); n = n.replace(/[*_`]/g, ''); return n[0].toUpperCase() + n.slice(1, 70); }
+
+// Leitura local para a Linha do tempo. A agenda não é evidência de execução.
+export function integrarDiario(p) {
+  const falando = new Set(p.falando || [])
+  if (p.pensando) falando.add(0)
+  const agenda = (p.lia?.agenda || []).filter(x => !x.feito && x.tipo !== 'post' &&
+    Number.isFinite(x.ini) && x.fim > p.agora).sort((a,b)=>a.ini-b.ini)
+  const porMissao = new Map(p.missoes.map(m=>[m.id,m.dono]))
+  const fontes = new Map()
+  for (const m of [...p.missoes,...p.concluidas]) {
+    for (const id of m.participantes || []) {
+      if (!fontes.has(id)) fontes.set(id,new Set())
+      for (const f of m.fontesComuns || []) fontes.get(id).add(f.id)
+    }
+  }
+  for (const a of p.equipe) {
+    const tarefas = p.missoes.filter(m=>m.dono===a.id)
+    const ativa = tarefas.find(m=>m.estado==='running')
+    const espera = tarefas.find(m=>m.estado==='awaiting_approval')
+    const atual = ativa || espera || tarefas[0]
+    const estado = falando.has(a.id) ? 'Em conversa' : ativa ? 'Em execução' :
+      espera?.motor==='linked' && espera.chat ? 'Aguardando retorno do chat' :
+      espera?.semResultado ? 'Aguardando intervenção' : espera ? 'Aguardando aprovação' :
+      atual?.estado==='queued' ? 'Na fila' : atual ? 'Pendente' : 'Sem atividade registrada'
+    a.diario = {estado, missao:atual?.id || null, fontes:[...(fontes.get(a.id)||[])],
+      proximo:agenda.find(x=>x.m && porMissao.get(x.m)===a.id)?.id ?? null}
+  }
+  p.proximosLia = agenda.slice(0,6).map(x=>x.id)
+}

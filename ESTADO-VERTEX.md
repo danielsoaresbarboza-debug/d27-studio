@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.27**, instalada em 29/12/2026, 15:37
+**Versão no PC: 1.27.1**, instalada em 29/12/2026, 17:37
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,7 +20,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Agenda, memória comum e atividade por agente** (ChatGPT, Vertex): trabalhando. Ligando os registros locais na Linha do tempo, sem mudar o chat ou o Jarvis. Atualizado em 29/12/2026, 17:33. Acaba quando: Chat vinculado validado e agenda, fontes e atividade por pessoa visíveis.. Arquivos reservados: `dados.mjs`, `central.mjs`, `web/diario.js`, `testes/diario-cerberus.test.mjs`, `versao.json`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
@@ -36,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
 - 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
 - 1.26.2, 29/12/2026, 12:36: A caixa de escrever e o botão de voz não ficam mais desligados quando o Vertex acaba de abrir
@@ -49,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
 - 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
 - 1.23.1, 28/12/2026, 23:06: Coletas do Transcriptex entram sozinhas em Referências, com filtro por perfil e por jeito de abrir,O Argos junta todas as coletas da mesma pessoa e refaz a ficha,Pedir uma pessoa pelo nome traz os ganchos dela
-- 1.23, 28/12/2026, 23:04: Decidir: uma entrega por vez, no teclado, com Desfazer (tecla D),Foco com tempo, pausa e avisos em silêncio (tecla F),Anotar em uma linha: o Vertex entende dia e hora (tecla N),Avisos no celular e no relógio, e o Vertex no notebook e no celular. Ligue no menu 
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
