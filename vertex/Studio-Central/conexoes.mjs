@@ -4,10 +4,10 @@ const hora = (t) => (t ? new Date(t).toLocaleString('pt-BR', { timeZone: 'Americ
 export function conexoes(x) {
   const m = x.motores || {}, n = m.notas || {}, o = [], poe = (grupo, k, nome, faz, estado, nota, conta = '', acao = '') => o.push({ grupo, k, nome, faz, estado, nota: nota || { on: 'No ar', off: 'Desligado', falta: 'Falta um passo seu', parcial: 'Funciona em parte' }[estado], conta, acao });
   const ia = (k, nome, faz, conta, acao = 'conferir') => poe('IAs', k, nome, faz, m[k] === true ? 'on' : 'falta', m[k] === true ? '' : n[k] || 'Não respondeu na última conferência', conta, m[k] === true ? '' : acao);
-  ia('claude', 'Claude', 'Escreve os textos e pesquisa na internet', 'Assinatura do Claude'); ia('codex', 'GPT', 'Revisa e cuida da parte técnica', 'Assinatura do ChatGPT');
+  ia('claude', 'Claude', x.pesquisas?.quem === 'gemini' ? 'Escreve os textos e fica de reserva na pesquisa' : 'Escreve os textos e pesquisa na internet', 'Assinatura do Claude'); ia('codex', 'GPT', 'Revisa e cuida da parte técnica', 'Assinatura do ChatGPT');
   ia('ollama', 'Ollama', 'Resume e organiza neste PC, sem internet', 'Não precisa de conta', 'instalar');
   poe('IAs', 'hermes', 'Hermes', 'Confere as suas regras e propõe novas', x.hermes?.travado ? 'falta' : x.gratis ? 'on' : m.hermes ? 'parcial' : 'falta', x.hermes?.travado || (x.gratis ? 'No plano grátis da Nous' : m.hermesNota), 'Conta da Nous, grátis');
-  poe('IAs', 'gemini', 'Gemini', 'Opção a mais, só quando você escolher', m.gemini ? 'on' : 'off', m.gemini ? '' : 'Falta entrar com o Google. Não faz falta hoje.', 'Conta do Google', m.gemini ? '' : 'gemini');
+  poe('IAs', 'gemini', 'Gemini', x.pesquisas?.quem === 'gemini' ? 'Pesquisa na internet para a equipe' : 'Reserva da pesquisa na internet', m.gemini ? 'on' : 'off', m.gemini ? '' : 'Falta entrar com o Google. O Claude pesquisa no lugar.', 'Conta do Google', m.gemini ? '' : 'gemini');
   poe('IAs', 'opencode', 'OpenCode', 'Reserva para resumir e organizar', m.opencode ? 'on' : 'off', m.opencode ? '' : n.opencode, 'Não precisa de conta'); poe('IAs', 'muse', 'Muse', 'IA da Meta, para o Instagram', x.muse?.auto ? 'on' : 'parcial', x.muse?.auto ? '' : 'Você copia a pergunta e cola a resposta', 'Conta da Meta', x.muse?.auto ? '' : 'muse');
   poe('IAs', 'voz', 'Voz', 'Transforma a sua fala em texto', x.voz?.ok ? 'on' : 'parcial', x.voz?.ok ? 'Neste PC, sem internet' : 'Usando o ditado do navegador', 'Não precisa de conta');
   const a = x.acervo || {}, c = x.git || {}, nv = x.nuvem || {}, g = x.google || {}, ig = x.instagram;

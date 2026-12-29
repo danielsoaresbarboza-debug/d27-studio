@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.27.1**, instalada em 29/12/2026, 17:37
+**Versão no PC: 1.28**, instalada em 29/12/2026, 18:14
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,6 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Integrações do Vertex** (Claude, Vertex): trabalhando. 1.28 instalada: Gemini pesquisa. Agora: Claude Code de verdade na conversa, com anexos e permissão na tela, e recados do chat do Claude. Atualizado em 29/12/2026, 18:14. Arquivos reservados: `motores.mjs`, `central.mjs`, `conversas.mjs`, `continuidade.mjs`, `web/conversas.js`, `web/index.html`.
 - **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:43.
 - **No Vertex, corrigir a interface do chat com o Jarvis: as…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 11:38.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
@@ -35,6 +36,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.28, 29/12/2026, 18:14: O Gemini pesquisa na internet para a equipe, com o Claude de reserva. Cada link é aberto e conferido antes de alguém usar. O Jarvis e todos os agentes podem pedir pesquisa durante a conversa
 - 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
 - 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
 - 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
@@ -48,7 +50,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.24.2, 29/12/2026, 10:31: Hermes local com verificação de uso. Testes do instalador e da ronda isolados.
 - 1.24.1, 29/12/2026, 00:24: O login do GitHub abre em uma janela à vista, e o envio não fica mais preso
 - 1.24, 28/12/2026, 23:10: Tela Conexões: o que está no ar, o que falta e onde precisa de conta. O código já pode ir para o GitHub
-- 1.23.1, 28/12/2026, 23:06: Coletas do Transcriptex entram sozinhas em Referências, com filtro por perfil e por jeito de abrir,O Argos junta todas as coletas da mesma pessoa e refaz a ficha,Pedir uma pessoa pelo nome traz os ganchos dela
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -93,6 +94,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `obras.mjs`: Engenharia: cada chat que mexe em um aplicativo é uma obra. A pessoa é fixa; a obra nasce, entrega e sai da mesa.
 - `organiza.mjs`: Orun, documentos: lê cada um com a IA deste PC, etiqueta, aponta repetidos e avisa quem deve usar. Não renomeia nem move nada sem a lista aprovada.
 - `peca.mjs`: Conselho para melhorar uma peça: cada IA opina sem ver a outra, uma escreve, as outras avaliam, e só quem apontou a falha pode dar por resolvida.
+- `pesquisa.mjs`: Pesquisa na internet para a equipe inteira. O Gemini ou o Claude procura; este programa abre cada link para conferir antes de alguém usar.
 - `pontes.mjs`: Pontes com os apps do Daniel. Funções puras: recebem texto, devolvem o formato que cada app já entende.
 - `processos.mjs`: Os fluxos da agência: quem trabalha, em que ordem e o que cada um entrega. A tela desenha a partir daqui e a produção segue a mesma lista.
 - `procura.mjs`: O Jarvis procura antes de responder. A IA só pede a busca; quem procura é este programa, e só em lugares permitidos.

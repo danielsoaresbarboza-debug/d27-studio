@@ -6,7 +6,7 @@
     ['codex','GPT · Codex','ChatGPT conectado','Tecnologia e revisão editorial'],
     ['hermes','Hermes','Gateway conectado','Lembra as suas regras, confere cada entrega e aprende com os ajustes'],
     ['ollama','Ollama','Modelo no PC','Resumir, organizar e reserva da conversa'],
-    ['gemini','Gemini','Conta Google conectada','Pesquisa e documentos longos, só por escolha sua'],
+    ['gemini','Gemini','Conta Google conectada','Pesquisa na internet para a equipe'],
     ['muse','Muse','Kit detectado','Conversa dentro de Apps']
   ]
   let painel, ocupado=false
@@ -82,8 +82,8 @@
     const decisao=(x,estado,acao)=>`<button class="d-link" data-orientar="${x.id}" data-estado="${estado}">${acao}</button>`
     const ig=p.instagram
     const I=p.instala||{}, g=p.gestao.motores, item=(k,n,desc)=>{const s=I[k]||{}, ok=g[k]===true, acao=s.fase==='entrar'?'<button class="d-bt is-principal" data-a="entrar-gemini">Entrar com Google</button>':s.fase==='entrando'?'<button class="d-bt is-principal" data-a="confere-gemini">Já entrei</button>':'';return `<div class="ins-l"><b>${n}</b><span>${e(ok&&!['baixando','testando'].includes(s.fase)?'Pronto. '+desc:s.texto||desc)}</span>${s.pct!=null?`<progress max="100" value="${s.pct}"></progress><em>${s.pct}%</em>`:acao}</div>`}
-    const instala=g.ollama===true&&g.gemini===true?'':`<section class="d-placa"><div class="ia-top"><h2 class="d-h3">Ollama e Gemini</h2>${I.rodando?'<span>Instalando</span>':`<button class="d-link" data-a="instalar-ias">${I.ollama?.fase==='erro'||I.gemini?.fase==='erro'?'Tentar de novo':'Instalar'}</button>`}</div>${item('ollama','Ollama','Roda no seu PC, sem custo por uso.')}${item('gemini','Gemini','Só trabalha quando você escolher.')}</section>`
-    return `<div class="pag circuito">${contas(p.uso,e)}${window.D27Central?.ligacoes?.()||''}${instala}${window.D27Central?.melhoria?.()||''}
+    const instala=g.ollama===true&&g.gemini===true?'':`<section class="d-placa"><div class="ia-top"><h2 class="d-h3">Ollama e Gemini</h2>${I.rodando?'<span>Instalando</span>':`<button class="d-link" data-a="instalar-ias">${I.ollama?.fase==='erro'||I.gemini?.fase==='erro'?'Tentar de novo':'Instalar'}</button>`}</div>${item('ollama','Ollama','Roda no seu PC, sem custo por uso.')}${item('gemini','Gemini','Pesquisa na internet para a equipe.')}</section>`
+    return `<div class="pag circuito">${contas(p.uso,e)}${window.D27Central?.ligacoes?.()||''}${window.D27Central?.pesquisas?.()||''}${instala}${window.D27Central?.melhoria?.()||''}
       <section class="d-placa">
         <div class="ia-top"><h2 class="d-h3">Motores</h2><span id="ia-sinal">Conferindo…</span><button class="d-link" data-a="conexoes">Conferir conexões</button></div>
         ${motores.map(([id,n,,papel])=>`<div class="ia-linha"><strong>${n}</strong><span class="ia-ponto" id="ia-${id}">Conferindo…</span><span>${papel}${id==='opencode'?' · '+e(p.gestao.motores.notas?.opencode||'aguardando catálogo'):''}</span></div>`).join('')}
