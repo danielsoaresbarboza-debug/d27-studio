@@ -9,17 +9,43 @@
   <link rel="stylesheet" href="demonstracao.css">
   <script defer src="demonstracao-fluxo.js"></script>
   <script defer src="demonstracao.js"></script>
+  <script defer src="demonstracao-abertura.js"></script>
 </head>
 <body class="d27">
-  <main class="demo">
+  <section class="demo-abertura" id="demo-abertura" aria-label="Abertura do Vertex">
+    <div class="demo-ab-luz" aria-hidden="true"></div>
+    <header class="demo-ab-topo"><div class="demo-ab-identidade"><span class="d-marca" aria-hidden="true">V</span><b>Vertex</b></div><span class="demo-selo">Simulação · nenhum dado real</span></header>
+    <div class="demo-ab-preparar" id="demo-preparar">
+      <div class="demo-ab-centro" aria-hidden="true"><div class="demo-ab-anel a1"></div><div class="demo-ab-anel a2"></div><div class="demo-ab-anel a3"></div><div class="demo-ab-nucleo"><img src="retratos/jarvis.webp" alt=""></div><span class="demo-ab-ponto p1"></span><span class="demo-ab-ponto p2"></span><span class="demo-ab-ponto p3"></span></div>
+      <div class="demo-ab-copy"><h1 tabindex="-1" id="demo-preparar-titulo">Modo demonstração</h1><p>A agência em ação, sem dados ou tarefas reais.</p></div>
+      <div class="demo-ab-acoes"><button class="d-bt is-principal" id="demo-com-contagem" type="button">Iniciar com contagem</button><button class="d-bt" id="demo-sem-contagem" type="button">Iniciar sem contagem</button><button class="d-bt is-liso" id="demo-tela-cheia" type="button" hidden>Tela cheia</button></div>
+      <p class="demo-ab-nota d-2">Se for gravar, inicie seu gravador antes de apertar o botão.</p>
+      <a class="d-link" href="/#hoje">Voltar ao Vertex real</a>
+    </div>
+    <div class="demo-ab-contagem" id="demo-contagem" hidden>
+      <p class="demo-ab-legenda">Abertura em</p><div id="demo-numero" class="demo-ab-numero" role="status" aria-live="polite">3</div><button class="d-bt is-liso" id="demo-cancelar" type="button">Cancelar contagem</button>
+    </div>
+    <div class="demo-ab-cinema" id="demo-cinema" hidden>
+      <div class="demo-ab-sistema" aria-hidden="true">
+        <div class="demo-ab-orbita o1"></div><div class="demo-ab-orbita o2"></div><div class="demo-ab-orbita o3"></div>
+        <div class="demo-ab-nucleo"><img src="retratos/jarvis.webp" alt=""></div>
+        <img class="demo-ab-agente a1" src="retratos/p01.webp" alt=""><img class="demo-ab-agente a2" src="retratos/p29.webp" alt=""><img class="demo-ab-agente a3" src="retratos/p14.webp" alt=""><img class="demo-ab-agente a4" src="retratos/p07.webp" alt="">
+      </div>
+      <div class="demo-ab-assinatura"><b>VERTEX</b><span>Da ideia à execução.</span></div>
+      <div class="demo-ab-barra" aria-hidden="true"><i></i></div>
+      <button class="d-bt is-liso" id="demo-pular" type="button">Pular abertura</button>
+    </div>
+  </section>
+  <main class="demo" id="demo-conteudo" hidden>
     <header class="demo-topo">
       <div class="demo-marca"><span class="d-marca" aria-hidden="true">V</span><span><b>Vertex</b><small>Modo demonstração</small></span></div>
       <span class="demo-selo">Simulação · nenhum dado real</span>
+      <button class="d-bt" id="demo-rever" type="button">Rever abertura</button>
       <button class="d-bt" id="reiniciar" type="button">Reiniciar</button>
     </header>
     <section class="demo-intro">
       <div>
-        <h1 class="d-h1">Uma ideia percorre a agência.</h1>
+        <h1 class="d-h1" id="demo-titulo" tabindex="-1">Uma ideia percorre a agência.</h1>
         <p class="d-2">Acompanhe um carrossel: do pedido ao seu aval, sem iniciar trabalho real.</p>
       </div>
       <div class="demo-progresso">
@@ -30,7 +56,7 @@
     <div class="demo-grid">
       <section class="d-placa demo-trilha" aria-labelledby="trilha-titulo">
         <h2 class="d-h2" id="trilha-titulo">Caminho da peça</h2>
-        <p class="d-2 d-peq">Toque numa etapa para ver seus detalhes.</p>
+        <p class="d-2 d-peq">Toque numa etapa ou membro da equipe para ver os detalhes.</p>
         <ol id="trilha"></ol>
       </section>
       <section class="demo-centro" aria-labelledby="missao-titulo">

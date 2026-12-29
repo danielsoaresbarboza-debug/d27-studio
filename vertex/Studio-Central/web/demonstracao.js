@@ -39,7 +39,11 @@
       b.append(avatar(e), texto, el('span', 'demo-ponto', i < s.i ? '✓' : i === s.i ? '●' : '○'));
       b.addEventListener('click', () => { vista = i; mostra(); $('trilha').querySelectorAll('button')[i]?.focus(); });
       li.append(b); $('trilha').append(li);
-      const cartao = el('div', 'demo-agente');
+      const cartao = el('button', 'demo-agente');
+      cartao.type = 'button';
+      cartao.setAttribute('aria-pressed', String(i === vista));
+      cartao.setAttribute('aria-label', 'Examinar ' + e.nome + ' — ' + e.pessoa);
+      cartao.addEventListener('click', () => { vista = i; mostra(); $('fluxo').querySelectorAll('button')[i]?.focus(); });
       cartao.dataset.estado = b.dataset.estado;
       cartao.append(avatar(e), el('span', '', e.pessoa));
       if (i < s.i) cartao.append(el('small', '', 'Concluído'));
@@ -48,12 +52,15 @@
       $('fluxo').append(cartao);
     });
     const e = F.etapas[vista];
+    $('detalhe').classList.toggle('d-decisao', s.i === 6 && vista === 6);
     $('detalhe-estado').textContent = statusDe(vista);
     $('detalhe-titulo').textContent = e.pessoa + ' · ' + e.nome;
     $('detalhe-descricao').textContent = e.descricao;
     $('detalhe-entrega').textContent = F.entrega(s, vista);
     $('avancar').textContent = s.i === 7 ? 'Recomeçar exemplo' : vista !== s.i ? 'Voltar à etapa atual' : s.i === 6 ? 'Aprovar na demo' : 'Concluir etapa de exemplo';
     $('ajustar').hidden = s.i !== 6 || vista !== 6;
+    $('ajustar').disabled = s.ajustes >= 3;
+    $('ajustar').textContent = s.ajustes >= 3 ? 'Limite de 3 ajustes atingido' : 'Pedir ajuste na demo';
     $('ata').replaceChildren(...s.ata.map((t) => el('li', '', t)));
   }
   function muda(acao) {

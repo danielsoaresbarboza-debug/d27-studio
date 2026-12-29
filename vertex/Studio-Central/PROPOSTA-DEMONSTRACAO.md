@@ -1,33 +1,51 @@
-# Proposta: modo demonstração do Vertex
+# Modo demonstração do Vertex — entrega aprovada
 
-Base: versão 1.24.1, commit 187b6cc7aa5804b59390bad3ca474ca81d94d9ab.
-Data: 29/12/2026. Estado: proposta para avaliação pelo Daniel e pela Engenharia.
+Base: versão oficial instalada 1.24.1; main conferida no commit 5f0c7d83a804515999b2bbb8a48bd0c50a97e815. A main avançou somente no retrato de estado desde 187b6cc. A entrega continua na branch `proposta/modo-demonstracao-garok`, preservando as alterações posteriores ao primeiro protótipo (inclusive o limite de três ajustes).
+Data: 29/12/2026. Daniel autorizou a instalação e pediu abertura visual e contagem 3, 2, 1 para gravação. **A instalação efetiva ainda depende da Engenharia com acesso ao PC.**
 
 ## O que muda
 
-Uma página de demonstração que fica dentro de `Studio-Central/web` e é servida pelo servidor existente em `/demonstracao.html`. Usa os tokens, os componentes, as fontes e os retratos já existentes no Vertex. Não é outro produto nem o Rabotel.
+- Menu do perfil Daniel → Modo demonstração. Abre `/demonstracao.html` em outra aba, preservando a tela de trabalho.
+- Tela de preparação isolada: iniciar com contagem 3–2–1 ou sem contagem, tela cheia se o navegador permitir. O contador não ativa nenhum gravador (Daniel pode iniciar seu gravador antes).
+- Abertura de 4,2 s com identidade visual, retratos já existentes e animações locais. É possível pular, cancelar a contagem e rever a abertura. A versão real mantém sua abertura própria; a amostra não altera preferências nem memória.
+- Fluxo do carrossel: Jarvis (tema), Astra (pauta), Cora (texto), Hermes (regras), Hadra (revisão), Rivi (guia da arte), Daniel (aprovação) e Editorex como próximo passo. O exemplo representa o caminho em que há regras aprovadas e duas IAs livres; na operação real essas conferências são condicionais.
+- Cartões da equipe selecionáveis, decisão destacada e limite de três ajustes fictícios. O visitante pode inspecionar etapas, avançar, devolver o texto para ajuste, aprovar ou reiniciar.
+- Tudo fica em memória. Nada chama IA, grava dados, publica, usa banco ou abre Editorex. Nenhum pedido operacional. O link de volta, deliberadamente acionado, retorna à Central real; nenhuma tela real é carregada no modo de gravação.
 
-O exemplo segue o fluxo de carrossel de `processos.mjs`: Jarvis (tema), Astra (pauta), Cora (texto), Hermes (regras), Hadra (revisão), Rivi (guia da arte), Daniel (aprovação) e Editorex como próximo passo. O exemplo representa o caminho em que há regras aprovadas e duas IAs livres; na operação real essas conferências são condicionais.
+## Arquivos da entrega
 
-O visitante pode inspecionar etapas, avançar, pedir um ajuste fictício que volta ao texto, aprovar a amostra e reiniciar. Tudo fica em memória. Não há chamadas de IA, endpoints de operação, acesso ao banco, gravação, publicação ou abertura do Editorex.
+Em `Studio-Central`, somente:
 
-## Como conferir
+- `web/demonstracao.html`
+- `web/demonstracao.css`
+- `web/demonstracao-fluxo.js`
+- `web/demonstracao.js`
+- `web/demonstracao-abertura.js`
+- `web/ux.js` (somente a entrada no menu do perfil)
+- `testes/demonstracao.test.mjs`
+- `PROPOSTA-DEMONSTRACAO.md`
 
-Somente em uma cópia de teste desta ramificação, com a Central iniciada conforme o procedimento oficial, abra `http://127.0.0.1:42736/demonstracao.html`. A versão oficial instalada no PC não foi alterada.
+Não modificar o servidor, dados, permissões, arquivos de usuário, menu do Studio, Lia, Jarvis ou a versão oficial fora do processo de entrega no PC. Não alterar a main.
+
+## Conferência
 
 ```text
-node --check vertex/Studio-Central/web/demonstracao-fluxo.js
-node --check vertex/Studio-Central/web/demonstracao.js
-node --test --no-warnings vertex/Studio-Central/testes/demonstracao.test.mjs
-node --test --no-warnings vertex/Studio-Central/testes/*.test.mjs
+node --check web/demonstracao-fluxo.js
+node --check web/demonstracao.js
+node --check web/demonstracao-abertura.js
+node --check web/ux.js
+node --test --no-warnings testes/demonstracao.test.mjs
+node --test --no-warnings testes/*.test.mjs
 ```
 
-Os três testes específicos passaram no ambiente de proposta. A suíte completa e a conferência visual com navegador real e Central Windows ficam pendentes (checkout completo e binário Chromium indisponíveis no ambiente). Antes de aprovar: testar desktop e celular, teclado, aprovação/ajuste, ausência de requisições operacionais e executar toda a suíte. Não entregar pelo atualizador enquanto houver pendências.
+Em uma cópia recuperada do GitHub: oito testes específicos passaram; 160 testes gerais passaram e uma falha já conhecida ocorre porque `iris-perguntas.mjs` não está no repositório público. A conferência visual em Chromium não pôde ser executada porque o binário do navegador não está disponível. Não reconstruir perguntas nem simular a aprovação do teste.
 
-## Próximas decisões
+## Instalação no PC (autorizada, condicionada aos testes)
 
-1. Daniel avalia a demonstração.
-2. Se aprovada, decidir se o acesso deve aparecer no menu do perfil ou na tela Hoje, sem ocupar outro item fixo da navegação.
-3. Só então a Engenharia integra o acesso, define versão e prepara o pacote pelo atualizador, com os hashes do PC como base e manifesto por último.
+1. Ler o estado e as obras atuais no PC. Conferir a branch e a versão instalada; não sobrescrever alterações de outros chats.
+2. Conferir a lista de arquivos acima e trazer apenas essas mudanças (não substituir `ESTADO-VERTEX.md`, `central.mjs`, dados nem outras propostas).
+3. Em uma cópia de teste com os arquivos oficiais do PC, executar todos os testes. Abrir `/demonstracao.html` pelo servidor real de teste; verificar desktop/celular, teclado, tela cheia, 3–2–1, sem contagem, pular/cancelar, rever, inspeção, ajuste, aprovação e reinício. Conferir que a amostra não dispara requisições operacionais.
+4. Somente com tudo aprovado, registrar a obra, definir a próxima versão com a Engenharia, montar o pacote oficial em `atualizacoes/entrada/arquivos`, calcular os SHA-256 de base a partir do PC e do conteúdo recebido, e gravar `manifesto.json` por último. Não trocar arquivos diretamente. Deixar o atualizador aplicar quando livre e conferir saúde/versão. Se houver divergências de base ou testes falhando, parar e registrar, sem forçar.
+5. Registrar no recado de continuidade a versão efetivamente instalada, os testes e o resultado, ou o bloqueio.
 
-Nenhum arquivo original foi alterado, nem `versao.json`, `ESTADO-VERTEX.md`, o menu ou o servidor.
+A autorização de Daniel permite prosseguir pelo atualizador; não é evidência de que o pacote tenha sido aplicado. O ChatGPT não tem acesso à pasta oficial do Windows nesta sessão.
