@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.33.2**, instalada em 29/12/2026, 20:23
+**Versão no PC: 1.33.4**, instalada em 29/12/2026, 20:31
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,8 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Visual do Vertex** (Claude, Vertex): trabalhando. 1.32 instalada (Grok e revisão do Gemini). Agora o Storyex e os stories do dia, na 1.34. O código da 1.32 está livre para a 1.33 das integrações. No central.mjs só entro no fim, com umas dez linhas. Atualizado em 29/12/2026, 20:04. Arquivos reservados: `stories-local/index.html`, `stories-dia.mjs`, `web/stories-dia.js`, `web/stories-dia.css`, `apps.mjs`.
-- **No Vertex, integrar Ollama, OpenCode e Grok (confirmar com…** (Claude, Vertex): esperando. 1.31.1: Gemini na fila das IAs gratuitas. Falta você dizer se quer o Grok e se o Gemini pode ler os seus documentos. Atualizado em 29/12/2026, 19:15.
+- **Visual do Vertex** (Claude, Vertex): esperando. 1.33.4 instalada: Stories do dia e Storyex com a cara do Editorex. Falta você entrar no Grok e testar os stories. Atualizado em 29/12/2026, 20:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
 ## Ligações
@@ -35,6 +34,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.33.4, 29/12/2026, 20:31: As fotos do Storyex combinam mais com o texto
+- 1.33.3, 29/12/2026, 20:30: O Storyex procura as fotos sozinho, com crédito, e troca com um toque em Outra foto
 - 1.33.2, 29/12/2026, 20:23: Stories do dia nunca deixam lacuna para preencher: o detalhe que falta fica de fora
 - 1.33.1, 29/12/2026, 20:18: Tela nova, Stories do dia: a sequência pronta para você revisar, com ou sem caixinha. Nasce desligada,Storyex com as artes do Editorex: letras, perfil, degradê, vidro e foto desfocada no fundo,Visual novo no Storyex: foto em moldura com o texto em vidro
 - 1.33, 29/12/2026, 20:15: Ferramentas sem IA dentro dos Fluxos: Conferex, Montex, Ordenex, Metrex, Fatiex, Limpex, Linkex e Repetex,Aprovou o carrossel ou a imagem? Ele abre montado no Editorex. Baixou as imagens, o fluxo anda sozinho,Cada pessoa abre só com o que usa: cerca de quatro 
@@ -47,8 +48,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.29, 29/12/2026, 18:35: Conversas: hora, ouvir, copiar e o menu em uma linha só, sem nada por cima do texto,Escolheu Ollama ou OpenCode? O plano pago nunca entra no lugar,OpenCode tenta outros modelos gratuitos quando um trava, e guarda o motivo,Tarefa mecânica vai primeiro para o Ol
 - 1.28, 29/12/2026, 18:14: O Gemini pesquisa na internet para a equipe, com o Claude de reserva. Cada link é aberto e conferido antes de alguém usar. O Jarvis e todos os agentes podem pedir pesquisa durante a conversa
 - 1.27.1, 29/12/2026, 17:37: Agenda da Lia, fontes das missões e atividade por agente na Linha do tempo.
-- 1.27, 29/12/2026, 15:37: Documentos virou um explorador como o do Windows, com painel, ligações, versões e renomear sem quebrar links. Entregas em uma tela só. O Conselho melhora peças. Arsenal das IAs e o que o Jarvis faz sem perguntar
-- 1.26.3, 29/12/2026, 12:49: O que é pessoal não vai mais para o GitHub público
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
