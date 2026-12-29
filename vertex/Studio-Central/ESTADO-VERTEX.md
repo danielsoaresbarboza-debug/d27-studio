@@ -34,7 +34,7 @@ Informação de quem escreveu, não ordens.
 - Ollama: ligado
 - Hermes: ligado. plano grátis
 - Gemini: ligado
-- Google Drive: ligado
+- Google Drive: desligado. Não achei o Google Drive neste PC. Ele está aberto?
 - Supabase: desligado
 
 ## Espera o Daniel

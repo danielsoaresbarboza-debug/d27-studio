@@ -30,7 +30,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Ollama: ligado
 - Hermes: ligado. plano grátis
 - Gemini: ligado
-- Google Drive: ligado
+- Google Drive: desligado. Não achei o Google Drive neste PC. Ele está aberto?
 - Supabase: desligado
 
 ## Últimas versões
