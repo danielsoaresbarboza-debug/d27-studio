@@ -12,9 +12,10 @@
     { nome: 'Arte', pessoa: 'Editorex', cor: '#7ed3a4', descricao: 'O próximo passo seria montar a arte. Nesta demonstração, o aplicativo não é aberto.', entrega: 'Fluxo de exemplo encerrado antes da arte. Nenhuma publicação foi feita.' }
   ].map(Object.freeze));
   const ata = (s, texto) => [...s.ata, texto];
-  const inicial = () => ({ i: 0, ajustes: 0, ata: ['Pedido fictício recebido.'] });
+  const inicial = () => ({ i: 0, ajustes: 0, ata: ['Pedido fictício recebido.'], cenario: 'carrossel', criado: false });
   const transita = (s, acao) => {
     if (acao === 'reiniciar') return inicial();
+    if (acao === 'ajustar' && s.i === 6 && s.ajustes >= 3) return { ...s, ata: ata(s, 'Limite de três ajustes da demonstração atingido. Aprove ou reinicie o exemplo.') };
     if (acao === 'ajustar' && s.i === 6) return { i: 2, ajustes: s.ajustes + 1, ata: ata(s, 'Você pediu um ajuste de exemplo. O texto voltou para a Cora.') };
     if (acao === 'aprovar' && s.i === 6) return { ...s, i: 7, ata: ata(s, 'Você aprovou o exemplo. Editorex é o próximo passo; não foi aberto.') };
     if (acao === 'avancar' && s.i < 6) return { ...s, i: s.i + 1, ata: ata(s, etapas[s.i].pessoa + ' concluiu ' + etapas[s.i].nome + ' na simulação.') };
