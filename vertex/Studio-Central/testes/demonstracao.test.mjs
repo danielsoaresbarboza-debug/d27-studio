@@ -39,3 +39,18 @@ test('demonstração não usa ações reais, rede ou persistência', () => {
   assert.doesNotMatch(fonte('demonstracao.html'), /<script(?![^>]*\bsrc=)/i);
   assert.match(fonte('demonstracao.html'), /Simulação · nenhum dado real/);
 });
+
+test('depois de três ajustes fictícios, o estado permanece aguardando aprovação', () => {
+  let s = ateAprovar();
+  for (let n = 0; n < 3; n++) {
+    s = F.transita(s, 'ajustar');
+    assert.equal(s.i, 2);
+    for (let k = 0; k < 4; k++) s = F.transita(s, 'avancar');
+    assert.equal(s.i, 6);
+  }
+  const antes = s.ajustes;
+  const bloqueado = F.transita(s, 'ajustar');
+  assert.equal(bloqueado.i, 6);
+  assert.equal(bloqueado.ajustes, antes);
+  assert.match(bloqueado.ata.at(-1), /Limite de três ajustes/);
+});
