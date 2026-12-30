@@ -768,6 +768,7 @@ export function servir(porta = PORTA) {
       const f = join(AQUI, 'web', c); if (!existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { 'Content-Type': MIME[extname(c)], 'Cache-Control': 'no-cache' }); r.end(readFileSync(f));
     } catch (e) { console.error(u.pathname, e.message); envia(503, { ok: false, texto: 'Não consegui ler o Studio agora.' }); }
   });
+  if (process.platform === 'win32' && !TESTE && porta === 42736) { const papel = () => import('./papel.mjs').then((x) => x.confere(AQUI)).then((x) => x.movidos && console.log('Papel de parede:', x.texto), (e) => console.warn('Papel de parede:', e.message)); setTimeout(papel, 45000).unref(); setInterval(papel, 900000).unref(); }
   if (process.platform === 'win32' && !TESTE) setTimeout(() => atualizaMascote(AQUI).then((x) => { console.log('Jarvis:', x); setTimeout(() => confereMascote(AQUI), 20000).unref(); }), 15000).unref();
   s.listen(porta, '127.0.0.1', () => console.log('D27 Central em http://127.0.0.1:' + s.address().port + '/')); vigia().then(async () => {
     if (!process.env.D27_BANCO && !servicos.expediente && porta === 42736 && P_EXP === 42734)

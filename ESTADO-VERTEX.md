@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.36.2**, instalada em 29/12/2026, 22:33
+**Versão no PC: 1.36.3**, instalada em 29/12/2026, 22:36
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -35,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.36.3, 29/12/2026, 22:36: O papel de parede volta sozinho para o monitor certo quando o Lively desloca a tela,Quadro sem espaço não aparece mais cortado
 - 1.36.2, 29/12/2026, 22:33: O Jarvis da área de trabalho segue a cor escolhida em Gestão
 - 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
 - 1.36, 29/12/2026, 22:31: Jarvis dourado, agitado quando trabalha e calmo quando descansa. A cor você escolhe em Gestão ou no menu do seu nome.
@@ -48,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.33.5, 29/12/2026, 20:34: Os stories do dia entram na conta de gasto e acerto
 - 1.33.4, 29/12/2026, 20:31: As fotos do Storyex combinam mais com o texto
 - 1.33.3, 29/12/2026, 20:30: O Storyex procura as fotos sozinho, com crédito, e troca com um toque em Outra foto
-- 1.33.2, 29/12/2026, 20:23: Stories do dia nunca deixam lacuna para preencher: o detalhe que falta fica de fora
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -101,6 +101,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `ordenex.mjs`: Ordenex: organiza uma pasta por tipo de arquivo, sem IA. Mostra a lista antes, nunca apaga e desfaz a última arrumação.
 - `organiza.mjs`: Orun, documentos: lê cada um com a IA deste PC, etiqueta, aponta repetidos e avisa quem deve usar. Não renomeia nem move nada sem a lista aprovada.
 - `orun.mjs`: O Orun engenheiro de documentos: encurta a instrução de cada pessoa, aprende com o que voltou e só troca depois de provar com pedidos reais e com o sim de Daniel.
+- `papel.mjs`: Papel de parede no monitor certo. O Lively às vezes devolve a tela deslocada depois de recarregar:
 - `peca.mjs`: Conselho para melhorar uma peça: cada IA opina sem ver a outra, uma escreve, as outras avaliam, e só quem apontou a falha pode dar por resolvida.
 - `pesquisa.mjs`: Pesquisa na internet para a equipe inteira. O Gemini ou o Claude procura; este programa abre cada link para conferir antes de alguém usar.
 - `pontes.mjs`: Pontes com os apps do Daniel. Funções puras: recebem texto, devolvem o formato que cada app já entende.
