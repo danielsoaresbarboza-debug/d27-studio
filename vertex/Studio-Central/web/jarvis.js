@@ -33,12 +33,14 @@ const IA = { claude: 'Claude', codex: 'GPT', hermes: 'Hermes', opencode: 'OpenCo
 let sel = null, abre = null, vivos = {};
 const lista = () => K.P()?.fluxos || [], ativo = () => lista().find((f) => f.id === sel) || lista().find((f) => !f.fim) || null;
 const cara = (x) => x.quem === 0 ? window.D27Jarvis('jv-p') : x.quem === -1 ? '<img class="eu-f" src="retratos/daniel.webp" alt="">' : `<img src="retratos/p${String(x.quem).padStart(2, '0')}.webp" alt="">`;
+const hojeS = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function botoes(f, x) {
   if (x.estado === 'erro') return x.k === 'legenda' ? `<button class="d-bt" data-m="${e(f.legendaM)}">Ver a legenda</button>` : `<button class="d-bt is-principal" data-a="repetir" data-id="${e(f.m)}">Tentar de novo</button><button class="d-link" data-m="${e(f.m)}">Detalhes</button>`;
   if (x.estado !== 'voce') return x.k === 'posta' && x.estado === 'feito' ? `<button class="d-link" data-fx="desfaz" data-f="${f.id}">Desfazer</button>` : '';
   if (x.k === 'aprova') return `<button class="d-bt is-principal" data-m="${e(f.m)}">Ler e aprovar</button>`; if (x.k === 'legenda') return `<button class="d-bt is-principal" data-m="${e(f.legendaM)}">Ler legenda</button>`;
-  if (x.k === 'arte') { const n = { motor: 'Levar ao Editorex', ponto: 'Mandar ao Promptex', canva: 'Copiar e abrir o Canva' }[x.app], p = { ponto: 'Já gravei' }[x.app] || 'Arte pronta'; return `<button class="d-bt ${x.levou ? '' : 'is-principal'}" data-fx="levar" data-f="${f.id}">${x.levou ? 'Levar de novo' : n}</button><button class="d-bt ${x.levou ? 'is-principal' : ''}" data-fx="arte" data-f="${f.id}">${p}</button>${x.app === 'ponto' && x.levou && f.formato === 'reels' ? '<button class="d-bt" data-rx>Montar no Reactex</button>' : ''}`; }
-  return `<button class="d-bt is-principal" data-fx="posta" data-f="${f.id}">Postei</button><button class="d-bt" data-fx="legenda" data-f="${f.id}">Copiar legenda</button>`;
+  const mais = f.adiado > hojeS() ? `<button class="d-bt" data-fx="hoje" data-f="${f.id}">Voltar para hoje</button>` : `<button class="d-bt is-liso" data-fx="amanha" data-f="${f.id}">Fica para amanhã</button><button class="d-bt is-liso" data-fx="para" data-f="${f.id}">Não vou fazer</button>`;
+  if (x.k === 'arte') { const n = { motor: 'Levar ao Editorex', ponto: 'Mandar ao Promptex', canva: 'Copiar e abrir o Canva' }[x.app], p = { ponto: 'Já gravei' }[x.app] || 'Arte pronta'; return `<button class="d-bt ${x.levou ? '' : 'is-principal'}" data-fx="levar" data-f="${f.id}">${x.levou ? 'Levar de novo' : n}</button><button class="d-bt ${x.levou ? 'is-principal' : ''}" data-fx="arte" data-f="${f.id}">${p}</button>${x.app === 'ponto' && x.levou && f.formato === 'reels' ? '<button class="d-bt" data-rx>Montar no Reactex</button>' : ''}${mais}`; }
+  return `<button class="d-bt is-principal" data-fx="posta" data-f="${f.id}">Postei</button><button class="d-bt" data-fx="legenda" data-f="${f.id}">Copiar legenda</button>${mais}`;
 }
 function trilha(f) {
   const at = f.passos.find((x) => x.k === f.passo);
@@ -51,12 +53,16 @@ function painel(onde) {
 }
 /** Carrossel em JSON lido como texto comum. */
 K.prosa = (t) => { if (!/^\s*(?:```(?:json)?\s*)?[{[]/.test(t || '')) return t; const l = [...t.matchAll(/"(?:titulo|subtitulo|corpo|texto|citacao|legenda)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\n/g, '\n').replace(/\\(.)/g, '$1').replace(/==|\*\*/g, '')).filter(Boolean); return l.length ? l.join('\n') : t; };
+/** Botões prontos na conversa de quem cuida do passo e do Jarvis: o programa conclui e avisa, sem gastar IA. */
+K.vezNaConversa = (i) => lista().filter((f) => !f.fim && f.vez === 'voce' && f.passo !== 'aprova').map((f) => [f, f.passos.find((x) => x.k === f.passo)]).filter(([f, x]) => !i || x.quem === i || f.passos.find((y) => y.k === 'texto')?.quem === i).slice(0, 3).map(([f, x]) => ({ f, html: `<div class="cv-e vez"><header><span><b class="priv">${e(f.tema)}</b><small>${e(f.adiado > hojeS() ? 'Ficou para amanhã' : x.diz || f.formatoNome)}</small></span></header><div class="acts">${botoes(f, x)}</div></div>` }));
 K.trilha = painel; K.fluxos = lista;
 document.addEventListener('click', async (v) => {
   const b = v.target.closest?.('[data-fx]'); if (!b) return; const a = b.dataset.fx, id = b.dataset.f, f = lista().find((x) => x.id === id);
   if (a === 'ver') { sel = id; return K.refazTrilha(); } if (a === 'abre') { abre = abre === id ? null : id; return K.refazTrilha(); }
   if (a === 'legenda') { const m = [...K.P().missoes, ...K.P().concluidas].find((x) => x.id === (f.legendaM || f.m)), t = m?.texto || ''; let l = t; try { const j = JSON.parse((/```(?:json)?\s*([\s\S]*?)```/.exec(t)?.[1] || t).trim()); l = j.carrossel?.legenda || j.legenda || t; } catch { l = /##\s*Legenda\s*\n([\s\S]*?)(?:\n##|$)/i.exec(t)?.[1]?.trim() || t; } if (f.formato === 'stories' || (f.formato === 'reels' && !f.legendaM)) return K.avisa('Esta peça não tem legenda.', true); const r = await K.faz({ tipo: 'copiar', texto: l }); if (r.ok) K.avisa('Legenda copiada.'); return; }
   if (a === 'levar') { const r = f.app === 'canva' ? await (async () => { const m = K.P().concluidas.find((x) => x.id === f.m), c = await K.faz({ tipo: 'copiar', texto: m.texto }); if (c.ok) K.faz({ tipo: 'abrir', url: 'https://www.canva.com/' }); return c; })() : await K.leva(f.m, f.app, b, { fotos: true }); if (r?.ok !== false) K.faz({ tipo: 'fluxo-passo', id, passo: 'levou' }); return; }
+  if (a === 'amanha' || a === 'hoje') return K.faz({ tipo: 'fluxo-adia', id, volta: a === 'hoje' }, b);
+  if (a === 'para') { const r = await K.manda({ tipo: 'fluxo-para', id }).catch(() => ({ ok: false, texto: 'O Vertex não respondeu.' })); K.avisa(r.texto, !r.ok, r.ok ? { faz: async () => { const y = await K.manda({ tipo: 'fluxo-para', id, volta: true }); K.avisa(y.texto, !y.ok); K.puxa(); } } : undefined); return K.puxa(); }
   if (a === 'desfaz') return K.faz({ tipo: 'fluxo-desfaz', id }, b); K.faz({ tipo: 'fluxo-passo', id, passo: a }, b);
 });
 /* ---------- o que as IAs escrevem agora ---------- */

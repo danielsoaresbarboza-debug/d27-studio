@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.37.1**, instalada em 30/12/2026, 00:04
+**Versão no PC: 1.38**, instalada em 30/12/2026, 20:42
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -21,6 +21,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 
 ## Quem está mexendo agora
 - **Reactex: legenda, momento de cada vídeo e projeto salvo** (Claude, Reactex): trabalhando. Fazendo a legenda automática, a escolha do momento de cada vídeo ou print e o projeto salvo Atualizado em 30/12/2026, 20:30. Acaba quando: As três melhorias funcionarem dentro do Vertex. Arquivos reservados: `reactex/`, `voz.mjs`, `central.mjs`, `web/central.js`.
+- **Mesa clara, entrevista e calendário** (Claude, Vertex): esperando. A 1.38 está instalada. Falta o Daniel olhar as telas. Atualizado em 30/12/2026, 20:44. Acaba quando: A 1.38 estiver instalada e o Daniel aprovar as telas.
 - **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
@@ -35,6 +36,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.38, 30/12/2026, 20:42: Mesa nova: mostra o que está acontecendo, quem trabalha pisca, e uma faixa diz a sua vez e o próximo passo,Mini entrevista: quando falta algo seu, o agente faz até cinco perguntas com o motivo, e você responde falando,Postagens: calendário com Stories, Reels, 
 - 1.37.1, 30/12/2026, 00:04: Reactex: acabamento Cinema, com luz no rosto, fundo mais escuro e cor tratada
 - 1.37, 29/12/2026, 23:34: Reactex: editor que corta os silêncios, enquadra pelo rosto e divide a tela com o vídeo comentado,O fluxo de Reels agora termina no Reactex
 - 1.36.3, 29/12/2026, 22:36: O papel de parede volta sozinho para o monitor certo quando o Lively desloca a tela,Quadro sem espaço não aparece mais cortado
@@ -48,7 +50,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.34.1, 29/12/2026, 21:17: Pedido igual não cria mais um cartão repetido em Fluxos
 - 1.34, 29/12/2026, 21:11: O GPT carrega metade do texto que carregava em cada consulta,Destaque demais no slide é consertado pelo programa, sem mandar o Claude reescrever,Regra de preferência não manda mais refazer a peça; proibição continua mandando,O Orun só oferece ficha nova onde o
 - 1.33.6, 29/12/2026, 20:39: Peça cheia de lacunas não chega mais até você: sem história sua no material, a equipe escreve sem ela,Clicar na tela não pergunta mais sobre trocar de conta
-- 1.33.5, 29/12/2026, 20:34: Os stories do dia entram na conta de gasto e acerto
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -71,6 +72,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `dados.mjs`: Transforma os registros do Studio em (1) mapa 3D e (2) painel do dono. Função pura: não lê disco nem rede.
 - `dossies.mjs`: Fichas de referência: uma página por pessoa estudada. O estudo inteiro é lido uma vez; depois a equipe recebe só a página.
 - `ensaio-caio.mjs`: 
+- `entrevista.mjs`: Mini entrevista: quando a peça precisa de algo que só o Daniel sabe, a pessoa que escreveu pergunta, em vez de deixar um buraco no texto.
 - `equipe.mjs`: A equipe como ela era nos chats do ChatGPT: instruções originais, memória e uma pasta por pessoa para o Claude Code.
 - `falada.mjs`: Conversa falada do Jarvis, com a IA deste PC. Decide o que fica aqui e o que precisa do Claude ou do GPT; quem usa avisa antes.
 - `ferramentas.mjs`: As ferramentas do Vertex: trabalho repetido que o programa faz sozinho, sem gastar IA. Funções puras: recebem texto ou números e devolvem texto ou números.
@@ -110,6 +112,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `producao.mjs`: Linha de produção: um faz com o método certo e os documentos atuais, outro confere, o primeiro corrige uma vez. O Daniel decide.
 - `radar.mjs`: Assuntos do dia (Astra), vídeos (Ceres) e o pacote: um assunto, a opinião do Daniel e várias peças, cada uma com um papel.
 - `referencias.mjs`: Referências: o que já foi testado pelo Daniel, o que é dos outros e o que falta testar. Lê do Drive e do Studio; as marcas do Daniel ficam em minhas-referencias.json.
+- `registro.mjs`: O que o Daniel postou em cada dia, nas duas contas. Ele marca com um toque; o que passou pelo fluxo ou veio na coleta do Instagram entra sozinho. Não usa IA.
 - `resumos.mjs`: Fichas longas de quem escreve: um resumo fiel, feito uma vez, no lugar do corte no meio da instrução.
 - `rodadas.mjs`: Fluxos que não são uma peça: estudo de players e planejamento da semana. Cada pessoa recebe o trabalho da anterior. Para na decisão de Daniel.
 - `ronda.mjs`: A ronda do Jarvis: de minuto em minuto ele olha prazos, peças paradas, limites e erros. Isso é conta, não usa IA. A IA do PC só entra para escrever o resumo do dia.

@@ -82,6 +82,7 @@ export function criarLia({ dados, mudou = () => {}, ia = () => null, chama, extr
   const mudaA = (id, f) => { const l = atas(), a = precisa(l.find((x) => x.id === id), 'Ata não encontrada.'); f(a); grava(F.t, l); return a; };
   function agenda(p, rot, agora) {
     const hoje = diaDe(agora), out = meus().map((x) => ({ ...x, meu: true })); out.push(...g.eventos);
+    for (const f of p.fluxos || []) if (f.adiado && !f.fim) { const t = new Date(f.adiado + 'T09:00').getTime(); out.push({ id: 'fx' + f.id, titulo: `${f.passo === 'posta' ? 'Postar' : 'Fazer'}: ${f.tema}`, ini: t, fim: t + 30 * MIN, tipo: 'agendado', nota: 'Você deixou para este dia' }); }
     for (const l of p.lembretes) if (l.quando) { const t = new Date(l.quando).getTime(); if (t) out.push({ id: 'l' + l.id, titulo: l.titulo, ini: t, fim: t + 30 * MIN, tipo: 'agendado', nota: 'Lembrete da Lia' }); }
     for (const m of p.missoes) if (m.prazo) out.push({ id: 'p' + m.id, titulo: m.titulo, ini: inicio(m.prazo), fim: inicio(m.prazo) + D, dia: true, tipo: 'prazo', m: m.id, atraso: m.atraso, nota: 'com ' + m.donoNome });
     out.push(...(p.tarefas || []));
