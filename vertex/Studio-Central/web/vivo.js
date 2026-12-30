@@ -92,3 +92,5 @@
   // se o PC engasgar por alguns segundos seguidos, cai sozinho para o modo leve
   let ruim = 0; const mede = () => { if (document.hidden || R.dataset.vivo !== 'completo' || window.D27_SEM_MEDIDA) { ruim = 0; return void setTimeout(mede, 5000); } let q = 0; const i = performance.now(), f = (n) => { q++; if (n - i < 2000) return requestAnimationFrame(f); const fps = q / (n - i) * 1000; ruim = fps < 28 && !document.hidden ? ruim + 1 : 0; if (ruim >= 3) { poe('leve'); K.avisa('Reduzi o movimento para o PC não pesar. Em Gestão você liga de novo.'); } setTimeout(mede, 6000); }; requestAnimationFrame(f); }; setTimeout(mede, 8000);
 })();
+// aberto pelo papel de parede em um trabalho: ?m=ID
+{ const K = window.D27Central, m = new URLSearchParams(location.search).get('m'); if (K?.abreM && /^[\w-]{3,40}$/.test(m || '')) { let n = 0; const t = setInterval(() => { if (++n > 80) return clearInterval(t); if (!K.P?.() || document.querySelector('#abertura')) return; clearInterval(t); K.abreM(m); }, 250); } }
