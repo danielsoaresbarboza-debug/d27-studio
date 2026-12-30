@@ -1,5 +1,5 @@
-/* O papel de parede tem tela própria. ?completo=1 mostra o Vertex inteiro no fundo, como antes. */
-{ const q = new URLSearchParams(location.search); if (q.has('fundo') && !q.has('completo') && location.pathname === '/') location.replace('/fundo-mesa.html' + location.search); }
+/* O papel de parede é o Vertex inteiro. ?resumo=1 abre a versão resumida, recusada pelo Daniel em 29/12. */
+{ const q = new URLSearchParams(location.search); if (q.has('fundo') && q.has('resumo') && location.pathname === '/') location.replace('/fundo-mesa.html' + location.search); }
 /* D27 Design System — partes desenhadas: ícones, Anel 27, orbe. Sem dependências. */
 (function (g) {
   const NS = 'http://www.w3.org/2000/svg';

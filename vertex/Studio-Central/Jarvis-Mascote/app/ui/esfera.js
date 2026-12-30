@@ -2,12 +2,11 @@
 const c = document.getElementById('c'), n = document.getElementById('n'); let E0 = { st: 'calmo' };
 /* ---------- desenho ---------- */
 const luz = (() => {
-  let g, U; const liga = () => { g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); if (!g) return false; const p = g.createProgram(), sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o); }; sh(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'); sh(g.FRAGMENT_SHADER, window.LUZ); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return false; g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const a = g.getAttribLocation(p, 'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0); U = {}; for (const k of 'RTFEVL') U[k] = g.getUniformLocation(p, k); return true; };
-  let ok = liga(); c.addEventListener('webglcontextlost', (v) => { v.preventDefault(); ok = false; }); c.addEventListener('webglcontextrestored', () => { ok = liga(); });
-  const M = { calmo: [.45, 0, .55], ouve: [.65, .12, .7], fala: [.8, .2, .8], pensa: [1.9, 1, 1.9], diz: [.95, .3, .8] }, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let sp = .45, E = 0, V = 0, om = .55, f = 3, L = 3.5, t = 0, antes = 0;
-  const anda = (agora) => { requestAnimationFrame(anda); const s = E0.st in M ? E0.st : 'calmo'; if (!ok || agora - antes < (s === 'calmo' ? (calmo ? 400 : 62) : 31)) return; const dt = Math.min((agora - antes) / 1000, .1); antes = agora; t += dt; const k = 1 - Math.exp(-dt * 3); sp += (M[s][0] - sp) * k; E += (M[s][1] - E) * k; om += (M[s][2] - om) * k; const v = s === 'diz' ? saida() : s === 'ouve' || s === 'fala' ? .12 + entrada * .9 : 0; V += (Math.min(1, v) - V) * (1 - Math.exp(-dt * 12)); f += dt * sp; L = (L + dt * om) % 6.2831853;
-    const q = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * q); if (c.width !== w) c.width = c.height = w; g.viewport(0, 0, w, w); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(U.R, w, w); g.uniform1f(U.T, t); g.uniform1f(U.F, f); g.uniform1f(U.E, E); g.uniform1f(U.V, V); g.uniform1f(U.L, L); g.drawArrays(g.TRIANGLES, 0, 3); };
-  requestAnimationFrame(anda);
+  const T = window.JarvisLuz.pintor(c), M = window.JarvisLuz.motor(), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let antes = 0, selo = '';
+  // parado: poucos quadros, quase não gasta. Trabalhando ou falando: movimento cheio.
+  const anda = (agora) => { requestAnimationFrame(anda); if (!T || T.ruim) return; const st = E0.st === 'calmo' && E0.equipe ? 'cuida' : E0.st, quieto = st === 'calmo' && !M.u.B && M.u.W < .02; if (agora - antes < (quieto ? (calmo ? 400 : 55) : 25)) return; const dt = Math.min((agora - antes) / 1000, .1); antes = agora;
+    const x = E0.cor || window.JarvisLuz.OURO, k = x.h + '.' + x.s; if (k !== selo) { selo = k; T.cor(x); } M.anda(dt, st, st === 'diz' ? saida() : st === 'ouve' || st === 'fala' ? Math.min(1, .1 + entrada * .9) : 0); T.pinta(Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2)), M.u); };
+  requestAnimationFrame(anda); J.vem('olho', ([x, y]) => M.olha(x, y)); return M;
 })();
 /* ---------- voz que sai ---------- */
 let X = null, an = null, fila = [], toca = null, eu = 0, acabou = false; const buf = new Uint8Array(256);
@@ -43,7 +42,7 @@ function ouve(d, e, ms) {
 }
 async function fecha() { const p = guarda, ok = falou > 240, taxa = mic.taxa, fim = Date.now() - Math.round(quieto), vem = previa?.vem; zera(); if (!ok) return J.vai('fase', 'nada'); J.vai('fase', 'pensa'); const v = await vem; J.ouve(typeof v?.t === 'string' ? { texto: v.t, fim } : { wav: wav(p, taxa), fim }); }
 J.vem('escuta', async (v) => { quer = v; if (!v) { escutando = false; return solta(); } zera(); espera = 0; await abre(); escutando = !!mic; }); J.vem('config', (x) => { corte = x.corte; });
-J.vem('estado', (x) => { E0 = x; document.body.className = x.ligada === false ? 'off' : ''; n.hidden = !x.decisoes; n.textContent = x.decisoes > 9 ? '9+' : x.decisoes || ''; });
+J.vem('estado', (x) => { E0 = x; document.body.className = x.ligada === false ? 'off' : ''; n.hidden = !x.decisoes; n.style.background = x.cor ? window.JarvisLuz.css(x.cor).clara : ''; n.textContent = x.decisoes > 9 ? '9+' : x.decisoes || ''; });
 /* ---------- mouse: clique abre, segurar fala, arrastar move ---------- */
 let p0 = null, tm = 0, fez = false;
 c.addEventListener('pointerdown', (v) => { if (v.button) return; c.setPointerCapture(v.pointerId); p0 = [v.screenX, v.screenY]; fez = false; tm = setTimeout(() => { if (p0 && !fez) { fez = true; J.vai('vivo'); } }, 480); });

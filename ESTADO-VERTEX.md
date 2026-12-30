@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.34.4**, instalada em 29/12/2026, 22:27
+**Versão no PC: 1.36.2**, instalada em 29/12/2026, 22:33
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,8 +20,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Jarvis dourado e com movimento** (Claude, Vertex): trabalhando. Fazendo o Jarvis dourado, com movimento conforme ele trabalha, e a escolha da cor. Atualizado em 29/12/2026, 22:10. Acaba quando: Jarvis dourado em todas as telas, na abertura e na área de trabalho, com a cor escolhida por você. Arquivos reservados: `web/jarvis.js`, `web/jarvis.css`, `web/abertura.js`, `web/abertura.css`, `web/index.html`, `web/flutua.js`, `web/interface.js`, `web/retratos/jarvis.webp`, `central.mjs`, `Jarvis-Mascote/app`.
-- **Visual do Vertex** (Claude, Vertex): esperando. 1.34.3 instalada: área de trabalho nova em amarelo, preto e branco. Recado ao chat do Jarvis dourado: a esfera em fundo-mesa passa por um filtro que a deixa dourada, venha azul ou dourada; não precisa mudar nada. Quando liberar o central.mj Atualizado em 29/12/2026, 22:25.
+- **Integrações do Vertex** (Claude, Vertex): trabalhando. Papel de parede no monitor certo depois de cada atualização. Peço para não lançar outra versão até a minha entrar. Atualizado em 29/12/2026, 22:33. Acaba quando: Um carrossel vai do pedido ao Editorex sem retrabalho e cada fluxo mostra suas ferramentas.. Arquivos reservados: `atualizar.mjs`, `papel.mjs`, `web/central.js`, `web/vivo.css`.
+- **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
 ## Ligações
@@ -35,6 +35,10 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.36.2, 29/12/2026, 22:33: O Jarvis da área de trabalho segue a cor escolhida em Gestão
+- 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
+- 1.36, 29/12/2026, 22:31: Jarvis dourado, agitado quando trabalha e calmo quando descansa. A cor você escolhe em Gestão ou no menu do seu nome.
+- 1.34.5, 29/12/2026, 22:30: A área de trabalho voltou a ser a de antes, com todas as cores
 - 1.34.4, 29/12/2026, 22:27: A barra com Editorex, Storyex e Promptex voltou: ela sumia depois de abrir Documentos
 - 1.34.3, 29/12/2026, 22:25: Área de trabalho nova: só o que importa, sem rolagem, em amarelo, preto e branco,O mesmo desenho serve para o monitor deitado e em pé,Um toque esconde os textos na hora de gravar a tela
 - 1.34.2, 29/12/2026, 22:19: Gemini, Grok e Ollama entraram no quadro das IAs, com o que cada uma faz,Toque em uma IA para trocar o desenho por uma imagem sua, como o logo oficial
@@ -45,10 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.33.4, 29/12/2026, 20:31: As fotos do Storyex combinam mais com o texto
 - 1.33.3, 29/12/2026, 20:30: O Storyex procura as fotos sozinho, com crédito, e troca com um toque em Outra foto
 - 1.33.2, 29/12/2026, 20:23: Stories do dia nunca deixam lacuna para preencher: o detalhe que falta fica de fora
-- 1.33.1, 29/12/2026, 20:18: Tela nova, Stories do dia: a sequência pronta para você revisar, com ou sem caixinha. Nasce desligada,Storyex com as artes do Editorex: letras, perfil, degradê, vidro e foto desfocada no fundo,Visual novo no Storyex: foto em moldura com o texto em vidro
-- 1.33, 29/12/2026, 20:15: Ferramentas sem IA dentro dos Fluxos: Conferex, Montex, Ordenex, Metrex, Fatiex, Limpex, Linkex e Repetex,Aprovou o carrossel ou a imagem? Ele abre montado no Editorex. Baixou as imagens, o fluxo anda sozinho,Cada pessoa abre só com o que usa: cerca de quatro 
-- 1.32, 29/12/2026, 20:03: O Grok entrou na equipe: lê o X e traz o que está em alta, com cada post conferido antes de aparecer,O Gemini confere os textos por uma lista fechada. Corrige uma vez, confere só a correção e o que sobrar aparece para você decidir,A revisão não segura mais ent
-- 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.

@@ -11,7 +11,7 @@ Versão, quem está mexendo e histórico ficam em `ESTADO-VERTEX.md`, escrito pe
 6. Método de especialista, sim. Fingir ser a pessoa, não. Foto de pessoa real só ele coloca.
 7. O Rabotel acabou.
 8. Preservar Jarvis, Lia, a equipe, Universo, Conselho e papel de parede.
-9. O Jarvis (antes Caio) é uma esfera de luz azul com uma lua, sem rosto. Na área de trabalho, a voz rápida foi aprovada: não mudar o caminho dela sem motivo.
+9. O Jarvis (antes Caio) é uma esfera de luz dourada com uma lua, sem rosto; a cor é escolha do Daniel (29/12). Na área de trabalho, a voz rápida foi aprovada: não mudar o caminho dela sem motivo.
 10. Nomes: Vertex (o sistema), Promptex (teleprompter), Transcriptex, Editorex (motor editorial), Storyex, Clipex (cortes para Stories). Endereços, pastas e repositórios mantêm o nome antigo.
 
 ## Arquitetura

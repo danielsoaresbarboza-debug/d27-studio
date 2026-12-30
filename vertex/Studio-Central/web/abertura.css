@@ -1,5 +1,5 @@
 #abertura{--az:#82dfff;--orb:min(76vw,61dvh,820px);display:grid;place-items:center;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:radial-gradient(ellipse 56% 38% at 50% 44%,#073361,#031329 48%,transparent),#02060e;color:#eff8ff;font:16px/1.45 "Segoe UI",sans-serif;text-align:center;overflow:hidden;color-scheme:dark}
-#abertura::backdrop{background:#02060e}
+#abertura::backdrop{background:#060608}
 #abertura button{border:1px solid #addfff42;background:#06172a;color:#d4edff;padding:9px 14px;border-radius:24px;cursor:pointer;font:500 13px "Segoe UI",sans-serif}
 #abertura button:hover{border-color:var(--az)}
 #abertura button:disabled{opacity:.42}
@@ -24,13 +24,13 @@
 @media(max-width:500px){#abertura .vx-botoes button{padding:9px 8px;font-size:12px}#abertura.vx-show .vx-hero{width:min(18dvh,160px)}#abertura .vx-fala{padding:14px}}
 @media(max-height:740px){#abertura.vx-show .vx-hero{width:85px}#abertura.vx-show{padding-top:32px}}
 
-#abertura .vx-sair:focus:not(:hover){outline-color:#87ccef55}
+#abertura .vx-sair:focus:not(:hover){outline-color:color-mix(in srgb,var(--az) 34%,#0000)}
 #mov .acts:has([data-abertura]){flex-wrap:wrap;scroll-margin-block:170px}
 
 #abertura:not(.vx-show) .vx-hero{position:absolute;inset:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
 #abertura canvas{display:block;width:100%;height:100%}
-#abertura,#abertura.vx-show{--az:var(--d27-acento-claro);background:radial-gradient(ellipse at top,var(--d27-placa-alta),var(--d27-chao) 75%);color:var(--d27-texto);font-family:var(--d27-f-texto)}
+#abertura,#abertura.vx-show{--az:var(--jv-clara,var(--d27-acento-claro));background:radial-gradient(ellipse at top,#1e1b17,#060608 75%);color:var(--d27-texto);font-family:var(--d27-f-texto)}
 #abertura h2,#abertura .vx-tag{font-family:var(--d27-f-titulo)}
 #abertura .vx-fala,#abertura button{background:var(--d27-placa);border-color:color-mix(in srgb,var(--az) 30%,transparent);color:var(--d27-texto)}
 #abertura small{color:var(--d27-texto-2)}
-#abertura progress{accent-color:var(--d27-acento)}
+#abertura progress{accent-color:var(--jv-cor,var(--d27-acento))}

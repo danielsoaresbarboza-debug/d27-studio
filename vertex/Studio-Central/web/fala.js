@@ -41,7 +41,9 @@ function pinta() {
   p.dataset.st = modo.st; const b = p.querySelector('b'), s = p.querySelector('small'), t = DIZ[modo.st] || ''; if (b.textContent !== t) b.textContent = t; if (s.textContent !== modo.frase) s.textContent = modo.frase;
 }
 const est = (st, frase) => { modo.st = st; if (frase !== undefined) modo.frase = frase; pinta(); };
-setInterval(() => { if (modo.i == null) return; let n = nivel; if (modo.st === 'diz' && saida) { const b = new Uint8Array(256); saida.getByteTimeDomainData(b); let s = 0; for (const x of b) s += (x - 128) ** 2; n = Math.min(1, Math.sqrt(s / 256) / 34); } for (const p of document.querySelectorAll('.fa-p')) p.style.setProperty('--n', n.toFixed(2)); }, 80);
+/** Volume de agora: a voz que sai, ou a dele no microfone. */
+function volume() { if (!tocando || !saida) return modo.i == null ? 0 : nivel; const b = new Uint8Array(256); saida.getByteTimeDomainData(b); let s = 0; for (const x of b) s += (x - 128) ** 2; return Math.min(1, Math.sqrt(s / 256) / 34); }
+setInterval(() => { if (modo.i == null) return; const n = volume(); for (const p of document.querySelectorAll('.fa-p')) p.style.setProperty('--n', n.toFixed(2)); }, 80);
 function wav(p, taxa) { const n = p.reduce((a, x) => a + x.length, 0), t = new Float32Array(n); let o = 0; for (const x of p) { t.set(x, o); o += x.length; } const k = taxa / 16000, m = Math.floor(n / k), b = new DataView(new ArrayBuffer(44 + m * 2)), w = (i, s) => [...s].forEach((h, j) => b.setUint8(i + j, h.charCodeAt(0))); w(0, 'RIFF'); b.setUint32(4, 36 + m * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 16000, true); b.setUint32(28, 32000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, m * 2, true); for (let i = 0; i < m; i++) { const a = Math.floor(i * k), z = Math.max(a + 1, Math.floor((i + 1) * k)); let s = 0; for (let j = a; j < z && j < n; j++) s += t[j]; b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s / (z - a))) * 32767, true); } return b.buffer; }
 const nomes = () => encodeURIComponent(`Conversa de Daniel com ${nome(modo.i || 0)}, no Vertex. Jarvis, Claude, GPT, Hermes, Cora, Lia, reels, stories, carrossel.`);
 async function transcreve(b) { const r = await (await fetch('/voz', { method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Antes': nomes(), 'X-Quem': EU }, body: b })).json(); if (!r.ok) throw Error(r.texto); if (r.saiu) { desliga(); window.D27Central.avisa?.('A conversa por voz continua em outro lugar.'); return null; } return r.texto; }
@@ -92,5 +94,5 @@ document.addEventListener('click', (v) => { const b = v.target.closest?.('[data-
 addEventListener('keydown', (v) => { if (v.key === 'Escape' && (modo.i != null || lendo)) { desliga(); cala(); } });
 let q = 0; new MutationObserver(() => { q ||= requestAnimationFrame(() => { q = 0; marca(prepara && !!lendo); pinta(); if (modo.i != null && !document.querySelector(`.cv-f[data-c="${modo.i}"],.fl-j[data-i="${modo.i}"]`)) desliga(); }); }).observe(document.body, { childList: true, subtree: true });
 const velho = window.D27Vivo; window.D27Vivo = { para: () => { velho?.para?.(); desliga(); cala(); } };
-window.D27Fala = { botao, botaoModo, le, liga, desliga, cala, get modo() { return { ...modo }; }, get lendo() { return lendo; } };
+window.D27Fala = { botao, botaoModo, le, liga, desliga, cala, get modo() { return { ...modo }; }, get lendo() { return lendo; }, get nivel() { return volume(); } };
 })();

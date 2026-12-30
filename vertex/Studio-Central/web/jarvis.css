@@ -1,4 +1,5 @@
 /* núcleo do Jarvis */
+img[src*="retratos/jarvis"]{filter:hue-rotate(var(--jv-gira,0deg)) saturate(var(--jv-forca,1))}
 .jv{display:block;width:118px;height:118px;position:relative}.jv svg{width:100%;height:100%;overflow:visible;display:block}
 .jv-l{offset-rotate:0deg;animation:jv-l var(--d) linear infinite;animation-delay:var(--t,0s)}
 .jv-o .jv-l{offset-path:path('M41 0A41 14 0 1 1 -41 0A41 14 0 1 1 41 0')}.jv-o.inv .jv-l{offset-path:path('M35 0A35 11.9 0 1 1 -35 0A35 11.9 0 1 1 35 0');animation-direction:reverse}
@@ -8,7 +9,7 @@
 .jv.vai .jv-l{animation-duration:1.7s}.jv.vai .jv-h{animation-duration:1.1s}.jv.vai .jv-m{animation-duration:9s}
 html[data-vivo=parado] .jv *,html[data-vivo=leve] .jv:not(.vai) *{animation:none!important}html[data-vivo=parado] .jv-l,html[data-vivo=leve] .jv:not(.vai) .jv-l{offset-distance:12%}
 @media(prefers-reduced-motion:reduce){.jv *{animation:none!important}.jv-l{offset-distance:12%}}
-.caio .jv{width:150px;height:150px;margin:-14px}html[data-vivo] .caio::before{background:radial-gradient(closest-side,#2bb8ff55,#2bb8ff1c 58%,#0000)!important}html[data-vivo] .caio::after{display:none}
+.caio .jv{width:150px;height:150px;margin:-14px}html[data-vivo] .caio::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--jv-cor) 33%,#0000),color-mix(in srgb,var(--jv-cor) 11%,#0000) 58%,#0000)!important}html[data-vivo] .caio::after{display:none}
 @media(min-width:901px) and (max-width:1600px){.caio .jv{width:126px;height:126px}}
 .jv-p{width:34px;height:34px}.lug .jv{width:100%;height:auto;aspect-ratio:1}
 /* esfera de luz */

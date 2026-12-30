@@ -17,4 +17,5 @@ async function fala(texto, recebe, sinal) {
   const de = new TextDecoder(); let resto = '', ult = null; const linha = (l) => { if (!l.trim()) return; const x = JSON.parse(l); if (x.tipo === 'erro') throw Error(x.texto); ult = x; recebe(x); };
   for await (const b of r.body) { const l = (resto + de.decode(b, { stream: true })).split('\n'); resto = l.pop(); l.forEach(linha); } linha(resto); if (!['fim', 'siga'].includes(ult?.tipo)) throw Error('A resposta parou no meio.'); return ult;
 }
-module.exports = { estado, vivo, conversa, ouve, fala, aquece, NOMES, esquece: () => { v = ''; } };
+async function cor(x) { const j = await (await pede('/acao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo: 'jarvis-cor', ...x }) })).json(); if (!j.ok) throw Error(j.texto); }
+module.exports = { cor, estado, vivo, conversa, ouve, fala, aquece, NOMES, esquece: () => { v = ''; } };

@@ -6,7 +6,9 @@ function universo(ctx,w,h,t,mini=false){
  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const css=getComputedStyle(document.documentElement)
  const cor=(k,d)=>css.getPropertyValue('--d27-'+k).trim()||d
- const ac=cor('acento','#ffbf00'),luz=cor('acento-claro','#ffd661'),fundo=cor('chao','#070c0f'),placa=cor('placa-alta','#1b282f'),texto=cor('texto','#e8f0f2')
+ // A abertura acompanha a cor do Jarvis: ouro de fábrica, ou a que o Daniel escolheu.
+ const jv=k=>css.getPropertyValue('--jv-'+k).trim()
+ const ac=jv('cor')||'#ffb51b',luz=jv('clara')||'#ffda83',fundo='#060608',placa='#1e1b17',texto='#fffaf0'
  const u=Math.min(w,h),r=mini?u*.33:Math.min(w*.305,h*.213),cy=mini?h*.5:h*.393
  const line=(c,b)=>{x.strokeStyle=c;x.lineWidth=b;x.stroke()}
  function dot(a,b,s,c){x.fillStyle=c;x.beginPath();x.arc(a,b,s,0,tau);x.fill()}
@@ -34,7 +36,7 @@ function universo(ctx,w,h,t,mini=false){
     const s=.24+rnd()**6*u*.0011,par=1+s*.055*zoom
     const a=w/2+(rnd()-.5)*w*par,b=h*.38+(rnd()-.38)*h*par
     x.globalAlpha=.24+.55*Math.sin(i+t*.62)**2
-    dot(a,b,s,i%3?'#d3e1ff':luz)
+    dot(a,b,s,i%3?'#fff3dc':luz)
    }
  }
  x.globalAlpha=mini?1:ease(t/.32)*cl((5.5-t)/.38)
@@ -105,7 +107,7 @@ function universo(ctx,w,h,t,mini=false){
    if(z<0)continue
    if(i<420)points.push([p*R,y*R,i])
    if(k<.27&&size<.92)continue
-   dot(p*R,y*R,px*(.42+size*.98),k>.92?luz+'dc':'#92a6c069')
+   dot(p*R,y*R,px*(.42+size*.98),k>.92?luz+'dc':ac+'58')
  }
  for(let i=0;i<points.length;i++){
    const [a,b,id]=points[i]

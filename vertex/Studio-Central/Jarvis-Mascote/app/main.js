@@ -6,12 +6,12 @@ const C = require('./lib/central'), T = require('./lib/texto'), { criarVoz } = r
 const RAIZ = process.env.JARVIS_RAIZ || (/[\\/]resources[\\/]app$/.test(__dirname) ? join(__dirname, '..', '..', '..') : join(__dirname, '..')), W = process.platform === 'win32', TAM = { pequena: 112, media: 150, grande: 210 };
 app.setName('Jarvis'); if (W) app.setAppUserModelId(process.execPath); if (process.env.JARVIS_DADOS) app.setPath('userData', process.env.JARVIS_DADOS); app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit(); else app.whenReady().then(comeca);
-let orbe, papo, balao, chats, tray, cfg = {}, st = 'calmo', vivo = false, ocupado = false, ligada = null, chat = [], parcial = '', decisoes = 0, falas = 0, falando = false, tmB = 0, arr = 0, sumido = false, gravando = false, corrente = null, junta = '', tempo = null;
+let orbe, papo, balao, chats, tray, cfg = {}, st = 'calmo', vivo = false, ocupado = false, ligada = null, chat = [], parcial = '', decisoes = 0, equipe = false, cor = null, falas = 0, falando = false, tmB = 0, arr = 0, sumido = false, gravando = false, corrente = null, junta = '', tempo = null;
 const F = () => join(app.getPath('userData'), 'jarvis.json'), guarda = (x) => { Object.assign(cfg, x); try { writeFileSync(F(), JSON.stringify(cfg, null, 1)); } catch { /* disco cheio */ } };
 const local = (() => { try { return JSON.parse(readFileSync(join(RAIZ, 'local.json'), 'utf8')); } catch { return {}; } })();
 const V = criarVoz({ exe: process.env.JARVIS_PIPER || join(RAIZ, 'voz', 'piper', W ? 'piper.exe' : 'piper'), modelo: process.env.JARVIS_MODELO || join(RAIZ, 'voz', 'pt_BR-faber-medium.onnx'), pasta: join(process.env.JARVIS_DADOS || app.getPath('userData'), 'fala') });
 const para = (w, k, x) => { if (w && !w.isDestroyed()) w.webContents.send(k, x); };
-const conta = () => { const x = { st, vivo, ligada, decisoes, ocupado, segue: !!corrente && !corrente.soou, lendo, mudo: !!cfg.mudo, natural: V.tem() }; para(orbe, 'estado', x); para(papo, 'estado', x); }, muda = (s) => { if (st !== s) { st = s; conta(); } };
+const conta = () => { const x = { st, vivo, ligada, decisoes, equipe, cor: cor || cfg.cor, ocupado, segue: !!corrente && !corrente.soou, lendo, mudo: !!cfg.mudo, natural: V.tem() }; para(orbe, 'estado', x); para(papo, 'estado', x); }, muda = (s) => { if (st !== s) { st = s; conta(); } };
 const mostra = () => para(papo, 'dados', { chat: corrente?.eco ? [...chat, { de: 'daniel', texto: corrente.eco, quando: 'agora' }] : chat, parcial });
 
 function janela(o, arq) {
@@ -50,7 +50,7 @@ function avisaWindows(x) { if (cfg.windows === false || !Notification.isSupporte
 const aberto = () => papo.isVisible();
 function abrePapo(foco = true) { someBalao(); papo.setBounds(perto(390, 520)); if (!cfg.mudo) V.liga(); prepara('so', false); mostra(); conta(); foco ? papo.show() : papo.showInactive(); if (foco) { papo.focus(); para(papo, 'foco'); } }
 const someBalao = () => { clearTimeout(tmB); if (balao?.isVisible()) balao.hide(); };
-function diga(texto, ms = 7000, tom = '') { if (aberto() || sumido || !texto) return; para(balao, 'balao', { texto: String(texto).slice(0, 260), tom, lado: orbe.getBounds().x > screen.getDisplayMatching(orbe.getBounds()).workArea.x + screen.getDisplayMatching(orbe.getBounds()).workArea.width / 2 ? 'dir' : 'esq' }); balao.setBounds(perto(320, 150)); balao.showInactive(); clearTimeout(tmB); tmB = setTimeout(someBalao, ms); }
+function diga(texto, ms = 7000, tom = '') { if (aberto() || sumido || !texto) return; para(balao, 'balao', { cor: cor || cfg.cor, texto: String(texto).slice(0, 260), tom, lado: orbe.getBounds().x > screen.getDisplayMatching(orbe.getBounds()).workArea.x + screen.getDisplayMatching(orbe.getBounds()).workArea.width / 2 ? 'dir' : 'esq' }); balao.setBounds(perto(320, 150)); balao.showInactive(); clearTimeout(tmB); tmB = setTimeout(someBalao, ms); }
 
 /* ---------- voz de saída ---------- */
 let cadeia = Promise.resolve(), pend = 0;
@@ -94,7 +94,7 @@ async function pergunta(texto, voz) {
   finally { if (corrente === meu && !falando) corrente = null; meu.eco = ''; ocupado = false; parcial = ''; guarda({ visto: chat.at(-1)?.quando || cfg.visto }); mostra(); conta(); if (eu !== falas) { if (!gravando) escuta(); } else if (falando) fechaFala(); else escuta(); }
 }
 async function puxa() {
-  try { const { painel, mudou } = await C.estado(); if (ligada !== true) { ligada = true; conta(); } if (!painel) return null; if (mudou) { chat = (painel.chat || []).map(({ de, ia, texto, quando, acoes }) => ({ de, ia, texto, quando, acoes: acoes?.length || 0 })); const d = painel.decisoes?.length || 0; if (d !== decisoes) { decisoes = d; conta(); } mostra(); avisos(); } return painel; }
+  try { const { painel, mudou } = await C.estado(); if (ligada !== true) { ligada = true; conta(); } if (!painel) return null; if (mudou) { chat = (painel.chat || []).map(({ de, ia, texto, quando, acoes }) => ({ de, ia, texto, quando, acoes: acoes?.length || 0 })); const d = painel.decisoes?.length || 0, eq = !!(painel.fazendo?.length || painel.falando?.length), cr = painel.jarvisCor || null; if (d !== decisoes || eq !== equipe || JSON.stringify(cr) !== JSON.stringify(cor)) { decisoes = d; equipe = eq; if (JSON.stringify(cr) !== JSON.stringify(cor)) { cor = cr; guarda({ cor: cr || undefined }); } conta(); } mostra(); avisos(); } return painel; }
   catch (e) { C.esquece(); if (ligada !== false) { ligada = false; conta(); } throw e; }
 }
 /** Recado que o Jarvis deixou sozinho, como o da ronda. */
@@ -114,6 +114,9 @@ function central() { const f = local.central && join(local.central, 'Iniciar-Cen
 function som(v = !!cfg.mudo) { guarda({ mudo: !v }); if (cfg.mudo) { const f = falando; cala(); if (f && !ocupado) escuta(); } else V.liga(); conta(); }
 const inicio = (v) => app.setLoginItemSettings({ openAtLogin: v, path: process.execPath });
 
+const CORES = [['Ouro', 43, 1], ['Âmbar', 28, 1], ['Vermelho', 2, 0.95], ['Rosa', 330, 0.9], ['Roxo', 272, 0.9], ['Azul', 208, 1], ['Ciano', 186, 1], ['Verde', 150, 0.85], ['Prata', 43, 0]];
+/** A cor é guardada no Vertex, para valer nos dois. Sem ele aberto, vale só aqui até ele voltar. */
+function pinta(x) { cor = x; guarda({ cor: x }); conta(); C.cor(x).catch(() => diga('O Vertex está fechado. A cor vale aqui, mas pode voltar quando ele abrir.', 6000)); }
 const menu = () => Menu.buildFromTemplate([
   { label: vivo ? 'Encerrar conversa por voz' : 'Conversar por voz', accelerator: 'Ctrl+Alt+V', click: () => alterna() }, { label: 'Abrir a conversa escrita', accelerator: 'Ctrl+Alt+K', click: () => abrePapo() }, { label: 'Conversar com a equipe', accelerator: 'Ctrl+Alt+E', click: () => chama({ lista: true }) }, { label: 'Abrir o Vertex', click: central }, { type: 'separator' },
   { label: 'Avisos e conversas na tela', type: 'checkbox', checked: cfg.chats !== false, click: (m) => { guarda({ chats: m.checked }); if (!chatsOk) return; m.checked ? chats.showInactive() : chats.hide(); } },
@@ -121,6 +124,7 @@ const menu = () => Menu.buildFromTemplate([
   { label: 'Falar as respostas', type: 'checkbox', checked: !cfg.mudo, click: (m) => som(m.checked) },
   { label: 'Deixar a voz sempre pronta', type: 'checkbox', checked: cfg.pronta !== false, click: (m) => { guarda({ pronta: m.checked }); if (m.checked) C.aquece('leve'); } },
   { label: 'Posso interromper falando', type: 'checkbox', checked: cfg.corte !== false, click: (m) => { guarda({ corte: m.checked }); config(); } },
+  { label: 'Cor', submenu: [...CORES.map(([n, h, s]) => ({ label: n, type: 'radio', checked: ((x) => x.h === h && x.s === s)(cor || cfg.cor || { h: 43, s: 1 }), click: () => pinta({ h, s }) })), { type: 'separator' }, { label: 'Outra cor: no Vertex, no menu do seu nome', enabled: false }] },
   { label: 'Tamanho', submenu: [['pequena', 'Pequena'], ['media', 'Média'], ['grande', 'Grande']].map(([k, n]) => ({ label: n, type: 'radio', checked: (cfg.tamanho || 'media') === k, click: () => { const b = orbe.getBounds(), n2 = TAM[k]; guarda({ tamanho: k }); const c = cabe(b.x + (b.width - n2) / 2, b.y + (b.height - n2) / 2); orbe.setBounds(c); guarda({ x: c.x, y: c.y }); poeChats(); } })) },
   { label: 'Iniciar com o Windows', type: 'checkbox', checked: cfg.inicio !== false, enabled: W, click: (m) => { guarda({ inicio: m.checked }); inicio(m.checked); } }, { type: 'separator' },
   { label: sumido ? 'Mostrar o Jarvis' : 'Esconder', accelerator: 'Ctrl+Alt+H', click: () => some() }, { label: 'Fechar', click: () => app.quit() },
@@ -137,6 +141,8 @@ function comeca() {
   const ruins = [['Control+Alt+V', () => alterna()], ['Control+Alt+K', () => (aberto() ? papo.hide() : abrePapo())], ['Control+Alt+E', () => chama({ lista: true })], ['Control+Alt+H', () => some()]].filter(([k, f]) => { try { return !globalShortcut.register(k, f); } catch { return true; } }).map(([k]) => k.replace('Control', 'Ctrl'));
   try { writeFileSync(join(app.getPath('userData'), 'atalhos.json'), JSON.stringify({ quando: new Date().toISOString(), ocupados: ruins })); } catch { /* só registro */ }
   const atento = () => { if (cfg.pronta !== false && ligada) C.aquece('leve'); }; setTimeout(atento, 15000); setInterval(atento, 120000);
+  // ele olha para o cursor: só quando o mouse se mexe e está por perto
+  let olhou = ''; setInterval(() => { if (sumido) return; const p = screen.getCursorScreenPoint(), k = p.x + '.' + p.y; if (k === olhou) return; olhou = k; const b = orbe.getBounds(), x = (p.x - b.x - b.width / 2) / 520, y = -(p.y - b.y - b.height / 2) / 520; para(orbe, 'olho', Math.hypot(x, y) > 1.6 ? [0, 0] : [x, y]); }, 90);
   if (W) inicio(cfg.inicio !== false);
   let nPronto = 0; const quem = (e) => BrowserWindow.fromWebContents(e.sender), on = (k, f) => ipcMain.on(k, (e, x) => { if ([orbe, papo, balao].includes(quem(e))) f(x, quem(e)); });
   on('pronto', (_x, w) => { conta(); if (w === orbe) config(); if (w === papo) mostra(); if (w === balao && !nPronto++) setTimeout(() => { if (!cfg.oi) { guarda({ oi: true }); diga('Oi, Daniel. Um clique abre a conversa. Segure em mim para falar por voz. Botão direito mostra o resto.', 14000); } else if (ruins.length) diga('Outro programa já usa o atalho ' + ruins.join(' e ') + '.', 7000); }, 1500); });
