@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const K = window.D27Central; if (!K) return; const e = K.e, $ = (s, r = document) => r.querySelector(s), L = () => K.P()?.obras || [], EST = { trabalhando: 'Trabalhando agora', esperando: 'Esperando você', parada: 'Parada', pronta: 'Terminada' }, ONDE = { claude: 'Claude', gpt: 'ChatGPT' };
-const APPS = ['Vertex', 'Promptex', 'Transcriptex', 'Editorex', 'Storyex', 'Clipex'], nome = (id) => K.P().equipe.find((p) => p.id === id)?.nome || '', cara = (id, t = 34) => `<img src="retratos/p${String(id).padStart(2, '0')}.webp" alt="" width="${t}" height="${t}">`;
+const APPS = ['Vertex', 'Promptex', 'Transcriptex', 'Editorex', 'Storyex', 'Clipex', 'Reactex'], nome = (id) => K.P().equipe.find((p) => p.id === id)?.nome || '', cara = (id, t = 34) => `<img src="retratos/p${String(id).padStart(2, '0')}.webp" alt="" width="${t}" height="${t}">`;
 const quando = (t) => { if (!t) return ''; const d = new Date(t), h = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? h : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ', ' + h; };
 const area = (k) => K.P().equipe.find((p) => p.area === k)?.areaNome || '', sit = (o) => o.velho ? `Sem notícia desde ${quando(o.atualizado)}` : o.estado === 'parada' && o.atualizado ? `Parada desde ${quando(o.atualizado)}` : EST[o.estado];
 const cartao = (o) => `<button class="ob ${o.estado}" data-ob="abre" data-id="${e(o.id)}"><span class="ob-c">${cara(o.dono)}<span><b>${e(o.titulo)}</b><small>${e(nome(o.dono))}, no ${ONDE[o.ia]}</small></span></span>${o.agora ? `<p>${e(o.agora)}</p>` : ''}<span class="ob-s"><i></i>${e(sit(o))}</span></button>`;

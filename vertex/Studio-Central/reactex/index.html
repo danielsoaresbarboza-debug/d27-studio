@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b0c"><title>Reactex</title><link rel="icon" href="icone.png"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><h1>Reactex</h1><button id="novo" class="liso" hidden>Começar outro</button></header>
+<main>
+<section id="entra">
+  <label class="solta" id="sEu"><input type="file" accept="video/*" id="fEu"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.6"/><path d="M8.3 17.5a3.8 3.8 0 0 1 7.4 0"/></svg><b>Seu vídeo</b><span>A gravação em que você fala</span></label>
+  <label class="solta" id="sMat"><input type="file" accept="video/*,image/*" id="fMat" multiple><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg><b>O que você comenta</b><span>Um ou mais vídeos, prints ou fotos</span></label>
+</section>
+<p id="anda" role="status" aria-live="polite"></p>
+<section id="mesa" hidden>
+  <div id="palco"><canvas id="cv" width="720" height="1280"></canvas><button id="toca" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div id="lado">
+    <div class="bl tempo"><div class="ln"><b id="dur"></b><span id="corta"></span></div><canvas id="onda" width="1200" height="112" aria-label="Som da gravação. Toque em um corte para desfazer."></canvas><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Posição no vídeo"><small>O que está em vermelho sai. Toque em um pedaço para desfazer o corte.</small></div>
+    <div class="bl" id="opcoes"></div>
+    <div class="bl" id="lista"></div>
+  </div>
+</section>
+</main>
+<footer id="pe" hidden><button id="gera" class="ouro">Gerar vídeo</button></footer>
+<dialog id="fim"><div id="fimc"></div></dialog>
+<video id="vEu" playsinline preload="auto" hidden></video>
+<script src="app.js"></script>
+</body></html>

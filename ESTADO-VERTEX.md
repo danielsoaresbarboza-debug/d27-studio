@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.36.3**, instalada em 29/12/2026, 22:36
+**Versão no PC: 1.37**, instalada em 29/12/2026, 23:34
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -34,6 +34,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.37, 29/12/2026, 23:34: Reactex: editor que corta os silêncios, enquadra pelo rosto e divide a tela com o vídeo comentado,O fluxo de Reels agora termina no Reactex
 - 1.36.3, 29/12/2026, 22:36: O papel de parede volta sozinho para o monitor certo quando o Lively desloca a tela,Quadro sem espaço não aparece mais cortado
 - 1.36.2, 29/12/2026, 22:33: O Jarvis da área de trabalho segue a cor escolhida em Gestão
 - 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
@@ -47,7 +48,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.33.6, 29/12/2026, 20:39: Peça cheia de lacunas não chega mais até você: sem história sua no material, a equipe escreve sem ela,Clicar na tela não pergunta mais sobre trocar de conta
 - 1.33.5, 29/12/2026, 20:34: Os stories do dia entram na conta de gasto e acerto
 - 1.33.4, 29/12/2026, 20:31: As fotos do Storyex combinam mais com o texto
-- 1.33.3, 29/12/2026, 20:30: O Storyex procura as fotos sozinho, com crédito, e troca com um toque em Outra foto
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.

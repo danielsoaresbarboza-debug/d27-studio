@@ -18,7 +18,7 @@ const PECA = { texto: ['conferex'], revisa: ['conferex'], pauta: ['linkex'] }, C
 export const USA = { carrossel: CARR, 'carrossel-x': CARR, pessoa: CARR, imagem: CARR, stories: FALA, reels: FALA, players: { material: ['limpex'], separa: ['metrex'] }, semana: { numeros: ['metrex'] }, melhoria: { erro: ['repetex'] } };
 const FIM = { motor: 'Editorex', ponto: 'Promptex' };
 /** O fluxo com as ferramentas de cada passo e o lugar onde ele termina. */
-export const comFerramentas = (p) => { const u = USA[p.id] || {}, app = p.passos.find((s) => s.k === 'arte')?.app; return { ...p, passos: p.passos.map((s) => (u[s.k] ? { ...s, ...(p.id === 'players' && s.k === 'separa' ? { como: 'auto', faz: 'O Metrex separa o que passou do meio do próprio perfil. Se você colar um relatório em vez do @, uma IA faz a separação.' } : {}), usa: u[s.k] } : s)), ferramentas: [...new Set(p.passos.flatMap((s) => u[s.k] || []))], ...(app ? { fim: app } : {}) }; };
+export const comFerramentas = (p) => { const u = USA[p.id] || {}, app = p.passos.filter((s) => s.app).at(-1)?.app; return { ...p, passos: p.passos.map((s) => (u[s.k] ? { ...s, ...(p.id === 'players' && s.k === 'separa' ? { como: 'auto', faz: 'O Metrex separa o que passou do meio do próprio perfil. Se você colar um relatório em vez do @, uma IA faz a separação.' } : {}), usa: u[s.k] } : s)), ferramentas: [...new Set(p.passos.flatMap((s) => u[s.k] || []))], ...(app ? { fim: app } : {}) }; };
 
 const palavras = (s) => (String(s ?? '').replace(/\[[^\]]*\]/g, ' ').replace(/[*=/]/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length, um = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 /** O que só Daniel pode completar. */
