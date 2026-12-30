@@ -20,7 +20,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Integrações do Vertex** (Claude, Vertex): trabalhando. Papel de parede no monitor certo depois de cada atualização. Peço para não lançar outra versão até a minha entrar. Atualizado em 29/12/2026, 22:33. Acaba quando: Um carrossel vai do pedido ao Editorex sem retrabalho e cada fluxo mostra suas ferramentas.. Arquivos reservados: `atualizar.mjs`, `papel.mjs`, `web/central.js`, `web/vivo.css`.
 - **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
