@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.38**, instalada em 30/12/2026, 20:42
+**Versão no PC: 1.39**, instalada em 30/12/2026, 20:49
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -36,6 +36,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.39, 30/12/2026, 20:49: Reactex: legenda automática, feita neste PC, com correção na tela,Reactex: você escolhe em que ponto da fala cada vídeo ou print aparece,Reactex: o projeto fica guardado neste PC para continuar depois
 - 1.38, 30/12/2026, 20:42: Mesa nova: mostra o que está acontecendo, quem trabalha pisca, e uma faixa diz a sua vez e o próximo passo,Mini entrevista: quando falta algo seu, o agente faz até cinco perguntas com o motivo, e você responde falando,Postagens: calendário com Stories, Reels, 
 - 1.37.1, 30/12/2026, 00:04: Reactex: acabamento Cinema, com luz no rosto, fundo mais escuro e cor tratada
 - 1.37, 29/12/2026, 23:34: Reactex: editor que corta os silêncios, enquadra pelo rosto e divide a tela com o vídeo comentado,O fluxo de Reels agora termina no Reactex
@@ -49,7 +50,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.34.2, 29/12/2026, 22:19: Gemini, Grok e Ollama entraram no quadro das IAs, com o que cada uma faz,Toque em uma IA para trocar o desenho por uma imagem sua, como o logo oficial
 - 1.34.1, 29/12/2026, 21:17: Pedido igual não cria mais um cartão repetido em Fluxos
 - 1.34, 29/12/2026, 21:11: O GPT carrega metade do texto que carregava em cada consulta,Destaque demais no slide é consertado pelo programa, sem mandar o Claude reescrever,Regra de preferência não manda mais refazer a peça; proibição continua mandando,O Orun só oferece ficha nova onde o
-- 1.33.6, 29/12/2026, 20:39: Peça cheia de lacunas não chega mais até você: sem história sua no material, a equipe escreve sem ela,Clicar na tela não pergunta mais sobre trocar de conta
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.

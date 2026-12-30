@@ -721,6 +721,7 @@ export function servir(porta = PORTA) {
       }
       if (q.method === 'POST' && u.pathname === '/voz') {
         if (q.headers.origin !== 'http://' + eu || q.headers['content-type'] !== 'audio/wav') return r.writeHead(403).end(); const b = []; let n = 0; for await (const x of q) { b.push(x); n += x.length; if (n > 6e7) return envia(400, { ok: false, texto: 'Áudio longo demais.' }); } { const dn = q.headers['x-quem']; if (dn) { mexeu = Date.now(); if (donoMic && dn !== donoMic) return envia(200, { ok: true, texto: '', saiu: true }); } }
+        if (u.searchParams.get('tempos') === '1') try { return envia(200, { ok: true, palavras: await VOZ.tempos(Buffer.concat(b)) }); } catch (e) { return envia(400, { ok: false, texto: limpa(e.message, 200) }); }
         try { const parte = u.searchParams.get('parte') === '1'; if (parte && ouvindo) return envia(200, { ok: true, ocupado: true }); if (parte) ouvindo++; try { return envia(200, { ok: true, texto: await VOZ.texto(Buffer.concat(b), (() => { try { return decodeURIComponent(q.headers['x-antes'] || '').slice(-220); } catch { return ''; } })()) }); } finally { if (parte) ouvindo--; } } catch (e) { return envia(400, { ok: false, texto: limpa(e.message, 200) }); }
       }
       if(q.method==='POST' && u.pathname==='/contas/login'){
