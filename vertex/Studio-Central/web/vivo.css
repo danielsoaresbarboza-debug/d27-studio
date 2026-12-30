@@ -89,3 +89,8 @@ html[data-vivo=parado] .folha{-webkit-backdrop-filter:none;backdrop-filter:none;
 @media(min-width:901px) and (max-width:2100px){.caras img{width:24px;height:24px;margin-left:-9px}.cons-q button,.cons-q .mic{width:36px!important}}@media(min-width:901px) and (max-width:1700px){.caras{display:none}}
 /* papel de parede em pé: a roda do mouse não chega nele, então o quadro sobe */
 @media(max-width:900px){.is-fundo .hoje>.col:first-child>.rola{display:none}.is-fundo .hoje>.col:first-child .txt{max-height:4.6em;overflow:hidden}.is-fundo .meio{order:0}}
+
+/* sete IAs em volta do núcleo; em coluna estreita viram grade */
+.ias-p{container-type:inline-size}.ias-p .ias-c .ia{--w:84px}.ia.ia-e span{position:absolute;right:calc(100% + 22px);top:50%;transform:translateY(-50%);text-align:right}.ia-img{width:62%;height:62%;object-fit:contain;position:relative;z-index:1}.ia-tr{display:flex;gap:18px;margin-top:6px}.ia-tr label{cursor:pointer}
+@container (max-width:719px){.ias-p .ias-c{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 4px;margin-top:22px}.ias-p :is(.elos,.nuc){display:none}.ias-p .ias-c .ia{--w:min(74px,17cqw);position:relative!important;left:auto!important;top:auto!important;transform:none;width:auto}.ias-p .ia:is(.ia-l,.ia-e) span{position:static;transform:none;text-align:center}.ias-p .ia u{display:none}.ias-p .ia span b{font-size:14px}.ias-p .ia span{font-size:12.5px}}
+.ias-p.fila-ia .ias-c{margin-top:0;gap:10px 2px}@container (max-width:719px){.ias-p.fila-ia .ias-c .ia{--w:min(46px,15cqw)}.ias-p.fila-ia .ia span b{font-size:12.5px}.ias-p.fila-ia .ia small{font-size:12px}}@container (min-width:720px){.ias-p.fila-ia .ias-c .ia{--w:52px}}

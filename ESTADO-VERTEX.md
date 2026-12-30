@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.34.1**, instalada em 29/12/2026, 21:17
+**Versão no PC: 1.34.2**, instalada em 29/12/2026, 22:19
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,6 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
+- **Jarvis dourado e com movimento** (Claude, Vertex): trabalhando. Fazendo o Jarvis dourado, com movimento conforme ele trabalha, e a escolha da cor. Atualizado em 29/12/2026, 22:10. Acaba quando: Jarvis dourado em todas as telas, na abertura e na área de trabalho, com a cor escolhida por você. Arquivos reservados: `web/jarvis.js`, `web/jarvis.css`, `web/abertura.js`, `web/abertura.css`, `web/index.html`, `web/flutua.js`, `web/interface.js`, `web/retratos/jarvis.webp`, `central.mjs`, `Jarvis-Mascote/app`.
 - **Visual do Vertex** (Claude, Vertex): esperando. 1.33.5 instalada: Stories do dia e Storyex com a cara do Editorex. Falta você entrar no Grok e testar os stories. Atualizado em 29/12/2026, 20:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
@@ -34,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.34.2, 29/12/2026, 22:19: Gemini, Grok e Ollama entraram no quadro das IAs, com o que cada uma faz,Toque em uma IA para trocar o desenho por uma imagem sua, como o logo oficial
 - 1.34.1, 29/12/2026, 21:17: Pedido igual não cria mais um cartão repetido em Fluxos
 - 1.34, 29/12/2026, 21:11: O GPT carrega metade do texto que carregava em cada consulta,Destaque demais no slide é consertado pelo programa, sem mandar o Claude reescrever,Regra de preferência não manda mais refazer a peça; proibição continua mandando,O Orun só oferece ficha nova onde o
 - 1.33.6, 29/12/2026, 20:39: Peça cheia de lacunas não chega mais até você: sem história sua no material, a equipe escreve sem ela,Clicar na tela não pergunta mais sobre trocar de conta
@@ -47,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.31.1, 29/12/2026, 19:15: O Gemini entrou na fila das IAs gratuitas. Se ele falhar, o Ollama responde, sem gastar plano pago,Escolheu o Ollama? O texto não sai deste PC
 - 1.31, 29/12/2026, 19:12: A Lia acompanha as conversas sozinha e anota ideias, pendências, decisões e compromissos no Caderno. A mesma conversa do Claude Code pode continuar no aplicativo do Claude, no celular
 - 1.30, 29/12/2026, 19:00: Claude Code e GPT Codex de verdade dentro de cada conversa: trabalham no PC, mostram cada passo e pedem permissão na tela. Envio de imagem e arquivo. Mesmo pedido para as três IAs, lado a lado
-- 1.29.2, 29/12/2026, 18:45: O Ollama faz na hora tarefas simples, como organizar, listar e resumir
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
