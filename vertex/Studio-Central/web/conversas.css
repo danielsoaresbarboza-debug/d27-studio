@@ -37,7 +37,7 @@ body[data-tela=conversas] #topo,body[data-tela=conversas] #vivo{display:none}bod
 body[data-tela=conversas] #aviso{top:16px!important;bottom:auto!important}
 .cv .pontos{display:inline-flex!important;flex-direction:row;gap:5px;flex:none}.cv-p :is(.cx,.cx-t){display:none!important}
 /* Apps: o aplicativo ganha a altura toda */
-@media(min-width:901px){body[data-tela=apps] #topo{display:none}body[data-tela=apps] #tela{top:16px!important}body[data-tela=apps] #apps{top:76px!important}}
+@media(min-width:901px){body[data-tela=apps] #topo{display:none}body[data-tela=apps] #tela{top:16px!important}body[data-tela=apps] #apps{top:var(--apb,76px)!important}}
 
 /* Várias conversas na mesma tela */
 .cv-m0{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.cv[data-n="1"] .cv-ba{display:none}
