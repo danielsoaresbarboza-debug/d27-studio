@@ -33,23 +33,6 @@
   }
   setInterval(window.atualizaMotores,2500)
   document.addEventListener('visibilitychange',window.atualizaMotores)
-  let troca=''
-  document.addEventListener('click',async ev=>{
-    const b=ev.target.closest('button[data-perfil]')
-    if(!b||troca)return
-    const [motor,n]=b.dataset.perfil.split('-')
-    if(!confirm('Usar '+(motor==='claude'?'Claude':'GPT')+' '+n+' nas próximas tarefas? O contexto local da missão poderá ser enviado a essa conta. Entre apenas com uma conta sua no navegador se solicitado.'))return
-    troca=b.dataset.perfil
-    b.disabled=true
-    b.textContent='Confirmando…'
-    try{
-      const r=await fetch('/contas/login?motor='+motor+'&perfil='+n,{method:'POST',headers:{'X-Vortex':'perfil'}})
-      const x=await r.json()
-      if(x.ok){location.reload();return}
-      alert(x.texto)
-    }catch{alert('Conexão interrompida. Confira o perfil ativo antes de continuar.')}
-    finally{troca='';b.disabled=false;b.textContent='Consultar e usar'}
-  })
   function contas(u,e){
     const d=u?.perfis
     if(!d)return ''
@@ -59,17 +42,16 @@
       if(!x||fim<Date.now())return '<div>'+nome+' · sem leitura atual</div>'
       return '<div>'+nome+' · <strong>'+(Number.isFinite(x.p)?(100-x.p)+'% livres':'saldo indisponível')+'</strong>'+(fim?' · renova '+hora(fim):'')+'</div>'
     }
-    return `<section class="d-placa contas-v"><div class="ia-top"><h2 class="d-h3">Contas e consumo</h2><button class="d-link" data-a="conexoes">Atualizar cotas</button></div>
+    return `<section class="d-placa contas-v"><div class="ia-top"><h2 class="d-h3">Contas e consumo</h2><span><button class="d-link" data-a="conexoes">Atualizar cotas</button> <a class="d-link" href="#conexoes">Adicionar, trocar ou desligar contas</a></span></div>
     <p>7 dias · ${hora(d.inicio)} até ${hora(d.fim)} · ${Date.now()<d.fim?'Medição em andamento':'Medição encerrada'}</p>
-    <div class="perfis-v">${['claude','codex'].flatMap(k=>[1,2].map(n=>{
+    <div class="perfis-v">${['claude','codex'].flatMap(k=>(painel.contas?.lista[k]||[{n:1},{n:2}]).map(({n,apelido})=>{
       const id=k+n,ativo=d.ativos[k]===n,l=(ativo?u.limites[k]:d.cotas[id])||{}
       const dias=Object.values(d.dias).map(x=>x[id]).filter(Boolean)
       const soma=campo=>dias.reduce((a,x)=>a+x[campo],0).toLocaleString('pt-BR')
-      return `<article class="${ativo?'escolhido':''}"><div class="ia-top"><b>${k==='claude'?'Claude':'GPT'} ${n}</b><small>${ativo?'Selecionado':l.quando?'Última leitura':'Disponível para login'}</small></div>
+      return `<article class="${ativo?'escolhido':''}"><div class="ia-top"><b class="priv">${k==='claude'?'Claude':'GPT'} ${n}${apelido?' · '+e(apelido):''}</b><small>${ativo?'Em uso':l.quando?'Última leitura':'Sem leitura ainda'}</small></div>
       <p>${e(d.nomes[id]||'')}${l.plano?' · '+e(l.plano):''} ${l.quando?' · '+hora(l.quando):''}</p>
       ${janela('Sessão',l.curto)}${janela('Semana',l.semana)}
-      <p>${soma('n')} chamadas · ${dias.some(x=>x.estimado)?'≈ ':''}${soma('tokens')} tokens no Vortex</p>
-      <button class="d-link" data-perfil="${k}-${n}" ${troca?'disabled':''}>${troca===k+'-'+n?'Confirme no navegador…':ativo?'Verificar login':l.quando?'Usar esta conta':'Conectar e usar'}</button></article>`
+      <p>${soma('n')} chamadas · ${dias.some(x=>x.estimado)?'≈ ':''}${soma('tokens')} tokens no Vortex</p></article>`
     })).join('')}</div><p>Use apenas contas próprias. A troca mantém as missões locais. As cotas incluem uso externo e podem estar desatualizadas. A contagem local soma entrada e saída.</p></section>`
   }
   window.painelMotores=(p,e)=>{

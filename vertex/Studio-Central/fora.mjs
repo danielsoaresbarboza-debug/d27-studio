@@ -4,7 +4,7 @@ import { createServer, request } from 'node:http'; import { spawn } from 'node:c
 import { BARRADO } from './nuvem.mjs';
 const NTFY = process.env.D27_NTFY || 'https://ntfy.sh/', MIN = 6e4;
 /** Coisas que só fazem sentido, ou só são seguras, sentado no computador principal. */
-const SO_AQUI = /^(?:fora-|github-|nuvem-|claude-code$|pasta$|instalar-ias$|entrar-gemini$|ligar|atualizar$|muse$|lia-google$|medidor$)/;
+const SO_AQUI = /^(?:fora-|github-|nuvem-|claude-code$|pasta$|instalar-|entrar-|trocar-|conta-|ia-liga$|ia-desliga$|ligar|atualizar$|muse$|lia-google$|medidor$)/;
 const nomeOk = (h) => /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.ts\.net$/.test(h || '');
 
 /** Porta de entrada: só aceita o endereço da rede particular, só da conta dele, e repassa para o Vertex, que continua fechado neste computador. */

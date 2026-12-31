@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {mkdtempSync,writeFileSync} from 'node:fs'
-import {perfis} from '../contas.mjs'
+import {mkdtempSync,writeFileSync,mkdirSync,readFileSync,existsSync} from 'node:fs'
+import {perfis,mascara} from '../contas.mjs'
 import {criarMotores} from '../motores.mjs'
 const dir=mkdtempSync(join(tmpdir(),'vortex-'))
 process.env.LOCALAPPDATA=dir
@@ -36,4 +36,76 @@ test('login cancelado preserva perfil, troca isola cota e mantém perfil após r
  await novo.trocar('codex',1)
  assert.equal(novo.uso().limites.codex.curto.p,32)
  await assert.rejects(novo.trocar('codex',3))
+})
+test('várias contas: adicionar, dar nome, tirar e nunca tirar a que está em uso',()=>{
+ const f=join(dir,'varias.json'),p=perfis(f)
+ assert.deepEqual(p.lista('grok'),[1])
+ const n=p.nova('grok','Grok Pro')
+ assert.equal(n,2)
+ assert.equal(p.numero('grok'),1)
+ p.ativar('grok',2,{},'d•••@x.com')
+ assert.throws(()=>p.tira('grok',2),/em uso/)
+ assert.throws(()=>p.tira('grok',1),/principal/)
+ assert.deepEqual(perfis(f).contasDe('grok').map(c=>[c.n,c.apelido,c.email,c.ativa]),[[1,'','',false],[2,'Grok Pro','d•••@x.com',true]])
+ p.ativar('grok',1,{})
+ p.tira('grok',2)
+ assert.deepEqual(perfis(f).lista('grok'),[1])
+ for(let i=0;i<4;i++)p.nova('claude')
+ assert.throws(()=>p.nova('claude'),/até 5/)
+ assert.notEqual(p.ambiente('claude',3).CLAUDE_CONFIG_DIR,p.ambiente('claude',2).CLAUDE_CONFIG_DIR)
+ assert.deepEqual(p.ambiente('gemini',2),{})
+})
+test('arquivo antigo continua valendo: Claude 2 em uso e as contas 1 e 2 aparecem',()=>{
+ const f=join(dir,'antigo.json')
+ writeFileSync(f,JSON.stringify({inicio:1,ativos:{claude:2,codex:1},dias:{},cotas:{claude1:{quando:1}},nomes:{claude2:'d•••@g.com'}}))
+ const p=perfis(f)
+ assert.deepEqual(p.lista('claude'),[1,2])
+ assert.equal(p.numero('claude'),2)
+ assert.equal(p.numero('grok'),1)
+})
+test('desligado: não é chamado, não aparece vivo e volta ao ligar',async()=>{
+ const m=criarMotores({contas:join(dir,'pausa','minhas-contagens.json').replace('pausa/','')})
+ m.pausar('codex',true)
+ await m.confere()
+ assert.equal(m.vivos.codex,false)
+ assert.match(m.vivos.notas.codex,/Desligado por você/)
+ await assert.rejects(m.chama('codex','s','t'),/desligado em Conexões/)
+ m.pausar('codex',false)
+ await m.confere()
+ assert.equal(m.vivos.codex,true)
+})
+test('Grok: a conta nova só assume depois do login; se falhar, a antiga continua',async()=>{
+ const d=mkdtempSync(join(tmpdir(),'gk2-')),falso=join(d,'g.mjs')
+ writeFileSync(falso,`import fs from 'node:fs';const a=process.argv.slice(2),f=process.env.GROK_HOME+'/auth.json',on=fs.existsSync(f)
+if(a[0]==='models')console.log(on?'You are logged in with grok.com':'You are not authenticated.')
+else if(a[0]==='logout'){if(on)fs.unlinkSync(f)}
+else{console.log(JSON.stringify({type:'text',data:'https://x.com/a/status/12 '+process.env.GROK_HOME.split(/[\\\\/]/).pop()}));console.log(JSON.stringify({type:'end'}))}`)
+ Object.assign(process.env,{D27_TESTE_GROK:JSON.stringify([process.execPath,falso]),D27_GROK:join(d,'g'),D27_BANCO:'1'})
+ const {criarInstalador}=await import('../instalar-ias.mjs')
+ writeFileSync(join(d,'minhas-ias.json'),'{"grok":true,"grokX":true}')
+ mkdirSync(join(d,'g/casa'),{recursive:true});writeFileSync(join(d,'g/casa/auth.json'),'{"a":{"email":"velha@x.com","key":"SEGREDO"}}')
+ const m=criarMotores({contas:join(d,'minhas-contagens.json'),config:join(d,'minhas-ias.json')}),I=criarInstalador({dados:d,motores:m})
+ await m.confere()
+ const n=m.contas.nova('grok','Pro')
+ I.entrarGrok(false,n)
+ await new Promise(r=>setTimeout(r,250))
+ assert.equal(m.perfil('grok'),1)
+ assert.equal(m.vivos.grok,true)
+ assert.match(await m.chama('grok','s','t'),/casa$/)
+ writeFileSync(join(d,'g/conta-2/auth.json'),'{"a":{"key":"SEGREDO","email":"nova@y.com"}}')
+ for(let i=0;i<80&&I.estado().grok.fase!=='pronto';i++)await new Promise(r=>setTimeout(r,100))
+ assert.equal(m.perfil('grok'),2)
+ assert.match(await m.chama('grok','s','t'),/conta-2$/)
+ assert.equal(m.contas.contasDe('grok')[1].email,'n•••@y.com')
+ assert.ok(!readFileSync(join(d,'minhas-medicoes.json'),'utf8').includes('SEGREDO'))
+ m.usaGrok(1,'v•••@x.com')
+ await I.saiGrok(2);m.contas.tira('grok',2)
+ assert.equal(existsSync(join(d,'g/conta-2/auth.json')),false)
+ assert.equal(existsSync(join(d,'g/casa/auth.json')),true)
+})
+test('e-mails parecidos ficam diferentes na tela, sem aparecer inteiros',()=>{
+ assert.equal(mascara('danielexemplo@gmail.com'),'dan•••mplo@gmail.com')
+ assert.notEqual(mascara('danielexemplo@gmail.com'),mascara('danieltrabalho@gmail.com'))
+ assert.equal(mascara('nova@y.com'),'n•••@y.com')
+ assert.equal(mascara(''),'')
 })

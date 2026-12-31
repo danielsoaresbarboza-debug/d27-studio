@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.40**, instalada em 30/12/2026, 23:04
+**Versão no PC: 1.41.1**, instalada em 30/12/2026, 23:18
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -35,6 +35,8 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.41.1, 30/12/2026, 23:18: Conexões: o e-mail de cada conta mostra o começo e o fim, para separar contas parecidas
+- 1.41, 30/12/2026, 23:17: Conexões: as contas do Claude, do GPT, do Grok e do Gemini ficam à vista, com Adicionar conta, Usar esta e Desligar,Grok: mais de uma conta. A nova só assume depois que o login confirma, e a antiga fica guardada,Desligar uma IA guarda o login. Ligar de novo nã
 - 1.40, 30/12/2026, 23:04: Sua vez: só o que é tarefa sua. Recado de aplicativo ficou separado e não conta,O cartão de cada peça aparece em uma conversa só, a do Jarvis, e o que ficou para amanhã espera na agenda,Fluxos, Visão geral: o que está ativo, onde cada peça está, onde volta ou 
 - 1.39, 30/12/2026, 20:49: Reactex: legenda automática, feita neste PC, com correção na tela,Reactex: você escolhe em que ponto da fala cada vídeo ou print aparece,Reactex: o projeto fica guardado neste PC para continuar depois
 - 1.38, 30/12/2026, 20:42: Mesa nova: mostra o que está acontecendo, quem trabalha pisca, e uma faixa diz a sua vez e o próximo passo,Mini entrevista: quando falta algo seu, o agente faz até cinco perguntas com o motivo, e você responde falando,Postagens: calendário com Stories, Reels, 
@@ -47,8 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.34.5, 29/12/2026, 22:30: A área de trabalho voltou a ser a de antes, com todas as cores
 - 1.34.4, 29/12/2026, 22:27: A barra com Editorex, Storyex e Promptex voltou: ela sumia depois de abrir Documentos
 - 1.34.3, 29/12/2026, 22:25: Área de trabalho nova: só o que importa, sem rolagem, em amarelo, preto e branco,O mesmo desenho serve para o monitor deitado e em pé,Um toque esconde os textos na hora de gravar a tela
-- 1.34.2, 29/12/2026, 22:19: Gemini, Grok e Ollama entraram no quadro das IAs, com o que cada uma faz,Toque em uma IA para trocar o desenho por uma imagem sua, como o logo oficial
-- 1.34.1, 29/12/2026, 21:17: Pedido igual não cria mais um cartão repetido em Fluxos
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.

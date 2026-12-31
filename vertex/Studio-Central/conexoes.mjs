@@ -23,6 +23,15 @@ export function conexoes(x) {
   app('editorex', 'Editorex', 'Monta os slides dos carrosséis', 'on', 'Dentro do Vertex, em Apps', 'app-motor'); app('storyex', 'Storyex', 'Monta as artes dos Stories', 'on', 'Dentro do Vertex, em Apps', 'app-stories'); app('promptex', 'Promptex', 'Teleprompter, recebe os roteiros', 'on', 'Dentro do Vertex, em Apps', 'app-ponto'); app('reactex', 'Reactex', 'Corta silêncios e monta vídeo comentado', 'on', 'Dentro do Vertex, em Apps', 'app-reactex');
   app('transcriptex', 'Transcriptex', 'Coleta e transcreve perfis de referência', x.coletas ? 'on' : 'parcial', x.coletas ? `${x.coletas} coletas encontradas em Downloads` : 'Nenhuma coleta encontrada em Downloads', 'transcriptex'); app('clipex', 'Clipex', 'Corta vídeos longos para os Stories', 'parcial', 'Funciona separado, no celular. Ainda não conversa com o Vertex.', 'clipex');
   app('jarvis', 'Jarvis na área de trabalho', 'Conversa por voz fora do Vertex', x.jarvis ? 'on' : 'parcial', x.jarvis ? 'Aberto agora' : 'Fechado agora ou não instalado'); app('fundo', 'Papel de parede', 'Mostra o trabalho ao vivo no fundo da tela', x.fundo ? 'on' : 'off', x.fundo ? 'Aberto agora' : 'Fechado agora');
+  // contas: quem está em uso, o que dá para trocar e o que dá para desligar. As que não têm troca aqui dizem o motivo.
+  const C = x.contas || {}, T = C.lista || {}, nomeC = (c) => c.apelido || c.email || 'Conta ' + c.n;
+  for (const y of o) {
+    if (T[y.k]) { const l = T[y.k], a = l.find((c) => c.ativa); Object.assign(y, { contas: l, cabe: l.length < C.max, usa: a ? nomeC(a) : '' }); }
+    if (['claude', 'codex', 'ollama', 'opencode', 'gemini', 'grok'].includes(y.k)) y.chave = true;
+    if (C.pausa?.includes(y.k)) Object.assign(y, { estado: 'off', nota: 'Desligado por você. O login ficou guardado.', acao: 'religa', pausada: true });
+    if (C.entrando?.k === y.k) Object.assign(y, { entrando: C.entrando, nota: C.entrando.texto }); if (C.erro?.k === y.k) y.erroC = C.erro;
+    if (y.k === 'gemini' && m.gemini) y.troca = 'gemini'; if (y.k === 'supabase' && nv.ligada) y.troca = 'nuvem'; if (y.k === 'agenda' && g.ligado) y.troca = 'agenda';
+  }
   return o;
 }
 export const contagem = (l) => ({ on: l.filter((x) => x.estado === 'on').length, parcial: l.filter((x) => x.estado === 'parcial').length, falta: l.filter((x) => x.estado === 'falta').length, off: l.filter((x) => x.estado === 'off').length, total: l.length });
