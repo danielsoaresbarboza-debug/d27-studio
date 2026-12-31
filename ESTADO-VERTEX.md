@@ -21,7 +21,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 
 ## Quem está mexendo agora
 - **Reactex: legenda, momento de cada vídeo e projeto salvo** (Claude, Reactex): esperando. Instalado na 1.39. Falta Daniel testar com um vídeo de verdade Atualizado em 30/12/2026, 23:04. Acaba quando: As três melhorias funcionarem dentro do Vertex.
-- **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
 
 ## Ligações
 - Claude: ligado
