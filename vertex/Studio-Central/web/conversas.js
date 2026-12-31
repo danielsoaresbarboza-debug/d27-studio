@@ -45,7 +45,7 @@ function fio(i) {
     if (m.entrega) { h += dela(i, `<div class="priv cv-x">${e(m.texto)}</div>${cartao(m, i)}`, linhaM(m, i, por(m, true)), m); continue; }
     if (m.pc) { h += dela(i, K.mesa.corpo(m, i), linhaM(m, i, por(m)), m); continue; }
     if (!i) { h += dela(0, K.falaJ(m, true).replace('class="fala caio"', 'class="fala dele"') + fluxo(m, l), linhaM(m, 0, por(m)), m); continue; }
-    h += dela(i, `<div class="priv cv-x">${e(m.texto)}</div>${K.linksM(m)}`, linhaM(m, i, por(m)), m);
+    h += dela(i, `<div class="priv cv-x">${e(m.texto)}</div>${K.linksM(m)}${m.proposta && !m.propostaFeita && m === l.at(-1) ? `<div class="acts"><button class="d-bt is-principal" data-cv="proposta" data-q="${e(m.quando)}" title="${e(m.proposta)}">Pode fazer</button></div>` : ''}`, linhaM(m, i, por(m)), m);
   }
   const f = i ? P().falando?.includes(i) : P().pensando; for (const m of i ? P().missoes.filter((x) => x.dono === i && x.origem === 'expediente' && (x.estado === 'running' || faz(x))) : []) h += dela(i, `<div class="cv-e faz"><header><span><b class="priv">${e(m.titulo)}</b><small>${e(faz(m) && m.estado !== 'running' ? 'Refazendo com o que você pediu' : m.etapa || 'Trabalhando nisto agora')}</small></span><span class="pontos"><i></i><i></i><i></i></span></header><div class="cv-v priv" data-vivo="${e(m.id)}"></div></div>`);
   if (f) h += dela(i, `<div data-vivo="${i ? 'p:' + i : 'caio'}"><span class="pontos"><i></i><i></i><i></i></span></div>`);
@@ -118,6 +118,7 @@ document.addEventListener('click', async (v) => {
   if (a === 'solta') { delete SOBRE[i]; return rodape(i); } if (a === 'muda') { SOBRE[i] = k; rodape(i); return campo(i)?.focus(); }
   if (a === 'mais') { const x = b.previousElementSibling, h = b.dataset.ch, on = !aberto.has(h); on ? aberto.add(h) : aberto.delete(h); c._cola = false; x.classList.toggle('ab', on); b.textContent = on ? 'Mostrar menos' : 'Ler tudo'; return; }
   if (a === 'edita') { const h = b.dataset.ch; if (editando === h) { editando = ''; document.activeElement?.blur(); setTimeout(() => { c._a = ''; atualiza(); }, 400); } else { editando = h; aberto.add(h); c._cola = false; $('.cv-w', c).innerHTML = fio(i); } return; }
+  if (a === 'proposta') { b.disabled = true; let r; try { r = await K.manda({ tipo: 'proposta-sim', id: i, quando: b.dataset.q }); } catch { r = { ok: false, texto: 'O Vertex não respondeu.' }; } K.avisa(r.texto, !r.ok); if (!r.ok) b.disabled = false; await K.puxa(); c._a = ''; return atualiza(); }
   if (a === 'aprova') { const m = P().missoes.find((x) => x.id === k); if (!m) return; c._cola = true; b.disabled = true; let r; try { r = await K.manda({ tipo: 'decidir', oque: 'aprovar', id: m.id, versao: m.versao, etapa: m.etapa, onde: i }); } catch { r = { ok: false, texto: 'O Vertex não respondeu.' }; } if (!r.ok) { b.disabled = false; K.avisa(r.texto, true); } else { const s = SOBRE[i]; delete SOBRE[i]; if (s) rodape(i); await K.puxa(); c._a = ''; atualiza(); } }
 });
 document.addEventListener('focusin', (v) => { const c = v.target.closest?.('.cv-f'); if (c && +c.dataset.c !== id) { id = +c.dataset.c; guardaAB(); marcaFoco(); } });

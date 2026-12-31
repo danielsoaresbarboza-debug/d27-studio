@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.41.3**, instalada em 31/12/2026, 00:44
+**Versão no PC: 1.42**, instalada em 31/12/2026, 01:09
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -22,19 +22,19 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 ## Quem está mexendo agora
 - **Reactex: legenda, momento de cada vídeo e projeto salvo** (Claude, Reactex): esperando. Instalado na 1.39. Falta Daniel testar com um vídeo de verdade Atualizado em 30/12/2026, 23:04. Acaba quando: As três melhorias funcionarem dentro do Vertex.
 - **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
-- **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
 ## Ligações
 - Claude: ligado
 - GPT: ligado
 - Ollama: ligado
 - Hermes: ligado. plano grátis
-- Gemini: ligado
+- Gemini: desligado
 - Grok: ligado
 - Google Drive: ligado
 - Supabase: desligado
 
 ## Últimas versões
+- 1.42, 31/12/2026, 01:09: Conversas flutuantes: o texto que você digita aparece na caixa,Avisos com até três respostas prontas: um clique já executa a próxima ação,Aprovar e Já postei esperam quatro segundos, com Desfazer, e mostram um trecho do que está sendo aprovado,Quando alguém da
 - 1.41.3, 31/12/2026, 00:44: Compartilhar funciona nos aplicativos dentro do Vertex,Atualização não recarrega mais a tela por cima de um aplicativo aberto: aparece um botão e você escolhe a hora,Carrossel: a equipe manda palavras-chave para a busca de fotos, com o nome da pessoa primeiro
 - 1.41.2, 30/12/2026, 23:26: Carrossel: a equipe recebe a ordem dos slides na estrutura do Brands Decoded, terminando em uma pergunta
 - 1.41.1, 30/12/2026, 23:18: Conexões: o e-mail de cada conta mostra o começo e o fim, para separar contas parecidas
@@ -48,7 +48,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.36.2, 29/12/2026, 22:33: O Jarvis da área de trabalho segue a cor escolhida em Gestão
 - 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
 - 1.36, 29/12/2026, 22:31: Jarvis dourado, agitado quando trabalha e calmo quando descansa. A cor você escolhe em Gestão ou no menu do seu nome.
-- 1.34.5, 29/12/2026, 22:30: A área de trabalho voltou a ser a de antes, com todas as cores
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
