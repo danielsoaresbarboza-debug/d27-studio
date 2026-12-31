@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.39**, instalada em 30/12/2026, 20:49
+**Versão no PC: 1.40**, instalada em 30/12/2026, 23:04
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -20,7 +20,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - O Rabotel acabou.
 
 ## Quem está mexendo agora
-- **Reactex: legenda, momento de cada vídeo e projeto salvo** (Claude, Reactex): esperando. Instalado na 1.39. Falta Daniel testar com um vídeo de verdade Atualizado em 30/12/2026, 20:53. Acaba quando: As três melhorias funcionarem dentro do Vertex.
+- **Reactex: legenda, momento de cada vídeo e projeto salvo** (Claude, Reactex): esperando. Instalado na 1.39. Falta Daniel testar com um vídeo de verdade Atualizado em 30/12/2026, 23:04. Acaba quando: As três melhorias funcionarem dentro do Vertex.
 - **Visual do Vertex** (Claude, Vertex): esperando. Fundo completo de volta, com o Jarvis dourado da 1.36. O filtro da 1.36.1 saiu na versão seguinte. O fundo resumido foi recusado: o Daniel quer várias cores. Atualizado em 29/12/2026, 22:33.
 - **Sincronizar o código-fonte da versão oficial atual do…** (Claude, Vertex): esperando. Falta você colar o pedido na conversa nova. Atualizado em 29/12/2026, 00:13.
 
@@ -35,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.40, 30/12/2026, 23:04: Sua vez: só o que é tarefa sua. Recado de aplicativo ficou separado e não conta,O cartão de cada peça aparece em uma conversa só, a do Jarvis, e o que ficou para amanhã espera na agenda,Fluxos, Visão geral: o que está ativo, onde cada peça está, onde volta ou 
 - 1.39, 30/12/2026, 20:49: Reactex: legenda automática, feita neste PC, com correção na tela,Reactex: você escolhe em que ponto da fala cada vídeo ou print aparece,Reactex: o projeto fica guardado neste PC para continuar depois
 - 1.38, 30/12/2026, 20:42: Mesa nova: mostra o que está acontecendo, quem trabalha pisca, e uma faixa diz a sua vez e o próximo passo,Mini entrevista: quando falta algo seu, o agente faz até cinco perguntas com o motivo, e você responde falando,Postagens: calendário com Stories, Reels, 
 - 1.37.1, 30/12/2026, 00:04: Reactex: acabamento Cinema, com luz no rosto, fundo mais escuro e cor tratada
@@ -48,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.34.3, 29/12/2026, 22:25: Área de trabalho nova: só o que importa, sem rolagem, em amarelo, preto e branco,O mesmo desenho serve para o monitor deitado e em pé,Um toque esconde os textos na hora de gravar a tela
 - 1.34.2, 29/12/2026, 22:19: Gemini, Grok e Ollama entraram no quadro das IAs, com o que cada uma faz,Toque em uma IA para trocar o desenho por uma imagem sua, como o logo oficial
 - 1.34.1, 29/12/2026, 21:17: Pedido igual não cria mais um cartão repetido em Fluxos
-- 1.34, 29/12/2026, 21:11: O GPT carrega metade do texto que carregava em cada consulta,Destaque demais no slide é consertado pelo programa, sem mandar o Claude reescrever,Regra de preferência não manda mais refazer a peça; proibição continua mandando,O Orun só oferece ficha nova onde o
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
@@ -121,6 +121,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - `studio-vivo.mjs`: O motor do Studio (central6.js) fica aberto por dias. Se o código dele mudou no disco depois que ele abriu, ele responde com regras antigas.
 - `testar-conversa.mjs`: Teste do plano "Voz e janela do Claude", só com a Cora. Não muda a Central, não registra nada nela e não apaga nada.
 - `trabalho.mjs`: O Claude Code e o Codex de verdade dentro da conversa: trabalham no PC, mostram cada passo e pedem permissão na tela.
+- `trajeto.mjs`: O trajeto dos fluxos: quantas vezes cada um rodou, por onde cada peça passou, onde voltou, onde travou e quantos pedidos às IAs gastou.
 - `voz.mjs`: Transcrição neste PC, com o motor que o OpenWhispr já instalou (whisper.cpp). O áudio não sai do computador e não fica guardado.
 - `vtx.mjs`: O que o Claude Code e o Codex podem fazer dentro do Vertex: consultar, anotar, avisar e pedir trabalho. Publicar, aprovar e apagar não existem aqui.
 - `windows.mjs`: Comandos do Windows: abrir | ligar (iniciar com o Windows) | desligar

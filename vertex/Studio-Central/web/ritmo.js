@@ -35,11 +35,12 @@ function espera(P, efeito = () => '') {
     if (m.estado !== 'awaiting_approval' && !erro) continue; ja.add(m.id);
     const en = !erro && P.entrevistas?.[m.id]; if (en) { l.push({ faz: `responder ${en.n ? `${en.n - en.itens.filter((q) => q.r || q.pulou).length || en.n} ${en.n === 1 ? 'pergunta' : 'perguntas'}` : 'umas perguntas'} de ${nome(m.dono)}`, titulo: m.titulo, depois: `Depois: ${nome(m.dono)} termina o texto com as suas respostas.`, dono: m.dono, m: m.id, en: true, bt: 'Responder', fluxo: f?.id || '' }); continue; }
     l.push({ faz: erro ? 'tentar de novo' : m.semResultado ? 'levar o pedido ao chat' : f?.legendaM === m.id ? FAZ.legenda : f ? FAZ.aprova : 'ler e aprovar', titulo: m.titulo, depois: erro || (f && !m.semResultado ? depois(f, f.legendaM === m.id ? 'legenda' : 'aprova', nome) : efeito(m)), dono: m.dono, m: m.id, bt: erro || m.semResultado ? 'Resolver' : 'Ler e decidir', fluxo: f?.id || '', erro: !!erro }); }
-  for (const f of fx) { const a = f.passos.find((x) => x.k === f.passo); if (a?.estado !== 'voce' || ja.has(f.m) || f.adiado > hoje) continue; l.push({ faz: FAZ[a.k] || (f.app === 'ponto' ? 'gravar' : f.app === 'motor' ? 'exportar no Editorex' : 'montar a arte'), titulo: f.titulo || f.tema, depois: a.diz || depois(f, a.k, nome), dono: a.quem, href: '#fluxos', bt: 'Abrir', fluxo: f.id }); }
+  for (const f of fx) { const a = f.passos.find((x) => x.k === f.passo); if (a?.estado !== 'voce' || ja.has(f.m) || f.adiado > hoje) continue; l.push({ faz: FAZ[a.k] || (f.app === 'ponto' ? 'gravar' : f.app === 'motor' ? 'exportar no Editorex' : 'montar a arte'), titulo: (f.teste ? 'Teste: ' : '') + f.tema, depois: a.diz || depois(f, a.k, nome), dono: a.quem, fx: f.formato, bt: 'Abrir', fluxo: f.id }); }
   for (const r of P.conselho || []) if (['decidir', 'colar'].includes(r.estado)) l.push({ faz: r.estado === 'decidir' ? 'decidir o que o Conselho propôs' : 'trazer a resposta do Conselho', titulo: r.tema, depois: '', dono: 0, href: '#conselho', bt: 'Abrir' });
-  for (const b of P.obras || []) if (b.estado === 'esperando') l.push({ faz: `responder ${nome(b.dono)}`, titulo: b.titulo, depois: b.agora || '', dono: b.dono, ob: b.id, bt: 'Ver' });
-  return l;
+  const teste = (x) => fx.some((f) => f.id === x.fluxo && f.teste); return [...l.filter((x) => !teste(x)), ...l.filter(teste)]; // teste fica por último
 }
+/** Recado de quem mexe nos aplicativos não é tarefa: fica à parte, e só enquanto é novo. O resto está em Engenharia. */
+const recados = (P, agora = Date.now()) => (P.obras || []).filter((b) => b.estado === 'esperando' && agora - new Date(b.atualizado || 0) < 48 * 36e5).map((b) => ({ titulo: b.titulo, diz: b.agora || '', ob: b.id }));
 /** O que um setor mostra: quem trabalha vem antes de quem espera, e o chefe aparece quando ninguém se mexe. */
 function setor(gente, pessoas, fila) {
   const ordem = { indo: 0, trab: 1, volta: 2 }, at = gente.filter((p) => pessoas.has(p.id)).sort((a, b) => ordem[pessoas.get(a.id).fase] - ordem[pessoas.get(b.id).fase]), ids = new Set(gente.map((p) => p.id)), es = fila.filter((x) => ids.has(x.dono)), chefe = gente.find((p) => p.chefe) || gente[0];
@@ -47,13 +48,13 @@ function setor(gente, pessoas, fila) {
   if (es.length) return { fase: 'voce', p: gente.find((p) => p.id === es[0].dono), texto: 'Sua vez: ' + es[0].faz, item: es[0], mais: 0, espera: es.length };
   return { fase: '', p: chefe, texto: 'Livre', mais: 0, espera: 0 };
 }
-globalThis.D27Ritmo = { VIAGEM, ocupados, criarRitmo, espera, setor };
+globalThis.D27Ritmo = { VIAGEM, ocupados, criarRitmo, espera, setor, recados };
 if (typeof document === 'undefined') return;
 
 /* ---------- desenho ---------- */
 const K = () => window.D27Central, le = criarRitmo(); let R = { pessoas: new Map() }, F = [], relogio = 0;
 const foto = (p, t) => `<img src="retratos/p${String(p.id).padStart(2, '0')}.webp" alt="" width="${t}" height="${t}">`;
-const abre = (x) => x.en ? `data-en="abre" data-id="${K().e(x.m)}"` : x.m ? `data-ritmo-m="${K().e(x.m)}"` : x.ob ? `data-ob="abre" data-id="${K().e(x.ob)}"` : `data-ritmo-ir="${x.href}"`;
+const abre = (x) => x.en ? `data-en="abre" data-id="${K().e(x.m)}"` : x.m ? `data-ritmo-m="${K().e(x.m)}"` : x.fx ? `data-px="linha" data-f="${x.fx}" data-id="${K().e(x.fluxo)}"` : `data-ritmo-ir="${x.href}"`;
 function atualiza(P, efeito) { R = le(P); F = espera(P, efeito); clearTimeout(relogio); if (Number.isFinite(R.proxima)) relogio = setTimeout(() => { if (K()?.tela() === 'hoje' && document.activeElement?.id !== 'cq') K().pinta(); }, Math.max(60, R.proxima - Date.now() + 40)); }
 /** O caminho só aparece aqui quando a peça não tem fluxo: com fluxo, ele já está em Conteúdo em produção. */
 function passos(P, x) { const m = x.fluxo ? null : P.missoes.find((y) => y.id === x.m), l = m?.etapas.length > 1 ? m.etapas.map((s, i) => [s.nome, s.quem, i < (m.indice ?? m.feitas) ? 'ok' : i === (m.indice ?? m.feitas) ? 'ag' : '']) : [];
@@ -72,7 +73,7 @@ function lista(P, k, q = '') { const e = K().e, n = q.toLowerCase(), ids = P.equ
 document.addEventListener('click', (ev) => { const b = ev.target.closest?.('[data-ritmo],[data-ritmo-ir],[data-ritmo-m]'); if (!b) return; const P = K().P(), e = K().e;
   if (b.dataset.ritmoM) return K().fichaM(b.dataset.ritmoM); // lê e decide ali mesmo, sem trocar de tela
   if (b.dataset.ritmoIr) { K().fecha(); location.hash = b.dataset.ritmoIr; return; }
-  if (b.dataset.ritmo === 'fila') return K().folha('Esperam você', F.map((x) => `<div class="rt-l vo"><div><span><b>${e(x.faz[0].toUpperCase() + x.faz.slice(1))}</b><small class="priv">${e(x.titulo)}</small></span></div><button class="d-bt" ${abre(x)}>${x.bt}</button></div>`).join(''), '', 'sobre');
+  if (b.dataset.ritmo === 'fila') return K().folha('Esperam você', `<p class="d-2">${F.length === 1 ? 'É só isto.' : F.length ? `São ${F.length}. Faça de cima para baixo.` : 'Nada espera você.'}</p>${F.map((x) => `<div class="rt-l vo"><div><span><b>${e(x.faz[0].toUpperCase() + x.faz.slice(1))}</b><small class="priv">${e(x.titulo)}</small></span></div><button class="d-bt" ${abre(x)}>${x.bt}</button></div>`).join('')}${((r) => r.length ? `<h3 class="d-h3" style="margin-top:26px">Recados dos seus aplicativos</h3><p class="d-2">Não travam nada. Leia quando quiser.</p>${r.map((x) => `<div class="rt-l"><div><span><b>${e(x.titulo)}</b><small class="priv">${e(x.diz)}</small></span></div><button class="d-bt" data-ob="abre" data-id="${e(x.ob)}">Ver</button></div>`).join('')}` : '')(recados(P))}`, '', 'sobre');
   if (b.dataset.ritmo === 'time') { const k = b.dataset.k, l = P.equipe.filter((p) => p.area === k); K().folha(l[0].areaNome, `<p class="d-2">${l.length} pessoas. Quem está trabalhando aparece primeiro.</p>${l.length > 7 ? `<label class="d-campo" style="margin:12px 0"><input id="rt-bu" data-k="${k}" placeholder="Procurar por nome ou função" aria-label="Procurar"></label>` : ''}<div id="rt-li">${lista(P, k)}</div>`, '', 'sobre'); } });
 document.addEventListener('input', (ev) => { if (ev.target.id === 'rt-bu') document.querySelector('#rt-li').innerHTML = lista(K().P(), ev.target.dataset.k, ev.target.value); });
 Object.assign(globalThis.D27Ritmo, { atualiza, depois: (P, m) => { const f = P.fluxos?.find((x) => !x.fim && x.m === m.id); return f ? 'Se aprovar: ' + depois(f, 'aprova', (id) => P.equipe.find((p) => p.id === id)?.nome || '').replace('Depois: ', 'vai para ') : ''; }, faixa, cartao, fila: () => F });

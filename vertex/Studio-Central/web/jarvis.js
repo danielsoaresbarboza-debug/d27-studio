@@ -40,7 +40,7 @@ function botoes(f, x) {
   if (x.k === 'aprova') return `<button class="d-bt is-principal" data-m="${e(f.m)}">Ler e aprovar</button>`; if (x.k === 'legenda') return `<button class="d-bt is-principal" data-m="${e(f.legendaM)}">Ler legenda</button>`;
   const mais = f.adiado > hojeS() ? `<button class="d-bt" data-fx="hoje" data-f="${f.id}">Voltar para hoje</button>` : `<button class="d-bt is-liso" data-fx="amanha" data-f="${f.id}">Fica para amanhã</button><button class="d-bt is-liso" data-fx="para" data-f="${f.id}">Não vou fazer</button>`;
   if (x.k === 'arte') { const n = { motor: 'Levar ao Editorex', ponto: 'Mandar ao Promptex', canva: 'Copiar e abrir o Canva' }[x.app], p = { ponto: 'Já gravei' }[x.app] || 'Arte pronta'; return `<button class="d-bt ${x.levou ? '' : 'is-principal'}" data-fx="levar" data-f="${f.id}">${x.levou ? 'Levar de novo' : n}</button><button class="d-bt ${x.levou ? 'is-principal' : ''}" data-fx="arte" data-f="${f.id}">${p}</button>${x.app === 'ponto' && x.levou && f.formato === 'reels' ? '<button class="d-bt" data-rx>Montar no Reactex</button>' : ''}${mais}`; }
-  return `<button class="d-bt is-principal" data-fx="posta" data-f="${f.id}">Postei</button><button class="d-bt" data-fx="legenda" data-f="${f.id}">Copiar legenda</button>${mais}`;
+  return `<button class="d-bt is-principal" data-fx="posta" data-f="${f.id}">Postei</button>${f.teste ? `<button class="d-bt" data-fx="encerra" data-f="${f.id}">Era só teste, encerrar</button>` : ''}<button class="d-bt" data-fx="legenda" data-f="${f.id}">Copiar legenda</button>${mais}`;
 }
 function trilha(f) {
   const at = f.passos.find((x) => x.k === f.passo);
@@ -53,16 +53,18 @@ function painel(onde) {
 }
 /** Carrossel em JSON lido como texto comum. */
 K.prosa = (t) => { if (!/^\s*(?:```(?:json)?\s*)?[{[]/.test(t || '')) return t; const l = [...t.matchAll(/"(?:titulo|subtitulo|corpo|texto|citacao|legenda)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\n/g, '\n').replace(/\\(.)/g, '$1').replace(/==|\*\*/g, '')).filter(Boolean); return l.length ? l.join('\n') : t; };
-/** Botões prontos na conversa de quem cuida do passo e do Jarvis: o programa conclui e avisa, sem gastar IA. */
-K.vezNaConversa = (i) => lista().filter((f) => !f.fim && f.vez === 'voce' && f.passo !== 'aprova').map((f) => [f, f.passos.find((x) => x.k === f.passo)]).filter(([f, x]) => !i || x.quem === i || f.passos.find((y) => y.k === 'texto')?.quem === i).slice(0, 3).map(([f, x]) => ({ f, html: `<div class="cv-e vez"><header><span><b class="priv">${e(f.tema)}</b><small>${e(f.adiado > hojeS() ? 'Ficou para amanhã' : x.diz || f.formatoNome)}</small></span></header><div class="acts">${botoes(f, x)}</div></div>` }));
-K.trilha = painel; K.fluxos = lista;
+/** Botões prontos em um lugar só: na conversa do Jarvis. Se ela não está aberta, na de quem cuida do passo. O que ficou para amanhã espera na agenda. o programa conclui e avisa, sem gastar IA. */
+K.vezNaConversa = (i) => lista().filter((f) => !f.fim && f.vez === 'voce' && f.passo !== 'aprova').map((f) => [f, f.passos.find((x) => x.k === f.passo)]).filter(([f, x]) => !(f.adiado > hojeS()) && (!i || (x.quem === i && !K.conversas?.abertas.includes(0)))).slice(0, 3).map(([f, x]) => ({ f, html: `<div class="cv-e vez"><header><span><b class="priv">${e(f.tema)}</b><small>${e(f.adiado > hojeS() ? 'Ficou para amanhã' : x.diz || f.formatoNome)}</small></span></header><div class="acts">${botoes(f, x)}</div></div>` }));
+K.trilha = painel; K.fluxos = lista; K.fxBotoes = botoes;
 document.addEventListener('click', async (v) => {
   const b = v.target.closest?.('[data-fx]'); if (!b) return; const a = b.dataset.fx, id = b.dataset.f, f = lista().find((x) => x.id === id);
   if (a === 'ver') { sel = id; return K.refazTrilha(); } if (a === 'abre') { abre = abre === id ? null : id; return K.refazTrilha(); }
   if (a === 'legenda') { const m = [...K.P().missoes, ...K.P().concluidas].find((x) => x.id === (f.legendaM || f.m)), t = m?.texto || ''; let l = t; try { const j = JSON.parse((/```(?:json)?\s*([\s\S]*?)```/.exec(t)?.[1] || t).trim()); l = j.carrossel?.legenda || j.legenda || t; } catch { l = /##\s*Legenda\s*\n([\s\S]*?)(?:\n##|$)/i.exec(t)?.[1]?.trim() || t; } if (f.formato === 'stories' || (f.formato === 'reels' && !f.legendaM)) return K.avisa('Esta peça não tem legenda.', true); const r = await K.faz({ tipo: 'copiar', texto: l }); if (r.ok) K.avisa('Legenda copiada.'); return; }
   if (a === 'levar') { const r = f.app === 'canva' ? await (async () => { const m = K.P().concluidas.find((x) => x.id === f.m), c = await K.faz({ tipo: 'copiar', texto: m.texto }); if (c.ok) K.faz({ tipo: 'abrir', url: 'https://www.canva.com/' }); return c; })() : await K.leva(f.m, f.app, b, { fotos: true }); if (r?.ok !== false) K.faz({ tipo: 'fluxo-passo', id, passo: 'levou' }); return; }
-  if (a === 'amanha' || a === 'hoje') return K.faz({ tipo: 'fluxo-adia', id, volta: a === 'hoje' }, b);
-  if (a === 'para') { const r = await K.manda({ tipo: 'fluxo-para', id }).catch(() => ({ ok: false, texto: 'O Vertex não respondeu.' })); K.avisa(r.texto, !r.ok, r.ok ? { faz: async () => { const y = await K.manda({ tipo: 'fluxo-para', id, volta: true }); K.avisa(y.texto, !y.ok); K.puxa(); } } : undefined); return K.puxa(); }
+  const dito = async (x, volta) => { b.disabled = true; const m = (y) => K.manda(y).catch(() => ({ ok: false, texto: 'O Vertex não respondeu.' })), r = await m(x); b.disabled = false; K.avisa(r.texto || 'Feito.', !r.ok, r.ok && volta ? { faz: async () => { const y = await m(volta); K.avisa(y.texto || 'Desfeito.', !y.ok); K.puxa(); } } : undefined); return K.puxa(); };
+  if (a === 'hoje') return dito({ tipo: 'fluxo-adia', id, volta: true }); if (a === 'amanha') return dito({ tipo: 'fluxo-adia', id }, { tipo: 'fluxo-adia', id, volta: true });
+  if (a === 'posta' || a === 'encerra') return dito({ tipo: 'fluxo-passo', id, passo: 'posta', real: a === 'posta' }, a === 'posta' && f?.teste ? null : { tipo: 'fluxo-desfaz', id });
+  if (a === 'devolve') return dito({ tipo: 'fluxo-para', id, volta: true }); if (a === 'para') return dito({ tipo: 'fluxo-para', id }, { tipo: 'fluxo-para', id, volta: true });
   if (a === 'desfaz') return K.faz({ tipo: 'fluxo-desfaz', id }, b); K.faz({ tipo: 'fluxo-passo', id, passo: a }, b);
 });
 /* ---------- o que as IAs escrevem agora ---------- */
