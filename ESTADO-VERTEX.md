@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.42**, instalada em 31/12/2026, 01:09
+**Versão no PC: 1.42.1**, instalada em 31/12/2026, 02:36
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -33,6 +33,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.42.1, 31/12/2026, 02:36: Carrossel: a equipe já usa o slide com foto no fundo inteiro e termina com uma pergunta com respostas prontas
 - 1.42, 31/12/2026, 01:09: Conversas flutuantes: o texto que você digita aparece na caixa,Avisos com até três respostas prontas: um clique já executa a próxima ação,Aprovar e Já postei esperam quatro segundos, com Desfazer, e mostram um trecho do que está sendo aprovado,Quando alguém da
 - 1.41.3, 31/12/2026, 00:44: Compartilhar funciona nos aplicativos dentro do Vertex,Atualização não recarrega mais a tela por cima de um aplicativo aberto: aparece um botão e você escolhe a hora,Carrossel: a equipe manda palavras-chave para a busca de fotos, com o nome da pessoa primeiro
 - 1.41.2, 30/12/2026, 23:26: Carrossel: a equipe recebe a ordem dos slides na estrutura do Brands Decoded, terminando em uma pergunta
@@ -46,7 +47,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.36.3, 29/12/2026, 22:36: O papel de parede volta sozinho para o monitor certo quando o Lively desloca a tela,Quadro sem espaço não aparece mais cortado
 - 1.36.2, 29/12/2026, 22:33: O Jarvis da área de trabalho segue a cor escolhida em Gestão
 - 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
-- 1.36, 29/12/2026, 22:31: Jarvis dourado, agitado quando trabalha e calmo quando descansa. A cor você escolhe em Gestão ou no menu do seu nome.
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
