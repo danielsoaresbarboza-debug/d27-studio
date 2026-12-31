@@ -2,7 +2,7 @@
 
 Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arquivo. Leia antes de mexer em qualquer parte do projeto.
 
-**Versão no PC: 1.41.2**, instalada em 30/12/2026, 23:26
+**Versão no PC: 1.41.3**, instalada em 31/12/2026, 00:44
 
 ## Como ninguém trabalha em paralelo
 1. O Vertex oficial é o que está no PC do Daniel, em `Studio-Central` e `Studio`. O GitHub (`danielsoaresbarboza-debug/d27-studio`, pasta `vertex/`) é a cópia dele, enviada pelo Vertex. Não comece outra versão do zero nem um piloto separado.
@@ -35,6 +35,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Supabase: desligado
 
 ## Últimas versões
+- 1.41.3, 31/12/2026, 00:44: Compartilhar funciona nos aplicativos dentro do Vertex,Atualização não recarrega mais a tela por cima de um aplicativo aberto: aparece um botão e você escolhe a hora,Carrossel: a equipe manda palavras-chave para a busca de fotos, com o nome da pessoa primeiro
 - 1.41.2, 30/12/2026, 23:26: Carrossel: a equipe recebe a ordem dos slides na estrutura do Brands Decoded, terminando em uma pergunta
 - 1.41.1, 30/12/2026, 23:18: Conexões: o e-mail de cada conta mostra o começo e o fim, para separar contas parecidas
 - 1.41, 30/12/2026, 23:17: Conexões: as contas do Claude, do GPT, do Grok e do Gemini ficam à vista, com Adicionar conta, Usar esta e Desligar,Grok: mais de uma conta. A nova só assume depois que o login confirma, e a antiga fica guardada,Desligar uma IA guarda o login. Ligar de novo nã
@@ -48,7 +49,6 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - 1.36.1, 29/12/2026, 22:33: O Jarvis ficou amarelo na área de trabalho
 - 1.36, 29/12/2026, 22:31: Jarvis dourado, agitado quando trabalha e calmo quando descansa. A cor você escolhe em Gestão ou no menu do seu nome.
 - 1.34.5, 29/12/2026, 22:30: A área de trabalho voltou a ser a de antes, com todas as cores
-- 1.34.4, 29/12/2026, 22:27: A barra com Editorex, Storyex e Promptex voltou: ela sumia depois de abrir Documentos
 
 ## Mapa do código
 - `acervo.mjs`: Documentos do Drive, lidos direto da pasta do Google Drive neste PC. O Drive é o lugar oficial; a biblioteca do Studio é cópia.
