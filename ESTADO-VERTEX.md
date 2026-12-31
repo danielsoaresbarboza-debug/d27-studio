@@ -29,7 +29,7 @@ Escrito pelo próprio Vertex. Não edite: a próxima atualização troca o arqui
 - Hermes: ligado. plano grátis
 - Gemini: desligado
 - Grok: ligado
-- Google Drive: ligado
+- Google Drive: desligado. O Drive está aberto em H:\Meu Drive, mas a pasta A-D27-ProjetoCriatividade não está nele. Pode ser outra conta.
 - Supabase: desligado
 
 ## Últimas versões
